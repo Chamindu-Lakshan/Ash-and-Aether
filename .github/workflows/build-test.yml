@@ -10,6 +10,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Ash-and-Aether-v17-source
     steps:
       - uses: actions/checkout@v4
       - name: Check project import
@@ -34,5 +37,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ash-and-aether-offline
-          path: Ash-and-Aether-v*.html
+          path: Ash-and-Aether-v17-source/Ash-and-Aether-v*.html
           if-no-files-found: error

@@ -6,6 +6,8 @@ function askTopic(topic){
   let f=estates17[a.field17],item=stuff9[crops17[f.crop][2]][0];
   hint=P.life.cool['help17-'+f.id]>time9()?'Your delivery went through. Try the market in '+realms9[f.i].city+' for today’s prices.':winter17(f.i)?'The beds are resting until spring. We can still use supplies from the market.':'This is '+f.name+'. We need two portions of '+item.toLowerCase()+' at the north stand before 19:00. Look for the striped canopy.';
  }
+ if(topic==='work'&&a.night183)hint=nightLine183(a)+' '+(freeNight183(a)?'I’m off duty until ten.':'I take one evening off every three days.');
+ if(topic==='join'&&(a.night183||a.courier13||b.value<30))return;
  if(topic==='join'){buddy=buddy===a?null:a;P.journey.companion=buddy?.id||'';hint=buddy?'I’ll walk with you until we part or you travel to another settlement.':'I’ll head back to work.'}
  b.answer=hint;b.asked=P.day;renderPanel()
 }
@@ -14,8 +16,8 @@ function conversation(a,b){
  $('body').querySelector('.storyline p').replaceWith(p);
  let r=document.createElement('div');r.className='row';
  for(let [action,name] of [['work','Ask about work'],['roads','Nearby threats'],['join',buddy===a?'Part ways':'Travel together']]){
- let btn=document.createElement('button');btn.textContent=name;btn.className='small';btn.disabled=action==='join'&&b.value<30;btn.onclick=()=>askTopic(action);if(action==='join'&&a.courier13)continue;r.append(btn)}
- if(b.value<30)r.append('30 trust to travel together');
+ let btn=document.createElement('button');btn.textContent=name;btn.className='small';btn.disabled=action==='join'&&b.value<30;btn.onclick=()=>askTopic(action);if(action==='join'&&(a.courier13||a.night183))continue;r.append(btn)}
+ if(!a.night183&&b.value<30)r.append('30 trust to travel together');
  let portraitButton=document.createElement('button');portraitButton.className='small';portraitButton.textContent='View portrait';portraitButton.onclick=()=>beginPortrait(a);if(!a.courier13)r.append(portraitButton);p.after(r);orders(a,b);
 }
 let muted=false;

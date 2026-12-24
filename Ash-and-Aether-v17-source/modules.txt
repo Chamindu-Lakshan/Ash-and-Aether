@@ -76,4 +76,7 @@ src/castle18.js
 src/frontier18.js
 src/palaces182.js
 src/menu182.js
+src/relationships183.js
+src/household183.js
+src/night183.js
 src/boot.js

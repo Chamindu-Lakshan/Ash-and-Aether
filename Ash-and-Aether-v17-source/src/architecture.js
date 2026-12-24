@@ -65,9 +65,10 @@ function roof9(b,x,y,z,r,k,major){
  }
 }
 function facade9(b,d){
- let {x,z,p,u}=d,k=p.k,w=4.32,h=u===13?13.35:u===12?9.96:u===0?6.89:p.v?3.61:4.15+hash(x,z)*1.21;
+ let {x,z,p,u}=d,k=p.k,w=4.32,h=venue183(d)?6.89:u===13?13.35:u===12?9.96:u===0?6.89:p.v?3.61:4.15+hash(x,z)*1.21;
  let frame=hex(k.beam),stone=hex(k.wall),c=hex(k.roof),trim=hex(k.trim),front=z+4;
  shell15(b,d,h);
+ if(venue183(d))nightFacade183(b,d);
  if(u===13)return royalKeep18(b,d,h);
  for(let j of [-1,1]){
  for(let a of [1.08,4.24])box9(b,3,frame,x+a*j,h*.5,front+.082,.22,h,.25);

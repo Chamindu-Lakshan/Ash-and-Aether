@@ -82,6 +82,7 @@ function interior15(d){
  box(3,beam,x,1.52,.03,2.02,3.04,.14);
  box(3,beam,x+(i%2?.83:-.83),.52,z-.64,.34,1.05,.5);
  }
+ }else if(venue183(d)){nightInterior183(b,y,box,tint)
  }else if(n===1){
  for(let l=0;l<5;l++){
  box(3,beam,-3.72,.24+l*.54,0,.54,.084,6.58);
@@ -97,15 +98,19 @@ function interior15(d){
  interiors15.set(key,mesh);return mesh
 }
 function drawRooms15(){
+ homeDecor183();
  if(!land9())return;
  let p=place9(P.x,P.z,18);if(!p)return;
  for(let d of buildings9[p.id])if(dist(P,d)<13)draw(interior15(d),model(d.x,0,d.z,0))
 }
 function hosts15(d,key){
+ if(venue183(d))return nightStaff183(d,key);
  let k=d.p.k;
  for(let guest of [false,true])addActor({id:(guest?'visitor-':'teach-')+d.p.id+'-'+d.serial,name:guest?'Lumi':d.teacher,role:guest?'Visitor':shops9[d.u][1],teacher:!guest,civil:d.p.id,guest,house15:d.serial,kind:'npc',x:d.x+(guest?-2.63:-.52),z:d.z+(guest?.83:-2.73),chunk:key,color:guest?k.beam:k.roof})
 }
 function sameRoom15(a){
+ if(a.night183)return nightOpen183()&&adult14(a)&&P.room?.p===a.civil&&P.room.b===a.house15&&!P.room.floor;
+ if(venue183(room9())&&!adult14(a)&&a!==P)return false;
  if(a.house15!=null)return P.room?P.room.p===a.civil&&P.room.b===a.house15&&!P.room.floor:dist(a,P)<10&&clearLine(a,P);
  return !P.room||a===buddy||a===P
 }
@@ -121,12 +126,18 @@ function blockHouse15(x,z,r,walk=false){
  let u=x-d.x,v=z-d.z,abs=Math.abs;
  if(abs(u)>4.33+r||abs(v)>4.1+r)return false;
  let current=room9()===d,h=current?P.room.elevation:0;
+ // The room flag clears at the threshold, before the player's collision radius clears the door.
+ if(venue183(d)&&!current&&!nightOpen183()){
+  const exiting=walk&&v>=4.03&&z>=P.z&&P.z-d.z>=4.03&&P.z-d.z<4.11+r&&abs(P.x-d.x)<.97;
+  if(!exiting)return true
+ }
  if(abs(u)>4.07-r||v< -3.76+r)return true;
  if(v>3.79-r&&(abs(u)>.97-r||h>1||h< -1||riding10()))return true;
  if(!walk||!current)return false;
  let fs=floors14(d),n=Math.round(h/rise15);
  if(fs.length>1&&abs(v)<half15+r*.48&&abs(u-2.14)<r+.055)return true;
  if(Math.abs(support15(d,x,z,h)-h)>.51)return true;
+ if(n===1&&venue183(d)&&((abs(u+.9)<1.82+r&&abs(abs(v)-2.56)<.45+r)||(abs(u+2.77)<.6+r&&abs(v)<1+r)))return true;
  if(n===0&&d.u===12&&P.life.furn&&abs(u+3.45)<.48+r&&abs(v-2.7)<.38+r)return true;
  if(n===0&&((abs(u+.53)<1.58+r&&abs(v+1.67)<.44+r)||(abs(u+3.48)<.36+r&&abs(v-1.25)<.85+r)||([1,4].includes(d.u)&&u< -3+r&&abs(v)<1+r)))return true;
  if(n>0&&d.u===12&&suites15.some(([a,b])=>abs(u-a)<.69+r&&abs(v-b)<1.03+r||abs(u-a)<1+r&&abs(v-.03)<.08+r))return true;
@@ -146,9 +157,10 @@ function bedNear15(){
  let d=room9();if(d?.u!==12||P.room.floor<1||Math.abs(P.room.elevation-P.room.floor*rise15)>.05)return -1;
  return suites15.findIndex(([x,z])=>Math.hypot(P.x-d.x-x,P.z-d.z-z)<1.72)
 }
-function leased15(i=bedNear15()){return i>=0&&P.profile.inn14[innKey14(i)]>time9()}
+function leased15(i=bedNear15()){return i>=0&&(!!owns183(i)||P.profile.inn14[innKey14(i)]>time9())}
 function floorPrompt14(){
  let b=room9();if(!b||arena)return null;
+ if(venue183(b))return nightPrompt183(b);
  let i=bedNear15(),n=P.room.floor;
  if(i>=0)return {x:P.x,z:P.z,label:leased15(i)?'Rest until morning · Room '+(i+1):'Rent room '+(i+1)+' · '+(6+6*n)+' G',action9:()=>rent14(i)};
  if(n===0&&P.room.elevation===0){
@@ -157,9 +169,9 @@ function floorPrompt14(){
  }
  return {x:P.x,z:P.z,label:floorName14(b,n),action9:()=>notify(n<0?'Treasury records trace the earliest sea routes.':b.u===12?'Approach a bed to rent a room.':'Walk along the stairs on the east wall.')}
 }
-function enter9(b){if(!b||riding10())return notify('Dismount to enter.');closePanel();b.open15=worldTime+4;notify('Walk through the open doorway.')}
+function enter9(b){if(venue183(b)&&!nightOpen183())return notify('Adults only · Open from 17:00 to 02:00.');if(!b||riding10())return notify('Dismount to enter.');closePanel();b.open15=worldTime+4;notify('Walk through the open doorway.')}
 function doorAngle15(d){
- let near=!riding10()&&Math.abs(P.x-d.x)<1.68&&Math.abs(P.z-d.doorZ)<2.6;
+ let near=(!venue183(d)||nightOpen183()||room9()===d||Math.abs(P.z-d.doorZ)<.45)&&!riding10()&&Math.abs(P.x-d.x)<1.68&&Math.abs(P.z-d.doorZ)<2.6;
  let dt=clamp(worldTime-(d.tick15??worldTime),0,.1);d.tick15=worldTime;
  d.angle15=mix(d.angle15||0,near||d.open15>worldTime?1.56:0,1-Math.exp(-14*dt));return d.angle15
 }

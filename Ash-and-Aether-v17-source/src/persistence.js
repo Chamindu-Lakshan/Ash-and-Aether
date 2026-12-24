@@ -1,5 +1,5 @@
 function exportSave(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([snapshot11(P)],{type:'application/json'}));a.download='Ash-and-Aether-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function importSave(input){
+function importSave(input){if(!gate183(()=>importSave(input)))return;
  let file=input.files[0];if(!file)return;
  file.text().then(txt=>{
  let s=read11(txt);if(!Object.hasOwn(classDefs,s.classId)||!['surface','abyss'].includes(s.realm)||![s.x,s.z,s.level,s.quest,s.hp].every(Number.isFinite)||Math.max(Math.abs(s.x),Math.abs(s.z))>1e7||!Number.isInteger(s.quest)||s.quest<0||s.quest>7||!s.stats||!s.bonds||!Array.isArray(s.skills)||s.skills.length!==3)throw Error();

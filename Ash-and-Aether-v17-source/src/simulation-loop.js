@@ -1,9 +1,9 @@
 function update(dt){
- worldTime+=dt;if(!started||modal)return;bridgeTick182(dt);tick11(dt);tick12(dt);seaTrade14(dt);tick10(dt);if(P.voy)cruise9(dt);if(waypoint?.convoy!=null){let t=P.journey.convoys[waypoint.convoy];if(t){waypoint.x=t.x;waypoint.z=t.z}}if(waypoint&&!waypoint.id&&dist(P,waypoint)<4){waypoint=P.road.pin=null;notify('Waypoint reached')}arenaStep(dt);if(modal)return;combatClock+=dt;P.time+=dt*.055;if(P.time>=24){P.time-=24;P.day++;updateSeason8()}
+ worldTime+=dt;if(!started||modal)return;familyClock183();bridgeTick182(dt);tick11(dt);tick12(dt);seaTrade14(dt);tick10(dt);if(P.voy)cruise9(dt);if(waypoint?.convoy!=null){let t=P.journey.convoys[waypoint.convoy];if(t){waypoint.x=t.x;waypoint.z=t.z}}if(waypoint&&!waypoint.id&&dist(P,waypoint)<4){waypoint=P.road.pin=null;notify('Waypoint reached')}arenaStep(dt);if(modal)return;combatClock+=dt;P.time+=dt*.055;if(P.time>=24){P.time-=24;P.day++;updateSeason8()}
  if(noticeT>0&&(noticeT-=dt)<=0)$('notice').textContent='';
  guardAge+=dt;stagger=Math.max(0,stagger-dt);P.hit=Math.max(0,(P.hit||0)-dt);shake*=.84;rollCD=Math.max(0,rollCD-dt);
  chainClock-=dt;counter-=dt;queued-=dt;lastAttack=Math.max(0,lastAttack-dt);dodgeT=Math.max(0,dodgeT-dt);cool=cool.map(v=>Math.max(0,v-dt));
- P.mp=Math.min(maxMP(),P.mp+((perk(6)?7.3:4.3)+(P.profile.bonded>time9()?3:0))*dt);
+ P.mp=Math.min(maxMP(),P.mp+((perk(6)?7.3:4.3)+(P.profile.bonded>time9()?3:0)+(companion183()?1:0))*dt);
  if(!actors.some(a=>a.kind==='enemy'&&a.dead<=0&&dist(P,a)<14))P.hp=Math.min(maxHP(),P.hp+1.8*dt);
  let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy[0]+padMove11[0],z=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy[1]+padMove11[1],len=Math.max(1,Math.hypot(x,z)),c=Math.cos(yaw),s=Math.sin(yaw),wx=(x*c+z*s)/len,wz=(z*c-x*s)/len,spd=classDefs[P.classId].speed+(P.race==='Sylvan'?.51:0)+P.stats.Agility*.19+bonuses6().speed;
  if(!riding10()&&keys.shift&&P.sta>1&&!guard&&Math.abs(x)+Math.abs(z)>0){spd*=1.52;P.sta-=14*dt}else if(!swing&&dodgeT===0)P.sta=Math.min(100,P.sta+((guard?4:17)+(P.profile.rested>time9()?5:0))*race11().recovery*dt);

@@ -28,6 +28,6 @@ aimSky11({clientX:innerWidth*5,clientY:innerHeight*5},10,10);parallax11(.016);
 assert(Math.abs(pan11.x)<28&&Math.abs(pan11.x)>0&&Math.abs(pan11.y)<16);
 openPanel('menu');for(let i=0;i<120;i++)parallax11(1/60);
 assert(Math.abs(pan11.x)<.01);closePanel();
-openPanel('inventory');assert($('body').innerHTML.includes('Equipment comparison'));inspect6(0,3);assert.equal(lookSlots()[0],3);closePanel();
+openPanel('inventory');assert($('body').innerHTML.includes('Compare all equipment'));inspect6(0,3);assert.equal(lookSlots()[0],3);closePanel();
 assert.equal(P.kit.worn[0],0);
 console.log('PASS parallax and non-destructive gear preview')

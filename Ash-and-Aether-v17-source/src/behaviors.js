@@ -3,11 +3,13 @@ function steerActor(a,x,z,speed,dt){
  let dir=Math.atan2(dx,dz),step=Math.min(len,speed*dt),sign=a.phase>3?1:-1;
  for(let offset of [0,.52,-.52,1.1,-1.1,1.57,-1.57,2.1]){
  let theta=dir+offset*sign,u=Math.sin(theta),v=Math.cos(theta);
+ if(a.family14&&!adult14(a)&&venue183(building15(a.x+u*.44,a.z+v*.44,.5)))continue;
  if(blocked(a.x+u*.44,a.z+v*.44))continue;
  if(actors.some(b=>b!==a&&!b.away&&!b.dead&&b.kind!=='resource'&&b.kind!=='relic'&&Math.abs(b.x-a.x)<1.3&&Math.abs(b.z-a.z)<1.3&&Math.hypot(a.x+u*.43-b.x,a.z+v*.43-b.z)<.57))continue;
  a.dir=theta;a.x+=step*u;a.z+=step*v;a.moving=true;a.stride=(a.stride||0)+step*2.9;return
  }}
 function thinkResident(a,dt,d){
+ if(a.night183)return nightMind183(a,dt,d);
  if(a.watch18&&a!==buddy){a.dir+=angleDiff(d<4?bearing(a,P):.38*Math.sin(worldTime*.64+a.phase),a.dir)*Math.min(1,dt*5);a.task="On gate duty";return}
  if(a.field17!=null&&a!==buddy)return mind17(a,dt,d);
  if(a.family14&&familyMind14(a,dt,d))return;

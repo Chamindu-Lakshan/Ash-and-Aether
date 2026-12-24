@@ -13,7 +13,7 @@ assert.equal(catalog11().filter(p=>p.ward).length,9);
 for(const d of wards){
  const {x,z}=d;
  move9(null,x,z+16,0,'');
- const watch=actors.filter(a=>a.watch18&&a.civil===d.p.id);
+ const watch=actors.filter(a=>a.watch18&&a.role==='Gate guard'&&a.civil===d.p.id);
  assert.equal(watch.length,2);
  assert(watch.every(a=>adult14(a)));
  for(let j=5;j<=16;j++)assert(!blocked(x,z+j,.26,true),d.p.name+' '+j);

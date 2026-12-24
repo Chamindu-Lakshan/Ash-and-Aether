@@ -1,6 +1,6 @@
 // Age is authoritative; cosmetic body profiles cannot grant access to relationship actions.
 function adult14(a){
- if(!a||!Number.isFinite(a.age)||a.age<18)return false;
+ if(!a||!Number.isFinite(a.age)||a.age<18||a.age>110)return false;
  if(/^family14-\d+-[0-3]$/.test(a.id||''))return false;
  return true
 }
@@ -89,25 +89,20 @@ function expression14(a,neck,player,i,gain){
  if(blink)draw(expressionMesh14(i,'blink'),neck,player?gain:white);
  if(scene12?.gesture&&scene12.gesture!=='kiss'||!player&&P.bonds[a.id]?.value>=65||player&&studio6()&&lab7.clip==='Idle')draw(expressionMesh14(i,'smile'),neck)
 }
-// Player opt-in is self-confirmation, not identity verification.
-function mode14(mode){
- if(!Object.hasOwn(modes12,mode)||mode!=='off'&&!P.profile.ageConfirmed14)return notify('Confirm age in Bonds first.');
- P.profile.intimacyMode=mode;save(true);renderPanel()
-}
-function ageConfirm14(yes){P.profile.ageConfirmed14=!!yes;if(!yes)P.profile.intimacyMode='off';save(true);renderPanel()}
+
 function familyPanel14(){
  let a=activeNpc;if(!a?.family14||adult14(a))return '<p>This community member is unavailable.</p>';
  return '<div class="where9"><small>'+ageLabel14(a)+' · '+a.age+' years</small><h3>'+esc(a.name)+'</h3><p>'+esc(a.line)+'</p><p>'+esc(a.task||'With family')+'</p></div><button onclick="closePanel()">Say hello and leave</button>'
 }
 function gestureAllowed14(a){
- if(!a||!adult14(a)||!P.profile.ageConfirmed14||P.profile.intimacyMode==='off'||!nearby13().some(v=>v.id===a.id)||!land14Safe()||!available13(a))return false;
- let r=relation12(a);return r.romanceFlag&&r.affinity>=65&&getBond(a).value>=70&&r.boundary!=='off'&&!a.away&&!a.dead&&P.time>=7&&P.time<22
+ if(!together183(a)||!nearby13().includes(a)||!land14Safe()||!freeNight183(a))return false;
+ const r=relation12(a);return r.romanceFlag&&!r.tension&&P.time>=7&&P.time<22
 }
 function land14Safe(){return !arena&&!P.vault&&!P.ex&&!riding10()&&!work10&&!swing&&P.hp>0&&!actors.some(a=>a.kind==='enemy'&&!a.dead&&dist(a,P)<19)&&!water9()}
 let gesturePending14=null;
 const gestureNames14={hold:'Hold hands',hug:'Share a hug',kiss:'Share a kiss',walk:'Walk hand in hand',dance:'Dance together',sit:'Sit together',cuddle:'Sit and cuddle'};
 function gesturesPanel14(a){
- if(!adult14(a))return '';
+ if(!confirmed183||!adult14(a)||!relation12(a).romanceFlag)return '';
  return '<section class="hearth"><h3>Shared moments</h3><p>Spend time together in person. Ask before each gesture.</p><div class="row">'+Object.entries(gestureNames14).map(([id,name])=>'<button onclick="askGesture14(\''+id+'\')" '+(!gestureAllowed14(a)?'disabled':'')+'>'+name+'</button>').join('')+'</div></section>'
 }
 function askGesture14(id){if(P.room&&['walk','dance'].includes(id))return notify('Find an open space outside.');if(modal!=='dialogue'||!Object.hasOwn(gestureNames14,id)||!gestureAllowed14(activeNpc))return;

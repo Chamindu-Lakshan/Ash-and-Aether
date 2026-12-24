@@ -17,12 +17,12 @@ function near9(){
  let d=Math.hypot(P.x-x,P.z-z);if(d<r)picks.push({x,z,type,label,data,d})
  };
  if(P.room){
- let b=room9();if(P.room.floor)return null;for(let j of [-1,1])at(b.x+2.56*j,b.z+3.67,'window','Swing shutters',{b,j},1.28);
+ let b=room9();if(venue183(b))return nightPrompt183(b);if(P.room.floor)return null;for(let j of [-1,1])at(b.x+2.56*j,b.z+3.67,'window','Swing shutters',{b,j},1.28);
  at(b.x-.52,b.z-1.1,'teach',b.teacher+' · '+shops9[b.u][1],b,4.96);
  at(b.x-2.63,b.z+.83,'visitor','Talk to Lumi',null,1.43);
  }else if(p){
  for(let b of buildings9[p.id]){
- at(b.x,b.doorZ+.4,'enter','Walk in · '+b.name,b,2.88);
+ at(b.x,b.doorZ+.4,'enter',venue183(b)&&!nightOpen183()?'Closed · Opens at 17:00':'Walk in · '+b.name,b,2.88);
  for(let j of [-1,1])at(b.x+2.56*j,b.doorZ+.41,'window','Swing shutters',{b,j},1.68)
  }
  for(let j of [-1,1])at(p.x+j*(p.v?6.4:8.6),p.z-1.19,'stall','Trade at the market',p,3.16);

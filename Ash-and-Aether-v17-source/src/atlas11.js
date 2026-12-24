@@ -34,11 +34,11 @@ function catalog11(){
  for(let a of [{x:0,z:729,name:'Pearl Beach'},{x:-4,z:726,name:'Azurea harbor road'},{x:-117,z:84,name:'Lake Larkfield'},{x:river9(0,1),z:0,name:'Jade River'},{x:river9(0,-1),z:0,name:'Amber River'}])list.push({...a,kind:'water'});
  for(let p of places9){
  if(!p.v)list.push({x:p.x+6,z:p.z+9,name:p.name+' · Harbor access',kind:'port'});
- for(let b of buildings9[p.id])list.push({name:p.name+' · '+b.name+(b.serial>=34?(b.x<p.x?' · West quay':' · East quay'):'')+(b.u===12?' '+(1+buildings9[p.id].filter(t=>t.u===12&&t.serial<b.serial).length):''),ward:b.u===13,inn:b.u===12,kind:'shop',x:b.x,z:b.u===13?b.z+9:b.doorZ+2.5})
+ for(let b of buildings9[p.id])list.push({name:p.name+' · '+b.name+(b.serial>=34&&!venue183(b)?(b.x<p.x?' · West quay':' · East quay'):'')+(b.u===12?' '+(1+buildings9[p.id].filter(t=>t.u===12&&t.serial<b.serial).length):''),ward:b.u===13,inn:b.u===12,kind:venue183(b)?'night':'shop',description:venue183(b)?'18+ · 17:00–02:00 · Lounge upstairs':undefined,x:b.x,z:b.u===13?b.z+9:b.doorZ+2.5})
  }
  return list
 }
-const kinds16={all:'All places',palace:'Royal castles',court:'Palace interiors',frontier:'Wild frontier',farm:'Farms & orchards',hamlet:'Island hamlets',capital:'Capitals',island:'Islands',port:'Harbors',pin:'My pins',village:'Villages',town:'Towns',shop:'Buildings & forges',gate:'Dungeons',trail:'Trails & ruins',stable:'Stables',tame:'Wild mounts',caravan:'Caravans',water:'Waterways'};
+const kinds16={all:'All places',night:'Nightlife · 18+',palace:'Royal castles',court:'Palace interiors',frontier:'Wild frontier',farm:'Farms & orchards',hamlet:'Island hamlets',capital:'Capitals',island:'Islands',port:'Harbors',pin:'My pins',village:'Villages',town:'Towns',shop:'Buildings & forges',gate:'Dungeons',trail:'Trails & ruins',stable:'Stables',tame:'Wild mounts',caravan:'Caravans',water:'Waterways'};
 const frames16=[[ -2050,80,.157],[ -1080,-2740,.119],[3910,-40,.14],[-510,2770,.129],[0,0,1/12]];
 function region16(i){
  let a=chart11;a.region=i;Object.assign(a,{query:'',filter:'all',dx:null,dz:null,label:'',spot:null});
@@ -135,7 +135,7 @@ function pick16(p,x,z){
 }
 function selectSpot11(i){
  let p=catalog11()[i];if(!p)return;pick16(p);
- focus11(p.x,p.z,nautical16()?.21:['palace','court','farm','hamlet'].includes(p.kind)?5:p.kind==='island'?.49:p.kind==='shop'||p.kind==='port'?4.1:1.7);
+ focus11(p.x,p.z,nautical16()?.21:['night','palace','court','farm','hamlet'].includes(p.kind)?5:p.kind==='island'?.49:p.kind==='shop'||p.kind==='port'?4.1:1.7);
  $('chart').scrollIntoView?.({block:'nearest'})
 }
 function setView16(x,z,k){let a=chart11;k=clamp(k,1/12,6);let u=6600-550/k,v=4200-350/k;Object.assign(a,{x:clamp(x,-u,u),z:clamp(z,-v,v),zoom:k})}
@@ -226,7 +226,7 @@ function paintAtlas11(){
   if(!a.sea&&!specific&&k<({pin:0,palace:.12,court:2.2,frontier:.2,capital:0,island:0,farm:.4,hamlet:.23,town:.32,village:.42,gate:.48,shop:2.6,port:1.1,stable:.6}[p.kind]??.88))continue;
   if(markers.some(t=>Math.abs(x-t.x)<14&&Math.abs(y-t.y)<14))continue;
   let t={x,y,p,w:compact?12:8,h:compact?12:8};markers.push(t);used.push(t);a.hits.unshift({...t,w:compact?24:13,h:compact?24:13});
-  let color={palace:'#ffd781',court:'#f0c9ff',frontier:p.recorded?'#83efc0':'#ffab89',pin:'#ff876c',farm:'#caff76',hamlet:'#f0ab73',gate:'#edb7ff',island:'#6ff5e6',port:'#87dcff',shop:'#e6e9d1'}[p.kind]||'#ffda86';
+  let color={night:'#fdb9d2',palace:'#ffd781',court:'#f0c9ff',frontier:p.recorded?'#83efc0':'#ffab89',pin:'#ff876c',farm:'#caff76',hamlet:'#f0ab73',gate:'#edb7ff',island:'#6ff5e6',port:'#87dcff',shop:'#e6e9d1'}[p.kind]||'#ffda86';
   g.save();g.translate(x,y);g.rotate(Math.PI*.25);let r=p.kind==='capital'||p.kind==='pin'?6:4.5;if(compact)r*=1.6;
   g.lineWidth=2.5;g.strokeStyle='#112631';g.fillStyle=color;g.fillRect(-r,-r,r*2,r*2);g.strokeRect(-r,-r,r*2,r*2);
   if(p.kind==='capital'){g.fillStyle='#7e4f26';g.fillRect(-2,-2,4,4)}g.restore();

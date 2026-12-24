@@ -239,3 +239,12 @@ body.scenic17 #hud,body.scenic17 #touch,body.scenic17 #labels,body.scenic17 #unh
  #modalbox .modalhead button{font-size:12px;padding:5px}
  .court182{padding:5px;gap:3px}.court182 button{font-size:12px;padding:5px 1px}
 }
+
+#age183[hidden]{display:none}
+#age183{position:fixed;inset:0;margin:auto;max-width:min(465px,92vw);height:fit-content;background:linear-gradient(145deg,#163a40,#0b1926 80%);color:#e9f2eb;padding:clamp(20px,5vw,38px);border:1px solid #b79a5e;border-radius:18px;box-shadow:0 20px 90px #0009;z-index:99}
+#age183::backdrop{background:#061521de;backdrop-filter:blur(7px)}
+#age183 h2{font:32px Georgia;color:#ffe4b6;margin:14px 0}
+#age183 p{color:#d3dfdd;line-height:1.6}#age183 small{color:#97d7cd;letter-spacing:.14em}
+#age183 div{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+#age183 button{flex:1;min-width:145px;padding:12px;font-size:14px}
+#age183 button:focus-visible{outline:2px solid #9be6dc;outline-offset:3px}

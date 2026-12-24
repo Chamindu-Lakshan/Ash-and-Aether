@@ -25,16 +25,19 @@ const shops9=[
  ['Honey Cottage','Beekeeper',['Beekeeping'],'Collect honey from village hives.'],
  ['Market Hall','Merchant',['Commerce'],'Buy materials or sell your finished work.'],
  ['Inn & guest house','Host',[],'Rest here. Furnish a room of your own.'],
- ['Royal castle','Keeper',[],'Discover our court attire and ceremonial arms.']
+ ['Royal castle','Keeper',[],'Discover our court attire and ceremonial arms.'],
+ ['Lantern House · Brothel','Courtesan',[],'Adults only · 17:00–02:00'],
+ ['Evening salon','Storyteller',[],'Adults only · Private lounge upstairs']
 ];
-const names9=['Una','Iven','Kei','Zahra','Elian','Lian','Jasra','Neri','Dara'],last9=['Farpath','Kiln','Sage','Green','Pepper','Thimble','Reel','Elm','Opal','Flint','Bloom','Penny','Key','Crest'];
+const names9=['Una','Iven','Kei','Zahra','Elian','Lian','Jasra','Neri','Dara'],last9=['Farpath','Kiln','Sage','Green','Pepper','Thimble','Reel','Elm','Opal','Flint','Bloom','Penny','Key','Crest','Rose','Evening'];
 const site9=(p,u,x,z,serial)=>({p,u,x:p.x+x,z:p.z+z,serial,doorZ:p.z+z+4.06,name:shops9[u][0],teacher:names9[p.k.i]+' '+last9[u]});
 const buildings9=places9.map(p=>(p.v?[[3,-11,-10],[12,0,-10],[11,11,-10],[10,13,9],[6,-13,9],[12,0,-23]]:[
  [0,0,-18],[1,-12,-18],[2,12,-18],[3,34,11],[4,-24,-18],[5,24,-18],
  [6,-34,11],[7,-35,-18],[8,35,-18],[9,-23,11],[10,23,11],[11,13,11],[12,-13,11],[13,0,-40],
  ...[-36,-24,-12,12,24,36].flatMap(x=>[[12,x,33],[12,x,-39]]),
  ...[-47,47].flatMap(x=>[-30,-6,17,36].map(z=>[12,x,z])),
- ...[-52,52].flatMap(x=>[56,71,86,101,116].map((z,j)=>[[12,11,5,3,12][j],x,z]))
+ ...[-52,52].flatMap(x=>[56,71,86,101,116].map((z,j)=>[[12,11,5,3,12][j],x,z])),
+ [14,20,44],[15,33,44]
 ]).map(([u,x,z],j)=>site9(p,u,x,z,j)));
 function capital9(x,z){
  let c=continents14[continentAt14(x,z)],best=Infinity,result=realms9[c.kingdoms[0]];for(let i of c.kingdoms){let k=realms9[i],d=(k.x-x)**2+(k.z-z)**2;if(d<best){best=d;result=k}}return result

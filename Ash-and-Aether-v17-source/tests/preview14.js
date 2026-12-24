@@ -20,5 +20,5 @@ const inn=buildings9[k.i*2].find(b=>b.u===12);
 move9({p:k.i*2,b:inn.serial,floor:1},0,3.8,0,'Inn');yaw=.1;pitch=.05;render();shot(2,'Guest quarters','Second-storey inn rooms, rentable beds and stairs');
 const castle=buildings9[k.i*2].find(b=>b.u===13);move9({p:k.i*2,b:castle.serial,floor:1},0,3.7,0,'Library');yaw=-.2;pitch=.06;render();shot(3,'Royal library','The castle’s upper floor');
 move9(null,k.x,k.z+8,0,'Capital');let a=actors.find(a=>a.silk13!=null&&a.civil===k.i*2);P.x=a.x;P.z=a.z+1;py=height(P.x,P.z);a.dir=0;beginPortrait(a);yaw=.14;pitch=.03;render();shot(4,'Resident portrait','Tailored dress, animated locks and face shading');endPortrait();
-P.time=19;talk13(a);let b=getBond(a);b.value=95;b.lastDate=1;let r=relation12(a);r.affinity=95;r.romanceFlag=true;P.profile.ageConfirmed14=true;P.profile.intimacyMode='romantic';askGesture14('hold');startGesture14();stepScene12(2.3);render();shot(5,'A shared moment','Fully clothed hand-holding animation · adult partners');finishScene12(false);
+P.time=19;talk13(a);let b=getBond(a);b.value=95;b.lastDate=1;let r=relation12(a);r.affinity=95;r.romanceFlag=true;askGesture14('hold');startGesture14();stepScene12(2.3);render();shot(5,'A shared moment','Fully clothed hand-holding animation · adult partners');finishScene12(false);
 fs.writeFileSync(process.argv[4]||'/tmp/preview14.jpg',out.toBuffer('image/jpeg',94));

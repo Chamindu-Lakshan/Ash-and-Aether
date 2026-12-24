@@ -1,5 +1,33 @@
 # Ash & Aether XVIII — The Wild Frontier
 
+## 18.3 · Lantern quarters
+
+Open the standalone HTML and confirm that you are 18 or older. This is a self-declaration. Return to title or press Escape to decline. New game, Continue and Import ask again if you declined. The answer stays in browser storage when available. Moving the file, using a private window or clearing browser data may prompt you again. A game save cannot supply confirmation. The game has no age or content switch in Settings.
+
+### Meeting people
+
+Approach a resident and press **E** to talk. Press **R** to open Relationships and find people nearby. Chat or give a gift to earn trust. At 80 you can ask a willing adult out in person. A date adds 10 trust and is available once a day per person. Confirmations are separate for each date, proposal, gesture and private invitation.
+
+| Trust | Stage |
+| --- | --- |
+| 0–19 | Stranger |
+| 20–39 | Acquaintance |
+| 40–59 | Friend |
+| 60–79 | Close friend |
+| 80–89 | Romance available |
+| 90–99 | Committed relationship for a dating couple |
+| 100 | Proposal available for an eligible couple |
+
+Trust alone never starts a relationship. NPCs have their own schedules and boundaries. Reserved partners prefer evening dates and wait until marriage for overnight stays. A nearby committed partner traveling with you grants one extra focus per second within eight metres. Disagreements suspend shared moments and this bonus. Listen in person, then visit again the following day to make peace.
+
+### A night in the capital
+
+Select **Menu → Nightlife · 18+** to track a brothel or evening salon in any of the nine capitals. Both open at 17:00 and close at 02:00. Meet a host, courtesan or storyteller downstairs. Each takes a social evening every third day until 22:00. Take the east stairs to the private lounge for tea or a partner invitation. You can always walk out after closing.
+
+### Starting a household
+
+A proposal costs 100 gold. Once married, stand beside an upstairs inn bed and open **Relationships** to buy that suite together for 300 gold. Track your home, transfer savings in units of 25 gold, or spend 50 from savings to furnish the room. Plan a supper, bring one wheat home between 17:00 and 22:00 and share the meal for stamina and a Bonded bonus. Cancel plans before the deadline if you will be away. A missed supper or a date outside a committed agreement can prompt a conversation about trust. Visit your partner to read the latest eight memories.
+
 ## 18.2 · Royal cities
 
 Choose **Menu → Royal castles**, select a palace, then track its gate. At each capital, walk south to the new district. Approach the bridge from the north and wait for the deck to lower. The moat blocks land travel. Interact at the threshold, inside a hall, or in the center of the gardens to open the court plan. Select a room to mark its doorway or take the overhead tour.
@@ -25,7 +53,7 @@ Run `npm test` after building to include the frontier checks alongside the earli
 
 ## Play offline
 
-Open `Ash-and-Aether-v18.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
+Open `Ash-and-Aether-v18.3.html` (a local source build defaults to `Ash-and-Aether-v18.html`) in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
 
 From your previous game, use **Field Guide → Export JSON**. In V18 choose Import a saved journey. V18 uses the separate slot `ash-aether-realms-18` and reads the V17 slot when available. The data schema stays at 15. Keep your old HTML and exported save, especially if you play using file URLs where browser storage can be isolated by filename. If you import a V14 indoor save, you resume on a safe landing in the same building and on the same floor. The V14 room coordinates were local, so the exact position within that room will change. V15 saves preserve your global position, including progress on a stair flight. Older saves go through the four-continent migration first.
 
@@ -79,7 +107,7 @@ To try it from Dawnwatch, open **M**, search **Solcourt** and track an **Inn & g
 
 - Open **Face & silhouette** in character creation or the outfitter. Adjust jaw width, cheeks, nose depth, eye spacing, shoulder width and hips. Height, muscle, build, race and face presets remain available.
 - The dialogue view updates a live portrait. Mood, trust and nearby activity influence smiles, laughter, blushing and sad expressions. Mouth animation follows speech timing heuristics. It does not transcribe audio or model individual phonemes.
-- Use **R** on foot to open Bonds. Adult partners with 70 trust and 65 affinity can confirm a shared gesture. Choose a short walk holding hands, a dance, a hug, a kiss or a seated moment. Walks use a short automatically chosen clear path. Dance and walk outside. Esc cancels the scene. Relationships remain optional, adult-only and non-graphic.
+- Use **R** on foot to open Bonds. Adult partners with at least 80 trust can confirm a shared gesture. Choose a short walk holding hands, a dance, a hug, a kiss or a seated moment. Walks use a short automatically chosen clear path. Dance and walk outside. Esc cancels the scene. Relationships remain optional, adult-only and non-graphic.
 - Rent an upper-floor inn bed, stand next to it, and use Bonds to invite an eligible adult partner after duties. The fade-to-black evening leads to a morning conversation. Sharing breakfast grants two more hours of Rested. Planning a walk grants two more hours of Bonded. For solo rest press E at the rented bed.
 
 ## Four continents
@@ -104,13 +132,11 @@ To try it from Dawnwatch, open **M**, search **Solcourt** and track an **Inn & g
 - **F** tracks the next forge station. Charge, smelt, shape at the anvil, quench, temper and finish at the grindstone. Repair at the grindstone. Existing life professions, gathering and crafting menus are available.
 - **Z** calls or dismounts a mount. Learn riding at Dawnwatch Stables. On a flying mount use Space to launch/land, R and C to change altitude. Tame wild mounts by tracking, approaching and offering food.
 - **Tab** edit inventory hotbar; Alt+1–9 use its slots.
-- **R** on foot opens Bonds, adult preferences and the resident directory. **Esc** opens the menu. Sound and display settings include detail, cloth substeps and volume buses.
+- **R** on foot opens Relationships and the resident directory. **Esc** opens the menu. Sound and display settings include detail, cloth substeps and volume buses.
 
 ## Adult relationships
 
-The built-in romance content is fully clothed and non-graphic. The privacy setting starts Off. To opt in, use Bonds preferences, self-confirm that you are an adult, then choose Romantic or Fade to black. This is a self-confirmation, not identity or age verification. A person's own romance preferences, affinity, trust, boundaries, schedule and explicit consent still matter.
-
-Chat, gifts, dates, partner or marriage progression, holding hands, hugs, brief kisses and private fade-to-black evenings are available to consenting adult characters. The prompt requires an explicit confirmation. Scene camera and combat controls are locked and can be released with Esc. Cancelling grants no reward. Minors are excluded from the relationship, romance and companion invitation paths. No explicit content or explicit local art packs are provided or loaded.
+All romance is between consenting adults. Children and teenagers have community dialogue only. Shared moments are clothed and non-graphic. A camp or lounge invitation lasts one in-game hour. An overnight stay by a rented or jointly owned bed fades to black and leads to a morning conversation. Press **Esc** to leave a scene without advancing time or earning a reward.
 
 ## Build from source
 

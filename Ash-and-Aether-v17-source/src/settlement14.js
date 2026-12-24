@@ -1,12 +1,14 @@
 // Floors are linked interior zones; retaining the same building ID preserves services.
 function floors14(b){
  if(!b)return [];
+ if(venue183(b))return [0,1];
  if(b.u===13)return [-1,0,1,2,3];
  if(b.u===12)return [-1,0,1,2];
  if(b.u===0)return [0,1];
  return [0];
 }
 function floorName14(b,n){
+ if(venue183(b))return n===1?'Private lounge':'Lantern quarter · 18+';
  return n===-1?'Cellar / vault':n===0?(b.u===13?'Great hall':b.u===12?'Inn reception':'Ground floor'):b.u===13?['','Royal library','Council gallery','Watchtower'][n]:b.u===12?'Guest rooms · floor '+n:'Meeting hall';
 }
 function restoreInn14(v){
@@ -20,12 +22,12 @@ function rent14(room){
  let b=room9(),n=P.room?.floor||0;if(b?.u!==12||n<1||n>2||![0,1,2,3].includes(room))return;
  if(room!==bedNear15())return notify("Approach the room first.");
  let key=innKey14(room),until=P.profile.inn14[key]||0;
- if(until>time9())return rest15();
+ if(owns183(room)||until>time9())return rest15();
  let price=12+(n-1)*6;if(P.gold<price)return notify('The room costs '+price+' gold.');
  P.gold-=price;P.profile.inn14[key]=time9()+24;save(true);notify('Room '+(room+1)+' reserved for 24 hours. Use the bed to rest.')
 }
 function portPrompt14(){if(!land9()||arena||riding10())return null;let p=place9();if(!p||p.v)return null;let x=p.x+6,z=p.z+9;if(Math.hypot(P.x-x,P.z-z)>1.65)return null;return {x,z,label:"Harbor · "+p.name,action9:()=>harbor9(p.k.i)}}
-// Family residents are a separate community population, never included in Bonds or companion systems.
+// The first four family slots are permanently excluded from adult systems.
 const familyNames14=['Ari','Mina','Tovin','Lena','Emi','Ivo','Nala','Rin','Tessa','Oren','Suri','Niko','Alba','Haru','Nia','Bo','Milo','Aya'];
 const ageBands14=[1,7,12,16,21,37,69];
 function spawnFamily14(p,key){
@@ -40,6 +42,7 @@ function familyMind14(a,dt,d){
  if(a.age>=18)return false;
  let g=actors.find(b=>b.id===a.guardian14);
  if(!g)return true;
+ if(venue183(building15(g.x,g.z,1))){a.task='With family at home';walk(a,a.homeX,a.homeZ,1.25,dt);return true}
  if(a.age<3){a.x=g.x+.41*Math.cos(g.dir);a.z=g.z-.41*Math.sin(g.dir);a.dir=g.dir;a.task='With parent';return true}
  if(P.time<7||P.time>=19){a.task='At home';walk(a,g.x,g.z,1.25,dt)}
  else if(d<2.6){a.task='Saying hello';a.dir+=angleDiff(bearing(a,P),a.dir)*Math.min(1,dt*3)}

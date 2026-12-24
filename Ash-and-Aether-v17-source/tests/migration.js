@@ -1,0 +1,33 @@
+// A save written by v10, using a test hero. The original save key must stay untouched.
+const assert=require('node:assert/strict');
+const file=require('node:path').join(__dirname,'v10-save.json');
+let legacy=fs.readFileSync(file,'utf8'),key='ash-aether-realms-10';
+values[key]=legacy;
+loadSave();
+assert(started);
+assert.equal(P.name,'Dawn');assert.equal(P.gold,133);assert.equal(P.level,3);
+assert(P.road.mounted&&P.road.active===1&&P.road.owned===63);
+assert.equal(P.road.tools.Mining,2);assert.equal(waypoint.x,-63);
+assert.equal(P.journey.rep.length,9);assert.equal(values[key],legacy);
+assert.equal(JSON.parse(values[KEY]).schemaVersion,15);
+let save11=values[KEY];
+P=mkState();importSave({files:[{text:async()=>save11}]});await Promise.resolve();
+assert.equal(P.name,'Dawn');assert.equal(P.road.tools.Mining,2);
+assert.equal(P.face,3);assert.equal(P.journey.belt.length,9);
+console.log('PASS v10 save upgrade and v11 import');
+let homeTile=chunks.get('-2,0');
+assert(homeTile);P.x=50;stream();assert(!chunks.has('-2,0'));
+P.x=0;stream();assert.equal(chunks.get('-2,0'),homeTile);
+assert.equal(chunks.size,25);assert(spareChunks11.size<=5);
+let ids=actors.map(t=>t.id);assert.equal(new Set(ids).size,ids.length);
+let clicks=0;on11('step',()=>clicks++);keys.w=true;dismount10();
+for(let i=0;i<80;i++)update(1/60);keys.w=false;
+assert(clicks>0);
+console.log('PASS tile reuse and footfalls');
+aimSky11({clientX:innerWidth*5,clientY:innerHeight*5},10,10);parallax11(.016);
+assert(Math.abs(pan11.x)<28&&Math.abs(pan11.x)>0&&Math.abs(pan11.y)<16);
+openPanel('menu');for(let i=0;i<120;i++)parallax11(1/60);
+assert(Math.abs(pan11.x)<.01);closePanel();
+openPanel('inventory');assert($('body').innerHTML.includes('Equipment comparison'));inspect6(0,3);assert.equal(lookSlots()[0],3);closePanel();
+assert.equal(P.kit.worn[0],0);
+console.log('PASS parallax and non-destructive gear preview')

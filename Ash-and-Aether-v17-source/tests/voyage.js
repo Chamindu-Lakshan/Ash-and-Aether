@@ -1,0 +1,10 @@
+const assert=require('assert');P=mkState();begin();
+const tick=n=>{for(let i=0;i<n;i++)update(1/60)};
+function valid(){let ui=$('body').innerHTML;assert(ui.length>10&&!ui.includes('undefined')&&!ui.includes('NaN'));for(let [,f] of ui.matchAll(/onclick="([^"]+)"/g))new Function(f)}
+harbor9(4);interact();valid();embark9(5);tick(62);
+assert(P.voy.x>5);let prev=P.voy.x;keys.w=true;tick(33);keys.w=false;assert(P.z<3.6);
+cabin9(true);tick(120);assert(P.voy.x>prev);let x=P.voy.x;save(true);loadSave();assert(P.ex==='cabin'&&P.voy.x===x);for(let i=0;i<15000&&!P.voy.arrived;i++)cruise9(1/60);assert(P.voy.arrived);openPanel('explore9');valid();landShip9();assert(P.ex==='port'&&P.life.port===5);console.log('Ferry complete');
+interact();buyShip9(1);assert(P.gold===25&&P.life.boat===1);embark9(4);helm9();assert(P.voy.helm);keys.w=true;keys.d=true;tick(33);assert(P.voy.x<ports9[5].x&&Number.isFinite(P.voy.z));keys.w=keys.d=false;interact();assert(!P.voy.helm);openPanel('explore9');valid();embark9(9);for(let i=0;i<15000&&!P.voy.arrived;i++)cruise9(1/60);assert(P.voy.arrived);landShip9();assert.equal(P.ex,'isle');console.log('Steering complete');
+interact();assert.equal(P.ex,'reef');assert(actors.filter(a=>a.marine).length===2);tick(72);render();console.log('Reef OK');
+harbor9(6);for(let k of ['board','steel','cloth'])give9(k,12);interact();buyShip9(3);valid();assert(P.life.docks===64);buyShip9(4);assert(P.life.boat===2);embark9(10);tick(95);cabin9(true);tick(60);let old=JSON.stringify(P);P=mkState();importSave({files:[{text:async()=>old}]});await Promise.resolve();assert(P.voy.auto&&P.ex==='cabin'&&P.life.docks===64&&P.life.boat===2);console.log('Built pier, brig, import passed');
+trailhead9(4,true);interact();assert.equal(P.ex,'mine');P.x=-3.6;P.z=8;let ore=P.ore;interact();assert(work10);tick(121);assert(P.ore>ore);P.x=0;P.z=-12;interact();assert.equal(P.ex,'deep');interact();assert.equal(P.ex,'mine');trailhead9(5,true);interact();assert.equal(P.ex,'cave');travel('camp');assert(!P.ex&&!P.voy);console.log('Trails passed');

@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict');let key='ash-aether-realms-14',old=fs.readFileSync(require('node:path').join(__dirname,'v14-room.json'),'utf8');values[key]=old;loadSave();
+assert.equal(P.room.floor,2);assert.equal(room9().u,12);assert(Math.abs(P.x-room9().x)<1);assert.equal(py,rise15*2);assert.equal(P.gold,201);assert.equal(values[key],old);assert.equal(JSON.parse(values[KEY]).schemaVersion,15);assert.equal(chunks.size,25);console.log('PASS V14 guest room migrated to the same inn and floor in the town');

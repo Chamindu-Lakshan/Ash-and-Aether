@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict');
+P=mkState();begin();P.time=19;
+const a=activeNpc=actors.find(a=>a.id==='camp-npc0'),b=getBond(a);b.value=93;
+let r=relation12(a);r.romanceFlag=true;assert(boundary12(a));P.profile.ageConfirmed14=true;P.profile.intimacyMode='romantic';assert(!boundary12(a));
+P.time=12;assert(boundary12(a));P.time=19;P.z=138;assert(boundary12(a));P.z=12;
+r.boundary='off';assert(boundary12(a));r.boundary='both';
+let age=a.age;a.age=17;assert(boundary12(a));a.age=age;
+openPanel('dialogue');request12();assert.equal(modal,'confirm12');assert(!scene12);
+r.boundary='off';startScene12();assert(!scene12);r.boundary='both';startScene12();assert(scene12);stepScene12(1);assert($('hud').inert);attack();assert(!swing);finishScene12(false);assert.equal(P.time,19);assert.equal(r.intimacyCount,0);assert(!$('hud').inert);
+openPanel('dialogue');request12();startScene12();stepScene12(12);assert.equal(r.intimacyCount,1);assert(boundary12(a));assert.equal(P.time,20);
+P.day++;P.time=19;P.spouse=a.id;P.profile.intimacyMode='fade_to_black';openPanel('dialogue');request12();startScene12();stepScene12(5);assert.equal(+$('curtain12').style.opacity,1);stepScene12(5);assert.equal(r.intimacyCount,2);assert.equal(P.time,7);assert(P.profile.rested>time9());
+save(true);loadSave();assert.equal(P.profile.bonds[a.id].intimacyCount,2);assert.equal(P.profile.intimacyMode,'fade_to_black');assert.equal(P.profile.bonds[a.id].lastIntimateAt,time9());
+console.log('PASS invitation, consent gates, cancellation, lock, completion, cooldown, save');
+P.time=19;P.points=10;openPanel('skills');learn(0);augment12(0);preset12('save');P.gold=500;preset12('refund');assert.equal(P.points,10);preset12('load');assert(aug12(0));assert.equal(P.points,8);
+openPanel('map');focus11(0,0,.043);assert(chart11.terrain);closePanel();
+for(let i=0;i<4;i++){let t=stations12[i];P.x=t.x;P.z=t.z+1.1;assert(!blocked(P.x,P.z));assert.equal(near12().station,i)}
+P.x=-7;P.z=-9;openPanel('forge');charge12();workForge12('stoke');workForge12('stoke');P.x+=3.15;workForge12('shape',0);save(true);loadSave();assert.deepEqual(P.profile.billet.strikes,[0]);console.log('PASS atlas, mastery, furnace, save mid-shape');
+let n=Array.from(chunks.values()).flatMap(t=>t.nodes9).find(n=>n.j===0);P.x=n.x;P.z=n.z+1;assert(blocked(n.x,n.z));gather9(n);for(let i=0;i<145;i++)update(1/60);assert(!blocked(n.x,n.z));
+P.profile.depth=3;scene9('deep',0,0);hazard12=99.99;tick12(.1);assert.equal(P.ex,'mine');assert.equal(P.profile.depth,0);
+console.log('PASS felling, collision, mine evacuation');
+const v11=fs.readFileSync(require('node:path').join(__dirname,'v11-save.json'),'utf8');
+values['ash-aether-realms-11']=v11;for(let k of [KEY,KEY+'.backup',KEY+'.stage'])delete values[k];loadSave();
+assert.equal(P.name,'Westwind');assert.equal(P.gold,155);assert.equal(P.road.tools.Mining,2);assert(P.road.trip);assert.equal(P.profile.intimacyMode,'off');assert.equal(P.spouse,'camp-npc0');assert.equal(values['ash-aether-realms-11'],v11);
+let q=coachPath10(yards10[9],yards10[4])[P.road.trip.idx];assert(q.x>=P.x);
+console.log('PASS v11 profile, marriage, mount tool and revised road migration');

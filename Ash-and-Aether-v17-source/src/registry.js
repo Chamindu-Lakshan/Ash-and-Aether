@@ -16,6 +16,36 @@ function townNear(x,z,r=P.realm){
  }
  return best
 }
-function height(x,z){if(P.ex||P.vault)return 0;let n=noise(x*.013,z*.013,1),h=(n-.41)*15+(noise(x*.042,z*.042,8)-.5)*2.2+Math.pow(noise(x*.006,z*.006,12),4)*18;for(let t of towns){if(t.realm!==P.realm)continue;let d=(x-t.x)**2+(z-t.z)**2;if(d<54*54)h*=smooth(clamp((Math.sqrt(d)-29)/25,0,1));}return P.realm==='abyss'?h*1.12:oceanCoast14(x,z)<-8?Math.max(-8,oceanCoast14(x,z)*.07):landHeight10(x,z,levelLand9(x,z,h))}
+function height(x,z){if(P.ex||P.vault)return 0;let n=noise(x*.013,z*.013,1),h=(n-.41)*15+(noise(x*.042,z*.042,8)-.5)*2.2+Math.pow(noise(x*.006,z*.006,12),4)*18;for(let t of towns){if(t.realm!==P.realm)continue;let d=(x-t.x)**2+(z-t.z)**2;if(d<54*54)h*=smooth(clamp((Math.sqrt(d)-29)/25,0,1));}return P.realm==='abyss'?h*1.12:oceanCoast14(x,z)<-8?Math.max(-8,oceanCoast14(x,z)*.07):landHeight10(x,z,frontierHeight18(x,z,levelLand9(x,z,h)))}
 function biome(x,z){if(P.ex)return sceneName9();if(P.room)return room9().name;let site=place9(x,z);if(site)return site.name;if(shore9(x,z)<4)return wetName9(x,z);if(P.vault)return vaults8[P.vault.id].name;return townNear(x,z)?.name||zones8[zone8(x,z)][0]}
-function terrainColor(x,z,h){return soil17(x,z)||roadColor10(x,z)|| mountainTint9(x,z,h)||shoreGround9(x,z)||soil12(x,z,h)}
+function terrainColor(x,z,h){return soil17(x,z)||roadColor10(x,z)|| frontierColor18(x,z,h)||mountainTint9(x,z,h)||shoreGround9(x,z)||soil12(x,z,h)}
+
+// V18 frontier prototype. Smooth radial envelopes preserve chunk seams.
+const frontier18=[
+ {name:'Sunsea Downs',x:-145,z:-562,r:148,type:'grass'},
+ {name:'Poppy Reach',x:166,z:-562,r:147,type:'flower'},
+ {name:'Crown of Ice',x:0,z:-3310,r:255,type:'mountain'},
+ {name:'Redwall Cut',x:-1504,z:-62,r:222,type:'canyon'},
+ {name:'Wyrm Hollow',x:752,z:165,r:136,type:'pit'}
+];
+function frontierAt18(x,z){
+ if(!land9())return null;
+ for(const a of frontier18){let d=Math.hypot(x-a.x,z-a.z)/a.r;if(d<1)return {a,d,w:1-smooth(clamp((d-.55)/.45,0,1))}}
+ return null
+}
+function frontierHeight18(x,z,h){
+ const f=frontierAt18(x,z);if(!f||shore9(x,z)<24||place9(x,z,24)||estate17(x,z,20))return h;
+ const {a,d,w}=f,u=x-a.x,v=z-a.z;
+ let t=h;
+ if(a.type==='grass'||a.type==='flower')t=5+2*Math.sin(u*.024)+1.8*Math.cos(v*.019);
+ if(a.type==='mountain')t=h+105*Math.pow(1-d,1.5)+22*Math.pow(Math.abs(Math.sin(u*.025+v*.011)),3);
+ if(a.type==='pit')t=h-48*Math.pow(Math.max(0,1-d*d),2);
+ if(a.type==='canyon')t=h-32*Math.exp(-Math.pow((v-16*Math.sin(u*.025))/24,2));
+ return mix(h,t,w*smooth(clamp((shore9(x,z)-24)/24,0,1)))
+}
+function frontierColor18(x,z,h){
+ const f=frontierAt18(x,z);if(!f||shore9(x,z)<24||place9(x,z,24)||estate17(x,z,20))return;
+ const c={grass:0x879b49,flower:0x76934e,mountain:h>65?0xe2e7e8:0x838b86,pit:0x927a60,canyon:0xb18060}[f.a.type];
+ const base=soil12(x,z,h),t=hex(c),w=f.w;
+ return base.map((v,i)=>mix(v,t[i],w*.85))
+}

@@ -8,7 +8,7 @@ const continents14=[
 ];
 const landShift14=[[0,-2400],[0,-2400],[0,-2400],[0,0],[0,0],[2600,0],[0,2400],[0,2400],[2600,0]];
 function continentOfKingdom14(i){return continents14.findIndex(c=>c.kingdoms.includes(i));}
-function continentYard14(i){return i===9?0:continentOfKingdom14(i)}
+function continentYard14(i){return i>=9?0:continentOfKingdom14(i)}
 function local14(x,z,i=continentAt14(x,z)){let k=continents14[i].kingdoms[0],s=landShift14[k];return [x-s[0],z-s[1]]}
 function regionOffset14(i){return landShift14[i]}
 function seaLane14(i,j){return i!==j&&!!ports9[i]&&!!ports9[j]}

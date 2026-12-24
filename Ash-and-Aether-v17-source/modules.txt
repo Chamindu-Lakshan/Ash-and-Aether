@@ -82,4 +82,11 @@ src/relationships183.js
 src/household183.js
 src/night183.js
 src/court19.js
+src/solcourt191.js
+src/lionspire191.js
+src/masonry191.js
+src/palace191.js
+src/people191.js
+src/planner191.js
+src/ornament191.js
 src/boot.js

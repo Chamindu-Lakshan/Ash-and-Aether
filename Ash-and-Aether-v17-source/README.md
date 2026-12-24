@@ -1,8 +1,27 @@
-# Ash & Aether XIX — The Age of Kingdoms
+# Ash & Aether V19.1 — Solcourt
 
-Open the standalone HTML in a desktop browser. V19 runs offline and includes the game assets. From Dawnwatch, follow the southern road to Solcourt. Open **Esc → City & court plans** and pick a district, gate or person to mark a destination. A marker never moves your character.
+Open the standalone HTML in a desktop browser. The game and its assets run offline. For an existing character, export your save from the previous game before opening this file. Use **Continue** if your browser shares local storage between the files. Otherwise import your JSON save. V19.1 writes to a new slot and looks for V19 and older saves if that slot is empty.
 
-## First walk through Solcourt
+## First trip to the east bank
+
+1. Open **Esc → Explore Solcourt**. Select **Track nearest coach stop**. Dawnwatch Stables is at (34, 31), southeast of the training field. Old Solcourt Stables is at (68, 171).
+2. At the stables, press **E** and choose the Grand Exchange or Lionspire. An open cart costs 4 gold and a covered coach costs 9. The cart crosses the river and follows the avenue. Press **E** to get off on a clear stretch. To walk instead, head east along the road at Z = 68 and cross Rivergate bridge.
+3. Use **Districts** to track one of 18 destinations, including Old Solcourt. **Castle** shows the three defensive rings. **Floors** shows the four wings, stairs and your current position. **Services** lists landmarks, your town house and the nearest inn. Click a numbered destination to follow it. The atlas also has a Solcourt wards filter.
+4. Enter a building on foot through its street-facing opening. Press **E** inside for available services or near a resident to talk. Stalls trade from 07:00 to 20:00. Inns offer overnight stays. Buying a residence gives you a rest point independent of your original shared household. The earlier guilds, salons, forging stations and household suites remain in Old Solcourt.
+5. Follow the central avenue north to Crown Heights. Cross the three drawbridges. On the courtyard side of each gate, turn west to reach the foot of the rampart stair. Walk east up it and turn south onto the wall. For a higher lookout, approach the north end of the tower stair and walk south.
+6. Walk north into the Hall of the Sun. The royal family visits from 15:00 until 17:45. For the main stairs, step to the east side of the red carpet. Start at the **south** end to go up and the **north** end to go down. Walk back along the carpet between flights. Follow the cross corridors to reach the side rooms. Search the northeast chamber on B4 for a one-time reward.
+
+## How the expansion works
+
+- Solcourt occupies a continuous 384 by 960 metre east-bank strip. Six terraces rise 50 metres from the commons to the crown. This layout fits the existing campaign geography, Jade River, roads and frontier landmarks. Three bridges connect the western approach.
+- The new plots add 312 enterable buildings, including ten castle outbuildings. The main keep has seven interior levels above ground, four below, a roof walk and 176 side chambers. It has a separate entrance and floor plan from Lionspire Old Court.
+- The city streams nearby plots in 48 metre chunks. A home resident is assigned to each plot. A further 176 duty positions are distributed across the keep, with 18 walking patrols and six sentinels. Residents follow clock-based schedules. Off-screen activities and royal transfers between courts use the clock. The simulation does not model a population of thousands.
+- Opening a plan pauses play. Street directions use avenue turns and gate markers. They do not navigate around every obstacle. Only the current compass pin persists after reload, so reselect a destination to restart directions.
+- The three new drawbridges remain lowered. The Old Court retains the moving drawbridge. The new town houses offer ownership and rest. Go to the original suites for shared savings and furnishings. Certain buildings share interior patterns, and decorative props can overlap the camera at tight angles.
+
+## Earlier areas and controls
+
+
 
 1. From the market on foot, open **City & court plans → Survey from above**. Escape ends the camera tour. The kingdom selector lets you compare settlement plans. Switch between a capital and its village with the button beside the selector.
 2. Find the old keep north of the guilds. Its upper floors and vault remain accessible. Follow the road south past the market and through the two towers to reach the elevated palace.
@@ -18,7 +37,7 @@ Open the standalone HTML in a desktop browser. V19 runs offline and includes the
 | Skyrime | Ironfrost Mountain Citadel | Stepped pylons, forge lights and granite roofs |
 | Hanami | Crimson Crane Castle | Tiered keep, vermilion galleries and koi pools |
 | Orasun | Palace of the Golden Sun | Reflecting pools, sandstone terraces and tall lantern towers |
-| Solcourt | Lionspire Grand Castle | Twin garden spires, clerestory windows and a rose court |
+| Solcourt | Lionspire Old Court | Twin garden spires, clerestory windows and a rose court |
 | Jade Quay | Jade Eternal Palace | Lantern trees and a crystal grove |
 | Rosevault | Rose Crown Palace | Domed halls, paired colonnades and the marble court |
 | Azurea | Pearlwater Royal Palace | Striped beacons and water gardens |
@@ -28,13 +47,13 @@ Each court uses a distinct arrangement of the council hall, royal chambers, armo
 
 The nine households have 99 named residents in total. Each has a king, queen, adult heir, noble, steward, attendant, gardener and four wall guards. Their routes follow the game clock and resume when their district streams in. Guards patrol continuously. Court duties take precedence over travel invitations. The household schedule represents work, meals and sleep through locations, tasks and dialogue. Some activities share idle animations.
 
-## Scope of this build
+## V19.0 baseline
 
 V19.0 keeps the four continents and the existing campaign distances. Each royal capital has 58 registered buildings and each village has 17, plus the palace structures and outdoor landmarks. These are compact settlements with one principal village per kingdom. The multi-kilometre cities, thousands of simulated residents, succession, faction warfare and underground cities in the long-term proposal remain future work.
 
 ## Moving a V18.3 household
 
-If the old game and new game share browser storage, **Continue** can read the V18 save without overwriting it. For a different file or browser, export JSON from the previous game's Field Guide and import it in V19. The new save key is `ash-aether-realms-19`. Old indoor saves resume on a safe landing of the same building and floor. Room ownership, furniture, balances and relationship history travel with the save. Browser age confirmation stays separate from save data.
+If the old game and new game share browser storage, **Continue** can read the V18 save without overwriting it. For a different file or browser, export JSON from the previous game's Field Guide and import it in V19. The V19.1 save key is `ash-aether-realms-19.1`. Old indoor saves resume on a safe landing of the same building and floor. Room ownership, furniture, balances and relationship history travel with the save. Browser age confirmation stays separate from save data.
 
 ## 18.3 · Lantern quarters
 
@@ -87,7 +106,7 @@ Run `npm test` after building to include the frontier checks alongside the earli
 
 ## Play offline
 
-Open `Ash-and-Aether-v19.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
+Open `Ash-and-Aether-v19.1.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
 
 The save schema stays at 15. Keep your previous HTML and an exported save, especially on browsers that isolate file storage by filename. Earlier saves use the four-continent migration where applicable.
 
@@ -183,12 +202,12 @@ Requires Python 3, ImageMagick identify, EGL/GLESv2 with a surfaceless driver su
 
 The build checks image dimensions and hashes, compiles shader pairs, and embeds all ordered script modules. To reproduce the expansion checks:
 
-    node tests/run.cjs Ash-and-Aether-v19.html tests/harvest17.js
-    node tests/run.cjs Ash-and-Aether-v19.html tests/views17.js
-    node tests/run.cjs Ash-and-Aether-v19.html tests/shores16.js
-    node tests/run.cjs Ash-and-Aether-v19.html tests/walk15.js
-    node tests/run.cjs Ash-and-Aether-v19.html tests/moments15.js
-    node tests/run.cjs Ash-and-Aether-v19.html tests/migration15.js
+    node tests/run.cjs Ash-and-Aether-v19.1.html tests/harvest17.js
+    node tests/run.cjs Ash-and-Aether-v19.1.html tests/views17.js
+    node tests/run.cjs Ash-and-Aether-v19.1.html tests/shores16.js
+    node tests/run.cjs Ash-and-Aether-v19.1.html tests/walk15.js
+    node tests/run.cjs Ash-and-Aether-v19.1.html tests/moments15.js
+    node tests/run.cjs Ash-and-Aether-v19.1.html tests/migration15.js
 
 The tests use a software rendering stub. They are deterministic simulations, not a complete real-browser compatibility test.
 

@@ -64,7 +64,7 @@ function dock9(x,z){
  let u=Math.round(z/240)*240;
  return Math.abs(z-u)<2.24&&Math.abs(x-river9(u,Math.sign(x)))<19
 }
-function water9(x=P.x,z=P.z){return land9()&&shore9(x,z)<0&&!dock9(x,z)&&!onRoad10(x,z)}
+function water9(x=P.x,z=P.z){if(city191(x,z))return false;return land9()&&shore9(x,z)<0&&!dock9(x,z)&&!onRoad10(x,z)}
 function wetName9(x=P.x,z=P.z){
  if(oceanCoast14(x,z)<25)return shore9(x,z)>0?'Continental coast':'Sapphire Ocean';
  let [lx,lz]=local14(x,z);if(Math.abs(lx)>278&&Math.abs(lx)<403&&Math.abs(lx-river9(lz,Math.sign(lx)))<16)return lx>0?'Jade River':'Amber River';

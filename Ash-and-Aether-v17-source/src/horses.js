@@ -134,7 +134,7 @@ function drawLand10(){
  let l=P.road,q=ride10;
  if(l.trip)coachDraw10(P.x,P.z,playerYaw,l.trip.miles,q.speed,l.trip.covered);
  else if(l.mounted)horse10At(P.x,py,P.z,playerYaw,l.active,q.step,q.speed,true,q.air,q.lean);
- for(let a of yards10)if(dist(P,a)<40){
+ for(let a of yards10)if(a.coach>=10&&dist(P,a)<36){if(!l.trip)coachDraw10(a.x+5.5,a.z-.5,0,0,0,true)}else if(dist(P,a)<40){
  for(let j of [-1,1]){let x=a.x+8+j*1.55,z=a.z-4.17;horse10At(x,height(x,z),z,-j*.26,j<0?0:1,0,0)}
  if(!l.trip&&dist(P,a)<30)coachDraw10(a.x-5.3,a.z-9,.13,0,0,true)
  }

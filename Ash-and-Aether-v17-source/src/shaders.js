@@ -10,7 +10,7 @@ function bakeSun(){
  pen.fillStyle='#fff';pen.fillRect(0,0,768,768);
  pen.setTransform(8,0,0,8,384-shadeX*8,384-shadeZ*8);
  function oval(x,z,r,w,h,alpha){pen.beginPath();pen.ellipse(x,z,w,h,r,0,TAU);pen.fillStyle='rgba(5,9,16,'+alpha+')';pen.fill()}
- for(let c of colliders){
+ for(let c of (city191()?lots191:colliders)){
  let {x,z,rx,rz}=c;if(Math.abs(x-shadeX)>61||Math.abs(z-shadeZ)>61)continue;
  if(rx>.49){
  oval(x-rx*.54,z-rz*.31,.38,rx*1.63,rz*1.16,.33);

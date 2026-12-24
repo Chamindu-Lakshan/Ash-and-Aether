@@ -9,6 +9,6 @@ assert(P.room&&P.room.p===8&&P.room.b===14&&P.room.floor===2);
 assert.equal(py,2*rise15);assert(Math.abs(P.x-room9().x)<1);
 P.x=room9().x-.53;P.z=room9().z-1.42;assert(owns183());
 assert(P.profile.bonds[P.spouse].history.length>=4);
-assert.equal(values[prev],text);assert.equal(KEY,'ash-aether-realms-19');
+assert.equal(values[prev],text);assert.equal(KEY,'ash-aether-realms-19.1');
 save(true);loadSave();assert(owns183());assert.equal(values[prev],text);
 console.log('PASS V18.3 save, relocated second-floor suite, spouse, furnishings, memories, savings and original slot');

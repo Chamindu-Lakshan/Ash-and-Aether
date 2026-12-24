@@ -124,7 +124,7 @@ function lockHUD12(){
  if(modal==='defeat')clearKeys12()
 }
 function panel12(id){
- let v={plans19:['City & court plans',plans19],salon183:['Private lounge',salon183],offer183:['A question for two',proposal183],morning15:['Good morning',morningPanel15],family14:['Community resident',familyPanel14],gesture14:['Confirm gesture',gestureConfirm14],continents14:['Four continents',continentPanel14],directory13:['New residents',directory13],vows13:['Marriage agreement',vows13],invite12:['Private invitation',()=>bio13(activeNpc)+partner12()],confirm12:['Confirm invitation',confirmPanel12],options12:['Sound & display',mixPanel12],skills:['Mastery constellation',tree12],field12:['Field journal',fieldPanel12]}[id];
+ let v={sol191:['Solcourt · The Golden Capital',planner191],shop191:['Solcourt · Local services',shop191],plans19:['City & court plans',plans19],salon183:['Private lounge',salon183],offer183:['A question for two',proposal183],morning15:['Good morning',morningPanel15],family14:['Community resident',familyPanel14],gesture14:['Confirm gesture',gestureConfirm14],continents14:['Four continents',continentPanel14],directory13:['New residents',directory13],vows13:['Marriage agreement',vows13],invite12:['Private invitation',()=>bio13(activeNpc)+partner12()],confirm12:['Confirm invitation',confirmPanel12],options12:['Sound & display',mixPanel12],skills:['Mastery constellation',tree12],field12:['Field journal',fieldPanel12]}[id];
  if(!v)return false;
  $('modalTitle').textContent=v[0];$('modalSub').textContent='Ash & Aether';$('body').innerHTML=v[1]();if(id==='skills')mountTree12();return true
 }

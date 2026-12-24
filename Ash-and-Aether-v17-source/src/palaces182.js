@@ -18,7 +18,7 @@ function palaceAt182(x=P.x,z=P.z){
 }
 function palaceMap182(){
  return precincts182.flatMap(p=>[
-  {name:p.name+' · '+p.k.city,kind:'palace',description:p.description,x:p.x,z:p.z-35},
+  {name:p.name+' · '+p.k.city,kind:p.k.i===4?'district':'palace',description:p.description,x:p.x,z:p.z-35},
   ...[-1,1].map(s=>({name:p.k.city+' · '+(s<0?'West':'East')+' wall stairs',kind:'watch',x:p.x+s*31.55,z:p.z-4.4,description:p.walk})),
   ...p.halls.map(h=>({name:p.k.city+' · '+h.name,kind:'court',description:'Enter through '+p.name,x:h.x,z:h.z+h.face*(h.l+1.6)}))
  ])

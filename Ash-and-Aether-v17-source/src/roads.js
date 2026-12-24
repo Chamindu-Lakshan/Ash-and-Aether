@@ -1,5 +1,5 @@
 // Trailheads and stable yards occupy persistent surface coordinates.
-const yards10=[...realms9.map(k=>({x:k.x+68,z:k.z+33,name:k.city+' Stables',town:k.city,coach:k.i})),{x:34,z:31,name:'Dawnwatch Stables',town:'Dawnwatch',coach:9}].map((q,i)=>({...q,code:'s'+i,kind:'stable'}));
+const yards10=[...realms9.map(k=>({x:k.x+68,z:k.z+33,name:k.city+' Stables',town:k.city,coach:k.i})),{x:34,z:31,name:'Dawnwatch Stables',town:'Dawnwatch',coach:9},{x:480,z:68,name:'Exchange stop',town:'Grand Exchange',coach:10},{x:480,z:-183,name:'Castle stop',town:'Lionspire',coach:11}].map((q,i)=>({...q,code:'s'+i,kind:'stable'}));
 const doors10=vaults8.map((v,i)=>({x:[-63,177,-188][i],z:[-26,273,101][i],name:v.name,code:'d'+i,kind:'gate',dungeon:i}));
 const trailSpots10=trails9.map(([name,x,z],i)=>({name,x,z,code:'t'+i,kind:'trail'}));
 const wildSpots10=routes8.slice(0,5).map(([name,x,z],i)=>({name,x,z,code:'w'+i,kind:'trail'}));
@@ -115,7 +115,7 @@ function nearestYard10(){
  let best=yards10[9];for(let q of yards10)if(dist(P,q)<dist(P,best))best=q;return best
 }
 function yardHere10(){if(!land9())return null;let q=nearestYard10();return dist(P,q)<7?q:null}
-function coachPath10(a,b){
+function coachPath10(a,b){if(a.coach>=10||b.coach>=10)return path191(a,b);
  let path=[{x:a.x,z:a.z}];if(continentYard14(a.coach)===0&&continentYard14(b.coach)===0&&a.x!==b.x)path.push({x:a.x,z:68},{x:b.x,z:68});path.push({x:b.x,z:b.z});
  return curvePath12(a,b,path)
 }

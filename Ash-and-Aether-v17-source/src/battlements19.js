@@ -5,7 +5,7 @@ const courts19=[
  ['Ironfrost Mountain Citadel',2,-1,[4,1,3,2],[12,14,14,12],10,'Iron gallery','The smiths’ quadrangle'],
  ['Crimson Crane Castle',-2,0,[3,4,2,1],[16,12,13,16],7,'Crane walk','The vermilion court'],
  ['Palace of the Golden Sun',3,2,[2,3,1,4],[14,13,15,12],9,'Sun terrace','The court of mirrors'],
- ['Lionspire Grand Castle',0,0,[1,4,3,2],[14,14,14,14],9,'Crown walk','The rose court'],
+ ['Lionspire Old Court',0,0,[1,4,3,2],[14,14,14,14],9,'Crown walk','The rose court'],
  ['Jade Eternal Palace',-3,2,[3,2,4,1],[12,15,15,13],8,'Moon walk','The jade cloister'],
  ['Rose Crown Palace',2,1,[4,3,1,2],[15,15,13,13],10,'Vintners’ gallery','The marble court'],
  ['Pearlwater Royal Palace',-1,-1,[1,2,3,4],[13,13,16,12],8,'Admiralty walk','The tide court'],

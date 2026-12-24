@@ -30,7 +30,7 @@ function location16(){
 }
 function catalog11(){
  if(nautical16())return [...islands16,...realms9.map((p,i)=>({name:p.city+' Harbor',x:p.x,z:p.z,kind:'port',port:i}))];
- let list=[...palaceMap182(),...islands16,...estates17,...journal18(),...stations12.filter(s=>s.realm===P.realm),...places9.map(p=>({...p,kind:p.v?'village':'capital'})),...towns.filter(t=>t.realm==='surface').map(p=>({...p,kind:'town'})),...spots10,...ruins14,...P.journey.marks.map((m,i)=>({...m,kind:'pin',mark:i})),...P.journey.convoys.map((c,i)=>({...c,name:(c.status==='ambush'?'Ambush · ':'Convoy · ')+yards10[c.to].town,kind:'caravan',caravan:i}))];
+ let list=[...wards191.map(a=>({...a,kind:"district"})),...halls191.map(a=>({...a.entry,kind:"district"})),{x:480,z:-305,name:seat191.label,kind:"palace"},...palaceMap182(),...islands16,...estates17,...journal18(),...stations12.filter(s=>s.realm===P.realm),...places9.map(p=>({...p,kind:p.v?'village':'capital'})),...towns.filter(t=>t.realm==='surface').map(p=>({...p,kind:'town'})),...spots10,...ruins14,...P.journey.marks.map((m,i)=>({...m,kind:'pin',mark:i})),...P.journey.convoys.map((c,i)=>({...c,name:(c.status==='ambush'?'Ambush · ':'Convoy · ')+yards10[c.to].town,kind:'caravan',caravan:i}))];
  for(let a of [{x:0,z:729,name:'Pearl Beach'},{x:-4,z:726,name:'Azurea harbor road'},{x:-117,z:84,name:'Lake Larkfield'},{x:river9(0,1),z:0,name:'Jade River'},{x:river9(0,-1),z:0,name:'Amber River'}])list.push({...a,kind:'water'});
  for(let p of places9){
  if(!p.v)list.push({x:p.x+6,z:p.z+9,name:p.name+' · Harbor access',kind:'port'});
@@ -38,7 +38,7 @@ function catalog11(){
  }
  return list
 }
-const kinds16={all:'All places',watch:'Wall stairs',night:'Nightlife · 18+',palace:'Royal castles',court:'Palace interiors',frontier:'Wild frontier',farm:'Farms & orchards',hamlet:'Island hamlets',capital:'Capitals',island:'Islands',port:'Harbors',pin:'My pins',village:'Villages',town:'Towns',shop:'Buildings & forges',gate:'Dungeons',trail:'Trails & ruins',stable:'Stables',tame:'Wild mounts',caravan:'Caravans',water:'Waterways'};
+const kinds16={all:'All places',district:'Solcourt wards',watch:'Wall stairs',night:'Nightlife · 18+',palace:'Royal castles',court:'Palace interiors',frontier:'Wild frontier',farm:'Farms & orchards',hamlet:'Island hamlets',capital:'Capitals',island:'Islands',port:'Harbors',pin:'My pins',village:'Villages',town:'Towns',shop:'Buildings & forges',gate:'Dungeons',trail:'Trails & ruins',stable:'Stables',tame:'Wild mounts',caravan:'Caravans',water:'Waterways'};
 const frames16=[[ -2050,80,.157],[ -1080,-2740,.119],[3910,-40,.14],[-510,2770,.129],[0,0,1/12]];
 function region16(i){
  let a=chart11;a.region=i;Object.assign(a,{query:'',filter:'all',dx:null,dz:null,label:'',spot:null});
@@ -159,7 +159,7 @@ function routePoint11(){let a=chart11;if(a.dx==null){$('readMap11').textContent=
 function paintAtlas11(){
  let a=chart11,origin=location16(),g=$('chart').getContext('2d'),k=a.zoom,px=x=>550+(x-a.x)*k,pz=z=>350+(z-a.z)*k;
  const compact=($('chart').clientWidth||1100)<650;
- a.hits=[];g.save();surface16(g,a);
+ a.hits=[];g.save();surface16(g,a);if(!a.sea&&k>.43&&Math.abs(px(480)-550)<580+192*k&&Math.abs(pz(48)-350)<380+480*k)plotMap191(g,k,px(0),pz(0));
  if(!a.sea&&k>1.1)for(let f of estates17){
  if(Math.abs(px(f.x)-550)>720||Math.abs(pz(f.z)-350)>510)continue;
  for(let bed of f.beds){g.fillStyle=f.crop==='rice'?'#6cabbc':f.crop==='wheat'?'#dfb756':f.crop==='flower'?'#cb91aa':'#83bc61';g.fillRect(px(bed.x-5),pz(bed.z-4),10*k,8*k)}

@@ -1,5 +1,5 @@
 function update(dt){
- worldTime+=dt;if(!started||modal)return;familyClock183();bridgeTick182(dt);tick11(dt);tick12(dt);seaTrade14(dt);tick10(dt);if(P.voy)cruise9(dt);if(waypoint?.convoy!=null){let t=P.journey.convoys[waypoint.convoy];if(t){waypoint.x=t.x;waypoint.z=t.z}}if(waypoint&&!waypoint.id&&dist(P,waypoint)<4){waypoint=P.road.pin=null;notify('Waypoint reached')}arenaStep(dt);if(modal)return;combatClock+=dt;P.time+=dt*.055;if(P.time>=24){P.time-=24;P.day++;updateSeason8()}
+ worldTime+=dt;if(!started||modal)return;familyClock183();bridgeTick182(dt);tick11(dt);tick12(dt);seaTrade14(dt);tick10(dt);if(P.voy)cruise9(dt);if(waypoint?.convoy!=null){let t=P.journey.convoys[waypoint.convoy];if(t){waypoint.x=t.x;waypoint.z=t.z}}direction191();if(waypoint&&!waypoint.id&&dist(P,waypoint)<4){waypoint=P.road.pin=null;notify('Waypoint reached')}arenaStep(dt);if(modal)return;combatClock+=dt;P.time+=dt*.055;if(P.time>=24){P.time-=24;P.day++;updateSeason8()}
  if(noticeT>0&&(noticeT-=dt)<=0)$('notice').textContent='';
  guardAge+=dt;stagger=Math.max(0,stagger-dt);P.hit=Math.max(0,(P.hit||0)-dt);shake*=.84;rollCD=Math.max(0,rollCD-dt);
  chainClock-=dt;counter-=dt;queued-=dt;lastAttack=Math.max(0,lastAttack-dt);dodgeT=Math.max(0,dodgeT-dt);cool=cool.map(v=>Math.max(0,v-dt));
@@ -15,11 +15,11 @@ function update(dt){
  if(riding10())rideStep10(wx,wz,dt);else{if(work10)spd=0;velX=mix(velX,wx*spd,1-Math.exp(-16*dt));velZ=mix(velZ,wz*spd,1-Math.exp(-16*dt))}
  let px=P.x,pz=P.z;
  if(P.road.trip)coachStep10(dt);else if(airborne11())flyStep11(dt);else moveEntity(P,velX*dt,velZ*dt);P.stride=(P.stride||0)+Math.hypot(P.x-px,P.z-pz)*1.92;
- syncHouse15();stepWall19();if(!airborne11()){vy-=19*dt;py+=vy*dt;let h=floorY15();if(P.road.trip||riding10()&&ride10.air===0){py=h;vy=0}if(py<=h){if(riding10())ride10.air=0;if(vy< -3.9){landing=Math.min(1,-vy*.12);let r=bodyCache.get(P)||newBody7(P);r.landV=Math.min(5,-vy*.65)}py=h;vy=0}}landing=Math.max(0,landing-dt*4.4);simulateFabric(dt);casting=Math.max(0,casting-dt);
+ syncHouse15();stepWall19();step191();if(!airborne11()){vy-=19*dt;py+=vy*dt;let h=floorY15();if(P.road.trip||riding10()&&ride10.air===0){py=h;vy=0}if(py<=h){if(riding10())ride10.air=0;if(vy< -3.9){landing=Math.min(1,-vy*.12);let r=bodyCache.get(P)||newBody7(P);r.landV=Math.min(5,-vy*.65)}py=h;vy=0}}landing=Math.max(0,landing-dt*4.4);simulateFabric(dt);casting=Math.max(0,casting-dt);
  let t=townNear(P.x,P.z);if(t&&!P.visited.includes(t.id)){P.visited.push(t.id);notify('Discovered '+t.name);checkQuest()}
  sweep(dt);updateShots(dt);
  for(let a of [P,...actors]){
- if(a.away)continue;if(a.dead>0){a.dead-=dt;if(a.dead<=0){a.dead=0;a.hp=a.maxHp;a.x=a.homeX;a.z=a.homeZ;a.alert=a.wind=a.stun=a.poise=a.broken=a.brace=a.observed=a.fleeUntil=a.surroundUntil=0;a.fled=false}continue}
+ if(a===buddy&&a.bank191)a.y15=height(a.x,a.z)+(city191()?P.lift191:0);if(a.bank191&&a!==buddy){mind191(a,dt);continue}if(a.away)continue;if(a.dead>0){a.dead-=dt;if(a.dead<=0){a.dead=0;a.hp=a.maxHp;a.x=a.homeX;a.z=a.homeZ;a.alert=a.wind=a.stun=a.poise=a.broken=a.brace=a.observed=a.fleeUntil=a.surroundUntil=0;a.fled=false}continue}
  if(a.kx||a.kz)forceStep(a,dt);
  if(a===P)continue;
  a.hit=Math.max(0,a.hit-dt);a.cd-=dt;a.moving=false;let d=dist(P,a);
@@ -30,7 +30,7 @@ function update(dt){
  if(a.kind==='enemy')thinkEnemy(a,dt,d);else if(a.kind==='npc')thinkResident(a,dt,d);
  if(modal)return
  }
- advanceBody7(P,dt);if(!P.room&&!P.ex){if(!place9()&&!water9())ecology8(dt);else scuff8(dt);dog9(dt);updateDungeon8()}
+ advanceBody7(P,dt);if(!P.room&&!P.ex){if(!city191()&&!place9()&&!water9())ecology8(dt);else scuff8(dt);dog9(dt);updateDungeon8()}
  let district=place9();if(district&&!P.life.seen.includes(district.id)){P.life.seen.push(district.id);train9('Exploration',3);notify('Discovered '+district.name)}
  for(let a of actors)if(!a.away&&!a.dead&&(a.kind==='npc'||a.kind==='enemy'&&a.species!=='beast')&&dist(P,a)<48)advanceBody7(a,dt);
  fx=fx.filter(f=>(f.t-=dt)>0);floaters=floaters.filter(f=>(f.t-=dt)>0);checkQuest()

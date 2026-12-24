@@ -30,7 +30,7 @@ function startRoadBattle11(t){
 function endRoadBattle11(t,success){
  let nearby=dist(P,t)<44;
  actors=actors.filter(a=>a.caravan!==t);roadUnits11.delete(t);
- let k=t.to===9?4:t.to;
+ let k=t.to>=9?4:t.to;
  if(success){
  t.status='moving';t.raided=true;
  if(nearby){P.journey.escorts++;P.gold+=42;rep11(k,4);exp(60);notify('Caravan saved · 42 gold and 60 XP');save(true)}
@@ -67,7 +67,7 @@ function trafficStep11(dt){
  t.x+=Math.sin(dir)*step;t.z+=Math.cos(dir)*step;t.miles+=step;
  if(dist(t,q)<.01){
  if(t.idx+1===path.length){
- let k=t.to===9?4:t.to;stockChange11(k,orders11[k][1],4);t.status='rest';t.wait=12;
+ let k=t.to>=9?4:t.to;stockChange11(k,orders11[k][1],4);t.status='rest';t.wait=12;
  if(d<27)notify('Delivery arrived · '+b.town);continue
  }else t.idx++
  }
@@ -103,7 +103,7 @@ function repairCargo11(i){
 function roadside11(){
  let u=P.journey.convoys;
  return `<div class="where9"><small>${P.gold} GOLD · ${qty9('wood')} TIMBER</small><h3>Merchant road</h3><p>Track a wagon to defend it. A rescue earns 42 gold and raises your standing. A lost shipment raises prices. Within 12 m of an ambush, spend one timber and 8 gold to restore 40 cargo health.</p></div>`+u.map((t,i)=>{
- let price=orders11[t.to===9?4:t.to][1],close=dist(P,t)<=12&&land9();
+ let price=orders11[t.to>=9?4:t.to][1],close=dist(P,t)<=12&&land9();
  return `<div class="row9"><div><small>${t.status.toUpperCase()} · ${Math.round(dist(t,P))} m</small><h3>${yards10[t.from].town} → ${yards10[t.to].town}</h3><p>${stuff9[price][0]} · Cargo ${Math.ceil(t.hp)} / 120</p></div>${t.status==='ambush'&&close?`<button onclick="repairCargo11(${i})" ${t.hp>=120||P.gold<8||!qty9('wood')?'disabled':''}>Repair</button>`:''}<button onclick="seekConvoy11(${i})">Track</button></div>`
  }).join('')
 }

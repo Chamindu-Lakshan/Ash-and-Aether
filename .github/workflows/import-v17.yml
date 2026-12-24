@@ -44,6 +44,18 @@ jobs:
           archive.unlink()
           print('V17 source extraction complete')
           PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install rendering test libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y imagemagick libegl1 libgles2 libgl1-mesa-dev
+          npm install --no-audit --no-fund
+      - name: Build and regression test before committing
+        run: |
+          python3 build.py
+          npm test
       - name: Commit imported source, remove temporary ZIP
         run: |
           git config user.name "github-actions[bot]"
@@ -54,4 +66,12 @@ jobs:
           else
             git commit -m "Import complete V17 modular game source and assets"
             git push origin HEAD:main
+            # Safe fast-forward only; never rewrite an independently edited develop branch.
+            git push origin HEAD:develop
+      - name: Upload tested offline game
+        uses: actions/upload-artifact@v4
+        with:
+          name: ash-and-aether-v17-offline
+          path: Ash-and-Aether-v17.html
+          if-no-files-found: error
           fi

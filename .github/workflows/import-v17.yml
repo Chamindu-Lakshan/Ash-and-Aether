@@ -1,0 +1,57 @@
+name: Import V17 source archive
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Ash-and-Aether-v17-source.zip']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extract uploaded V17 source safely
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import stat
+          archive=Path('Ash-and-Aether-v17-source.zip')
+          if not archive.is_file():
+              raise SystemExit('Upload Ash-and-Aether-v17-source.zip to the root first.')
+          with ZipFile(archive) as z:
+              entries=z.infolist()
+              if len(entries)>300 or sum(i.file_size for i in entries)>45000000:
+                  raise SystemExit('Source archive exceeds expected limits.')
+              for entry in entries:
+                  target=Path(entry.filename)
+                  if (target.is_absolute() or '..' in target.parts or not target.parts or
+                      any(x in ('', '.') for x in target.parts) or
+                      stat.S_ISLNK(entry.external_attr >> 16)):
+                      raise SystemExit('Unsafe archive entry: '+entry.filename)
+              for entry in entries:
+                  if entry.is_dir(): continue
+                  target=Path(entry.filename)
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(z.read(entry))
+          for required in ['modules.txt','build.py','package.json','src/terrain.js','assets/12.webp','tests/suite.cjs']:
+              if not Path(required).is_file(): raise SystemExit('Missing '+required)
+          archive.unlink()
+          print('V17 source extraction complete')
+          PY
+      - name: Commit imported source, remove temporary ZIP
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to import'
+          else
+            git commit -m "Import complete V17 modular game source and assets"
+            git push origin HEAD:main
+          fi

@@ -1,0 +1,38 @@
+name: Build and test
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+    paths-ignore: ['**/*.md']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check project import
+        run: |
+          test -f src/terrain.js || { echo 'Import V17 source before running CI.'; exit 1; }
+          test -f assets/12.webp
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install native render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y imagemagick libegl1 libgles2 libgl1-mesa-dev
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build offline game and verify shaders
+        run: python3 build.py
+      - name: Run simulation regression suite
+        run: npm test
+      - name: Upload downloadable offline build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ash-and-aether-offline
+          path: Ash-and-Aether-v*.html
+          if-no-files-found: error

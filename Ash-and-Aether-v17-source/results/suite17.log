@@ -1,0 +1,115 @@
+Running shores16
+4 separate continents, 12 distinct island landings, main settlements, ruins and stables verified.
+Map label hit tests, region and kingdom filters, island tracking, wheel anchoring, pinch and drag verified.
+12 return ferry trips, voyage save, surface reload, ground and collision checks passed.
+Running walk15
+PASS walk-through and return Inn & guest house
+PASS walk-through and return Royal castle
+PASS walk-through and return Adventurers’ Guild
+PASS walk-through and return Blacksmiths’ Guild
+Running moments15
+PASS hold
+PASS hug
+PASS kiss
+PASS walk
+PASS dance
+PASS sit
+PASS cuddle
+PASS solo rest, bedroom invitation, morning choice and save
+Running expansion14
+Four landmasses and nine capitals verified.
+Families spawn, and minors cannot enter romance/companion paths.
+Adult confirmation and non-graphic paired animations verified.
+Ocean travel, cabin save, local-only coaches, and trade deliveries verified.
+Ruin cache one-time reward verified.
+Running migration15
+PASS V14 guest room migrated to the same inn and floor in the town
+Running migration14
+PASS V13 save relocation, gold retention, age default, new schema and untouched original
+Running residents13
+PASS V12 migration, spouse, milestones, original slot
+PASS camp meeting, trust, date, opt-in, rendering, cooldown, new face save
+PASS optional marriage agreement and revocation
+PASS all 48 identities, 16 new faces, invitation eligibility, opt-outs and age gates
+PASS city spawns and conversations at shop, visitor and stable
+Running hearth
+PASS invitation, consent gates, cancellation, lock, completion, cooldown, save
+PASS atlas, mastery, furnace, save mid-shape
+PASS felling, collision, mine evacuation
+PASS v11 profile, marriage, mount tool and revised road migration
+Running migration
+PASS v10 save upgrade and v11 import
+PASS tile reuse and footfalls
+PASS parallax and non-destructive gear preview
+Running journey
+PASS snapshots, migration, backups, interrupted writes, validation
+PASS atlas, fog, hotbar, panels, inventory weight, face selection
+PASS saddle and armor payment, mounted hit window, parry, dodge, buffered guard
+PASS both flying mounts, aerial attacks, altitude restore, landing
+PASS raid resume, cargo damage, escort rewards, reputation, prices, once-a-day guild commissions
+PASS telemetry
+Running legacy
+MAP The Root Choir []
+vault returned
+jump 1 2.6471509783948024 6.388652605135687
+coach 68 171 120
+Bay mustang bonded
+Ivory elk bonded
+Moonhorn bonded
+Ash wolf bonded
+Tide drake bonded
+Sun griffin bonded
+Cinder dragon bonded
+Forestry 3
+Mining 3
+Fishing 3
+Artificer [ 0.8929024189710617, 0.9102513939142227 ]
+Vanguard [ 0.8613876700401306, 0.90382120013237 ]
+Ranger [ 0.9072439223527908, 0.9015267789363861 ]
+Arcanist [ 0.9047320187091827, 0.9126920700073242 ]
+100 61 female 65 male 4 races
+PASS
+Running trades
+trades 19 shops 360
+Adventurers’ Guild OK
+Blacksmiths’ Guild OK
+Alchemists’ Guild OK
+Seed & Furrow OK
+Hearth Kitchen OK
+Silk & Spindle OK
+Riverside Lodge OK
+Woodworkers’ Hall OK
+Glass & Stone OK
+Hide House OK
+Honey Cottage OK
+Market Hall OK
+Inn & guest house OK
+Royal castle OK
+passed 171
+Running vaults
+calendar 31 { d: 1, m: 1, y: 1, s: 0 } meadow
+calendar 91 { d: 1, m: 3, y: 1, s: 1 } meadow
+calendar 181 { d: 1, m: 6, y: 1, s: 2 } meadow
+calendar 271 { d: 1, m: 9, y: 1, s: 3 } meadow
+calendar 361 { d: 1, m: 0, y: 2, s: 0 } meadow
+attack boar 1
+attack widow 1
+attack hart 1
+attack drake 1
+attack wyrm 1
+depth 0 0 ticks 27 hp 209 mask 1 
+depth 0 1 ticks 122 hp 209 mask 3 
+depth 0 2 ticks 86 hp 209 mask 1 
+depth 1 0 ticks 122 hp 209 mask 3 
+depth 1 1 ticks 111 hp 237 mask 3 
+depth 1 2 ticks 146 hp 215 mask 1 
+depth 2 0 ticks 192 hp 193.03 mask 3 
+depth 2 1 ticks 165 hp 212 mask 7 
+depth 2 2 ticks 212 hp 250 mask 1 
+Success
+Running voyage
+Ferry complete
+Steering complete
+Reef OK
+Built pier, brig, import passed
+Trails passed

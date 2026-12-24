@@ -1,0 +1,175 @@
+/* Journey HUD */
+#sky,#night8{transform-origin:center;will-change:transform}
+#belt11,#skykeys11,#alerts11{position:absolute;left:50%;transform:translateX(-50%);display:flex;pointer-events:auto;gap:3px;align-items:center}
+#belt11{bottom:max(7px,env(safe-area-inset-bottom));padding:3px;border-radius:8px;background:#071524de;box-shadow:0 0 0 1px #efda9d4a,0 3px 12px #02070d55}
+#belt11:empty,#skykeys11:empty,#alerts11:empty{display:none}
+#belt11 button{position:relative;display:grid;align-content:center;justify-items:center;gap:1px;padding:0;width:44px;height:44px;font:16px Georgia,serif;letter-spacing:0;border:1px solid #829aae63;border-radius:5px;color:#f2ddae;background:linear-gradient(#253a4e,#142535)}
+#belt11 button:hover,#belt11 button.chosen{border-color:#ffdb91;background:linear-gradient(#705335,#382922);box-shadow:inset 0 0 9px #e9aa4e4d}
+#belt11 button b{font:21px/1 Georgia,serif}
+#belt11 button small{font:10px/1.1 system-ui;letter-spacing:0;color:#f9eee1}
+#belt11 button em{position:absolute;top:0;right:2px;font:bold 10px system-ui;color:white;text-shadow:0 1px 2px black}
+#belt11 button:last-child{width:24px}
+#hud .bottom{bottom:65px}
+#hud .prompts{bottom:146px}
+#hud #combat:not(:empty){bottom:186px}
+#skykeys11{top:209px;white-space:nowrap}
+#skykeys11 button{touch-action:none;min-width:38px;min-height:37px;padding:6px 10px}
+#alerts11{top:194px;font:13px/1.2 system-ui;color:#ffe1a2;pointer-events:none;white-space:nowrap;text-shadow:0 1px 4px black;background:#071726ce;padding:4px 10px;border-radius:5px}
+#skykeys11:not(:empty){top:222px}
+#debug11{position:fixed;inset:0;z-index:7;pointer-events:none}
+#modal input[type=checkbox]{width:auto;margin-right:.25em}
+#modal .filter11 input[type=search]{width:50%;flex:1}
+.atlasOpen #modalbox{width:min(1440px,98vw);max-height:96vh}
+.carto11{display:grid;grid-template-columns:minmax(0,1fr) 218px;gap:16px;padding:8px 0}
+.carto11>*{min-width:0}
+#chart{width:100%;height:auto;aspect-ratio:11/7;touch-action:none;border-radius:7px;background:#173146}
+.mapBar11,.marker11{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+#atlas11 button{font-size:14px;padding:9px 13px;letter-spacing:0}
+#atlas11 .marker11 input{min-width:100px;flex:1;width:40%}
+.index11{display:flex;flex-direction:column;gap:6px;min-height:0}
+#placeList11{overflow-y:auto;max-height:min(62vh,52vw);scrollbar-width:thin}
+#placeList11>div{display:flex;gap:3px;margin-bottom:4px}
+#atlas11 #placeList11 button:first-child{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;padding:8px 11px}
+#placeList11 small{display:block;letter-spacing:.04em;color:#bdd1de;font:11px/1.4 system-ui}
+#readMap11{color:#f1cd85;overflow-wrap:anywhere}
+@media(max-width:800px),(max-height:570px){
+ #belt11{gap:2px;bottom:max(4px,env(safe-area-inset-bottom))}
+ #belt11 button{width:min(9vw,32px);height:min(9vw,32px)}
+ #belt11 button b{font-size:17px}#belt11 button small{display:none}
+ #hud .bottom{bottom:calc(44px + env(safe-area-inset-bottom))}#hud .prompts{bottom:107px}
+ #hud #combat:not(:empty){bottom:149px}
+ #skykeys11:not(:empty){top:auto;bottom:270px}
+ #alerts11{top:auto;bottom:314px;font-size:11px;max-width:94%;white-space:normal}
+ #atlas11 button{font-size:12px;padding:7px}
+ .carto11{gap:7px;grid-template-columns:minmax(0,1fr) 162px}
+}
+@media(max-width:650px){
+ .carto11{display:flex;flex-direction:column}
+ .index11{display:grid;grid-template-columns:1fr 1fr}#placeList11{grid-column:1/-1;max-height:30vh}
+ #atlas11 .marker11 input{flex-basis:34%}#atlas11 p{font-size:13px}
+}
+@media(max-height:570px){
+ #skykeys11:not(:empty){top:auto;bottom:144px}
+ #alerts11{top:24%;bottom:auto}
+ #hud .prompts{bottom:94px}#hud #combat:not(:empty){bottom:125px}
+ #belt11 button{width:min(4vw,29px);height:27px}
+ #hud .bottom{bottom:39px}
+}
+@media(max-height:570px) and (max-width:625px){#belt11{left:46%}#belt11 button{width:3.65vw}#belt11 button b{font-size:13px}}
+
+.fallen #modal{background:rgba(6,10,18,.84);backdrop-filter:blur(9px)}
+.fallen #hud,.evening #hud,.evening #unhide,.evening #debug11,.fallen #debug11{visibility:hidden!important;pointer-events:none!important}
+#hud[inert] *,#hud[inert]{pointer-events:none!important}
+#hud .bottom{margin-bottom:7px}#hud .skill,#belt11 button{border-radius:7px}
+.compass{line-height:1.48}.compass #zone{margin:3px 0}.compass button{margin:3px}
+.hearth{margin:13px 0;padding:16px;background:linear-gradient(120deg,#2a3042,#14232e);border:1px solid #b9995b70;border-radius:12px}
+#scene12{position:fixed;inset:0;z-index:30;box-shadow:inset 0 0 18vw #060818cc;background:linear-gradient(#090e1c 6%,transparent 6.2%,transparent 74%,#050917 94%);text-align:center}
+#curtain12{position:absolute;inset:0;opacity:0;background:#040611}
+#line12{position:absolute;bottom:10%;width:100%;font:italic clamp(19px,2vw,30px) Georgia;color:#ffe4b4;text-shadow:0 2px 7px black}
+#leave12{position:absolute;top:7%;right:4%}
+.evening #world{filter:sepia(.19) saturate(1.14) brightness(1.1)}
+.beat12{margin:14px 0;height:10px;border-radius:5px;background:linear-gradient(90deg,#643b38 35%,#f2bc60 36% 64%,#643b38 65%);position:relative}
+.beat12 i{position:absolute;top:-4px;background:white;height:18px;width:4px}
+#tree12{background:radial-gradient(ellipse at 30% 25%,#224557,#101d2c 62%,#0a111b);height:min(43vh,425px);border:1px solid #8ba4ac55;overflow:auto;cursor:grab;touch-action:none;border-radius:12px}
+#stars12{width:980px;height:434px;position:relative}
+#stars12 .star12{position:absolute;width:144px;height:68px;transform:translate(-50%,-50%);font:15px Georgia;color:#e2eeed;background:#122636;border:1px solid #638291;border-radius:21px 6px}
+#stars12 .lit,#stars12 .star12:hover{background:#4e3926;border-color:#ffd187;box-shadow:0 0 22px #ffc97930}
+#skillHint12{min-height:38px}#overview12{cursor:crosshair}#tree12+.row{margin-top:10px}
+#line12{background-size:cover;background-position:center}
+.people13{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,222px),1fr));gap:9px;max-height:min(52vh,490px);overflow:auto;padding:3px}
+.person13,.bio13{display:flex;align-items:center;gap:14px;text-align:left;letter-spacing:0;text-transform:none;color:#e5c686;background:linear-gradient(110deg,#283c3e,#151e24);border:1px solid #987c4c85;padding:10px;border-radius:10px}
+.person13[hidden]{display:none}.person13:hover,.person13:focus-visible{border-color:#eec687;background:#304a48}
+.person13 strong,.bio13 h2{font:normal 21px Georgia,serif;color:#fff0cc;display:block;margin:0 0 4px}
+.person13 small,.bio13 small{display:block;font-size:12px;color:#b9caca;margin:4px 0}
+.person13{font-size:12px;line-height:1.4}
+.face13{display:block;position:static;flex:none;width:62px;height:62px;border:1px solid #ecd094;border-radius:50%;box-shadow:0 0 0 3px #080f13,0 0 0 4px #97774366}
+.bio13{margin-bottom:13px;padding:15px 18px;gap:22px;background:radial-gradient(ellipse at 25% 75%,#375153,#1a252d 60%,#10191d)}
+.bio13 h2{font-size:clamp(24px,4vw,34px);margin:4px 0}.bio13 .large13{width:clamp(78px,18vw,124px);height:auto;border-radius:50% 50% 12px 12px}
+.continental14{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.continental14 section{background:linear-gradient(135deg,#102d3ee8,#15222ce8);border:1px solid #94d2c64d;border-radius:12px;padding:12px}
+.continental14 h3{margin:.25em 0;color:#e5cf9c}.continental14 p{font-size:.9em;margin:.45em 0}
+@media(max-width:600px){.continental14{grid-template-columns:1fr}}
+.sculpt15{flex:1 0 100%;padding:9px 13px;border:1px solid #c7aa714f;background:#0a1520;border-radius:7px;color:#efd7ac}
+.sculpt15 summary{cursor:pointer;letter-spacing:.04em}
+.sculpt15 label{display:grid;grid-template-columns:110px 1fr 23px;align-items:center;gap:10px;font-size:13px;margin:8px 0}
+.sculpt15 input{width:100%;accent-color:#d7b67c}.sculpt15 output{text-align:right}
+
+/* Shattered Shores · atlas and directory */
+body.atlasOpen #modal{padding:1.25vh 1vw}
+body.atlasOpen #modalbox{width:min(98vw,calc(125vh + 318px),1480px);max-height:97vh;padding:14px 18px 18px;scrollbar-width:thin;scrollbar-color:#876f48 #0d202c}
+.atlasOpen .modalhead{margin-bottom:8px;padding-bottom:9px}
+.atlasOpen #modalTitle{font:26px Georgia,serif;margin:0}
+.atlasOpen #modalSub{display:none}
+#atlas11 .carto11{grid-template-columns:minmax(0,1fr) clamp(235px,22vw,290px);gap:13px}
+#atlas11 button,#atlas11 input,#atlas11 select{border-radius:5px;min-width:0;max-width:100%}
+#atlas11 button:focus-visible,#chart:focus-visible,#atlas11 input:focus-visible,#atlas11 select:focus-visible{outline:2px solid #f6ce82;outline-offset:-2px}
+#atlas11 .mapBar11{gap:5px;margin:0;flex-wrap:wrap}
+#atlas11 .mapBar11 button,#atlas11 .quick16 button{background:#172e3d;border:1px solid #39505c;color:#c5dadf}
+#atlas11 .mapBar11 .me16{margin-left:auto;color:#a1e7fa}
+#atlas11 button.chosen16,#atlas11 .mapBar11 button:hover,#atlas11 .quick16 button:hover{color:#ffe4a6;border-color:#c59e62;background:#453a2a}
+.sheet16{position:relative;border-radius:7px;overflow:hidden;border:1px solid #968258}
+#atlas11 #chart{display:block;background:#12344a;cursor:crosshair;position:static}
+#atlas11 #chart:active{cursor:grabbing}
+.mag16{position:absolute;bottom:9px;right:9px;display:flex;gap:4px}
+#atlas11 .mag16 button{background:#091e2deb;font:23px/1 system-ui;color:#ffe4ab;width:37px;height:37px;padding:0;border-color:#b9a479}
+.layers16,.layers16 label,.query16,.quick16{display:flex;align-items:center;gap:6px}
+.layers16{font:13px/1.4 system-ui;gap:14px;flex-wrap:wrap;margin:8px 0;color:#d7dcd5}
+.layers16 label{cursor:pointer}
+#atlas11 .layers16 input{width:15px;height:15px;margin:0;accent-color:#e6b35f}
+#scale16{margin-left:auto;color:#9ab8c5}
+#atlas11 .selection16{padding:9px 12px;background:#172e3c;border-radius:6px;line-height:1.45;font-size:14px}
+#atlas11 [hidden]{display:none!important}
+#atlas11 .marker11{margin-bottom:0}
+#atlas11 #route16:not(:empty){margin-top:7px}
+#atlas11 .index11{display:flex;gap:8px;flex-direction:column;min-height:0}
+#atlas11 .query16 input{flex:1}
+#atlas11 .query16 button,#atlas11 .quick16 button{padding:10px 6px;font-size:13px}
+#atlas11 .quick16 button{flex:1}
+#atlas11 #count16{letter-spacing:.08em;color:#d3b783;text-transform:uppercase;font-size:11px}
+#atlas11 #placeList11{flex:1 1 0;max-height:none;min-height:120px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#897754 #0d202c}
+#atlas11 #placeList11 button{background:#142936;border:1px solid #28404d;font:16px/1.4 Georgia,serif;color:#f7e5c0}
+#atlas11 #placeList11 button:hover{background:#223e4b;border-color:#b19361}
+#atlas11 #placeList11 b{font-weight:normal}
+#atlas11 #placeList11 small{margin-top:2px;color:#9cbdc9;font-size:12px}
+.links16{border-top:1px solid #39505c;margin-top:6px}
+.links16 summary{padding:11px 2px;cursor:pointer;color:#e4c787}
+@media(max-width:940px){
+ body.atlasOpen #modalbox{padding:10px}
+ #atlas11 .carto11{grid-template-columns:minmax(0,1fr) 214px;gap:8px}
+ #atlas11 button{font-size:13px;padding:8px}
+ #atlas11 .layers16{gap:8px;font-size:12px}
+ #atlas11 .quick16{gap:3px}
+ #atlas11 .quick16 button{padding:8px 2px;font-size:12px}
+}
+@media(max-width:700px){
+ #atlas11 .carto11{display:flex;flex-direction:column}
+ #atlas11 .mapBar11{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #atlas11 .mapBar11 .me16{width:100%}
+ #atlas11 .index11{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #atlas11 .query16,#atlas11 #placeList11,#atlas11 #count16{grid-column:1/-1}
+ #atlas11 .quick16 button{font-size:11px}
+ #atlas11 .quick16{grid-column:1/-1;grid-row:1}
+ #atlas11 .query16{grid-column:1/-1}
+ #atlas11 #typeMap11{grid-column:1/-1}
+ #atlas11 #placeList11{height:34vh}
+ #atlas11 .selection16{font-size:13px}
+ #atlas11 .mag16 button{width:32px;height:32px}
+ #atlas11 .mag16{right:5px;bottom:5px}
+ #atlas11 .layers16{font-size:11px}
+ #scale16{display:none}
+ #atlas11 input,#atlas11 select{font-size:16px}
+ .atlasOpen #modalTitle{font-size:21px}
+}
+#boarding16:not(:empty){margin-bottom:8px}
+@media(max-height:560px) and (min-width:701px){
+ body.atlasOpen #modalbox{padding:8px 10px}
+ .atlasOpen .modalhead{padding-bottom:5px;margin-bottom:4px}
+ #atlas11 .mapBar11 button{padding:6px 10px}
+ .atlasOpen #modalTitle{font-size:19px}
+}
+body.scenic17 #hud,body.scenic17 #touch,body.scenic17 #labels,body.scenic17 #unhide,body.scenic17 #belt11{display:none!important}
+#reel17:not([hidden]){position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:0 6vw 10vh;background:linear-gradient(#06132644,transparent 21%,transparent 58%,#081928ad 92%);border-block:5.6vh solid #071019;pointer-events:auto}
+#reel17 strong{font:clamp(25px,4.2vw,56px)/1.17 Georgia,serif;text-shadow:0 2px 10px #051424;color:#fff4d5;animation:fieldIn17 1.6s both}
+#reelSub17{font:600 clamp(10px,1.3vw,16px) system-ui;color:#ffdf9a;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 1px 8px #121c21;margin-bottom:9px}
+#reel17 button{position:absolute;right:3%;bottom:2%;background:#0d2029be;color:#fff0cd}
+@keyframes fieldIn17{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}

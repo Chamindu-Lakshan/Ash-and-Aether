@@ -1,0 +1,5 @@
+
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('world'),gpu=canvas.getContext('webgl',{antialias:true,alpha:true,powerPreference:'high-performance'}),soft=!gpu,ctx=soft?canvas.getContext('2d',{alpha:true}):null;const gl=gpu||new Proxy({}, {get:(_,k)=>k==='getShaderParameter'||k==='getProgramParameter'?()=>true:k==='createBuffer'||k==='createShader'||k==='createProgram'?()=>({}):()=>0});let faces=[],softFog=[.7,.76,.72],softLight=1;
+const PI=Math.PI,TAU=2*PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t, smooth=t=>t*t*(3-2*t), dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z), hex=h=>[(h>>16&255)/255,(h>>8&255)/255,(h&255)/255], col=(a,k)=>a.map(v=>clamp(v*k,0,1));
+const seed=913713;function hash(x,z,k=0){let n=Math.imul(x|0,374761393)+Math.imul(z|0,668265263)+Math.imul(k+seed,2246822519);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296}function noise(x,z,k=0){let a=Math.floor(x),b=Math.floor(z),u=smooth(x-a),v=smooth(z-b);return mix(mix(hash(a,b,k),hash(a+1,b,k),u),mix(hash(a,b+1,k),hash(a+1,b+1,k),u),v)}

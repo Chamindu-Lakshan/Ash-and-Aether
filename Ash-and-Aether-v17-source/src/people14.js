@@ -44,7 +44,12 @@ function motionCloth14(a,player=false){
  if(!state){state={t:worldTime,angle:player?playerYaw:a.dir,back:0,side:0,bv:0,sv:0};fluid14.set(key,state)}
  if(dt>0){let turn=clamp(angleDiff(player?playerYaw:a.dir,state.angle)/dt,-7,7),speed=player?Math.hypot(velX,velZ):bodyCache.get(a)?.speed||0;
  let wind=wind12(),target=clamp(speed*.035+(P.room?0:wind.strength*.18)+clamp(-(player?vy:0)*.025,-.06,.15),0,.33),side=clamp(turn*.034+(P.room?0:wind.strength*.15)*Math.sin(wind.bearing-state.angle),-.23,.23);
- let n=P.profile.clothSteps||2,h=Math.min(dt/n,1/60);
+ const n=Math.min(8,Math.max(P.profile.clothSteps||2,Math.ceil(dt*60))),h=dt/n;
+ state.trail??=0;state.tv??=0;
+ for(let i=0;i<n;i++){
+  state.tv+=(86*(state.side-side*.24-state.trail)-12*state.tv)*h;
+  state.trail=clamp(state.trail+state.tv*h,-.18,.18)
+ }
  for(let i=0;i<n;i++){state.bv+=(target-state.back)*126*h-state.bv*14*h;state.back=clamp(state.back+state.bv*h,-.08,.32);state.sv+=(side-state.side)*108*h-state.sv*13*h;state.side=clamp(state.side+state.sv*h,-.24,.24)}
  state.angle=player?playerYaw:a.dir;state.t=worldTime
  }return state
@@ -134,7 +139,10 @@ function gestureRig14(a,m,player){
  if(p==='hold'){
  let k=player?1:0;armReach14(m,k,[P.x,py+.71*Math.min(m.cfg.s,otherSize),P.z+.13],t)
  }else{
- let x=player?P.x+.35:P.x-.35,y=py+1.11*Math.min(m.cfg.s,otherSize);
+ const depth=p==='hug'?.095:.035;
+ let x=other.x+(player?depth:-depth)*otherSize,y=py+1.11*Math.min(m.cfg.s,otherSize);
+ const adjust=clamp((otherSize-m.cfg.s)*.74,-.095,.095)*t;
+ m.neck=pose(m.neck,0,adjust*.45,0,-adjust*1.65,0,0);
  armReach14(m,0,[x,y,P.z+(player?.22:-.22)],t*(p==='hug'?1:.63));armReach14(m,1,[x,y+.12,P.z+(player?-.22:.22)],t*(p==='hug'?1:.63));
  m.neck=pose(m.neck,0,0,t*(p==='kiss'?.066:.023),t*(p==='kiss'?.09:.045),0,(player?1:-1)*t*.065)
  }

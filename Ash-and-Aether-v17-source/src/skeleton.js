@@ -133,7 +133,7 @@ function gait(a,root,run,phase,player){
  let dip=.036*wind*Math.sin(PI*slash)+clamp(o.land,-.03,.24)+.209*evade+.064*guardOn+(!player&&a.stun>0?.113:0);
  let y=.965-.03*v-.084*ph+.006*breath-dip-.048*air;
  y-=v*(.021+.014*run7)*Math.cos(2*stride-TAU*p.duty);
- let sideStep=-(.033+.012*(1-run7))*v*Math.sin(stride+.53)+.009*breath,twist=pendulum*.165+.42*turn;
+ let sideStep=-(.033+.012*(1-run7))*v*Math.sin(stride+.53)+.005*breath+.006*v*Math.sin(stride),twist=pendulum*.165+.42*turn;
  let offsetZ=-.39*dip+.084*wind*slash;
  for(let foot of feet){
  let j=foot.side,xx=foot.x-sideStep-j*.111*cfg.pelvis*Math.cos(twist),zz=foot.z-offsetZ+j*.111*cfg.pelvis*Math.sin(twist);
@@ -142,7 +142,7 @@ function gait(a,root,run,phase,player){
  }
  let hp=pose(I,sideStep,y,offsetZ,0,twist,0),hips=mul(root,hp);
  let lean=(player||a.field17==null||a===buddy||scene12?0:(a.gesture17_1||0)*(.43+.19*Math.sin(worldTime*3+a.phase)))+.029+.21*ph+o.lean+.61*evade+.69*dip+.12*guardOn+(.12+.016*o.dy)*air+o.bend+(a.stun>0?.19:0);
- let tilt=.017*pendulum+o.roll+o.sway+.042*v*Math.sin(stride+.11)-.08*turn;
+ let tilt=.017*pendulum+.009*breath*(1-v)+o.roll+o.sway+.042*v*Math.sin(stride+.11)-.08*turn;
  let chest=pose(hp,0,0,0,lean,-.31*pendulum+turn,tilt);
  let spine=mul(root,chest);
  let glance=player?(!studio&&focus?clamp(angleDiff(bearing(P,focus),playerYaw),-.6,.6):.033*Math.sin(worldTime*1.14)):dist(a,P)<5?.8*clamp(angleDiff(bearing(a,P),a.dir),-.59,.59):.018*breath;

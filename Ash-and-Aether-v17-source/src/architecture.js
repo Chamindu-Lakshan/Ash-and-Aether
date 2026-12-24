@@ -68,6 +68,7 @@ function facade9(b,d){
  let {x,z,p,u}=d,k=p.k,w=4.32,h=u===13?13.35:u===12?9.96:u===0?6.89:p.v?3.61:4.15+hash(x,z)*1.21;
  let frame=hex(k.beam),stone=hex(k.wall),c=hex(k.roof),trim=hex(k.trim),front=z+4;
  shell15(b,d,h);
+ if(u===13)return royalKeep18(b,d,h);
  for(let j of [-1,1]){
  for(let a of [1.08,4.24])box9(b,3,frame,x+a*j,h*.5,front+.082,.22,h,.25);
  for(let a of [-1,1])box9(b,3,frame,x+j*4.33,h*.5,z+a*3.63,.28,h,.26);
@@ -77,7 +78,7 @@ function facade9(b,d){
  for(let r of [-1,0,1])box9(b,3,frame,X+r*.59,1.73,front+.353,.049,1.32,.064);
  box9(b,3,frame,X,1.83,front+.364,1.48,.069,.06);
  box9(b,3,frame,X,.87,front+.32,2,.17,.67);
- if(u===13||h>5.17){
+ if(h>5.17){
  for(let H=4.19;H<h-.31;H+=2.44){
  box9(b,3,frame,X,H,front+.11,1.43,1.76,.2);box9(b,6,hex(0xffd087),X,H,front+.23,1.17,1.47,.08);
  box9(b,3,frame,X,H,front+.29,.082,1.61,.09);box9(b,3,frame,X,H+.18,front+.29,1.3,.1,.09)
@@ -90,7 +91,7 @@ function facade9(b,d){
  if(h>5){banner(b,x,4.87,front+.46,c,1.51)}
  if(u===1||u===4){b.mat=4;b.cone(x-2.83,h-1,z,.52,.42,4.2,frame,8);b.cone(x-2.83,h+3.14,z,.59,.51,.23,stone,8)}
  if(u===11||u===5||u===3)awning9(b,x,3.22,front+.43,c);
- if(u===13){for(let side of [-1,1]){b.mat=4;b.cone(x+side*4.45,0,z-2,1.33,1.33,h+1.1,c,16);b.cone(x+side*4.45,h+1.1,z-2,1.68,.02,3.1,trim,16);for(let j=0;j<6;j++)box9(b,4,stone,x+side*4.45+1.09*Math.cos(j*TAU/6),h+.62,z-2+1.09*Math.sin(j*TAU/6),.6,.86,.6)}}roof9(b,x,h,z,5.03,k,u===0||u===13);b.mat=0
+ roof9(b,x,h,z,5.03,k,u===0);b.mat=0
 }
 function awning9(b,x,y,z,c){
  b.mat=10;for(let i=0;i<12;i++){
@@ -116,7 +117,7 @@ function district9(b,cx,cz,key){
  let in9=(x,z)=>Math.floor(x/SIZE)===cx&&Math.floor(z/SIZE)===cz;
  for(let p of places9){
  if(Math.abs(p.x-48*cx-24)>90||Math.abs(p.z-48*cz-24)>90)continue;
- for(let d of buildings9[p.id])if(in9(d.x,d.z)){facade9(b,d);if(p.v||d.u===12||d.u===3)doorway17(b,d);hosts15(d,key)}
+ for(let d of buildings9[p.id])if(in9(d.x,d.z)){facade9(b,d);if(p.v||d.u===12||d.u===3)doorway17(b,d);hosts15(d,key);if(d.u===13)watch18(d,key)}
  if(!in9(p.x,p.z))continue;
  let {x,z,k,v}=p;spawnWomen13(p.id,key);spawnFamily14(p,key);if(v)kitchen17(b,p);
  if(!v){box9(b,3,oak9,x+6.7,1,z+9,.13,2,.13);box9(b,3,hex(k.beam),x+6.7,1.85,z+9,1.2,.55,.15);banner(b,x+6.7,1.9,z+9.1,hex(k.trim),.55);lantern(b,x+6.7,2.3,z+9,.64)}
@@ -160,6 +161,7 @@ function fittings9(d,inRoom){
  let x=inRoom?0:d.x,z=inRoom?6.28:d.z+4.26;
  let angle=doorAngle15(d);
  draw(doorMesh9,model(x-.897,0,z,angle*(inRoom?1:-1)));
+ if(d.u===13&&!inRoom)return;
  if(inRoom){x=0;z=-6.24}
  let color=hex(d.p.k.roof).map(v=>v*1.37+.12);
  for(let j of [-1,1]){

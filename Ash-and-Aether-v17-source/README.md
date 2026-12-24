@@ -1,4 +1,9 @@
 # Ash & Aether XVIII — The Wild Frontier
+ 
+## 18.1 · Royal wards
+
+Search the atlas for Royal castle. Walk through the gate between the two guards. Interact in the middle of the courtyard to reveal a nine-second aerial view and floor plan. Use either garden passage to leave or enter the keep to reach the great hall, vault and upper floors. Save format and build command are unchanged.
+
 
 ## Frontier survey
 

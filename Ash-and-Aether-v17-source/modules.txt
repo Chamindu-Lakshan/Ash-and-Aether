@@ -72,5 +72,6 @@ src/botany17.js
 src/homesteads17.js
 src/harvest17.js
 src/cinema17.js
+src/castle18.js
 src/frontier18.js
 src/boot.js

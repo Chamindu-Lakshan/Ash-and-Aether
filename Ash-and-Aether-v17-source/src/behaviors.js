@@ -8,6 +8,7 @@ function steerActor(a,x,z,speed,dt){
  a.dir=theta;a.x+=step*u;a.z+=step*v;a.moving=true;a.stride=(a.stride||0)+step*2.9;return
  }}
 function thinkResident(a,dt,d){
+ if(a.watch18&&a!==buddy){a.dir+=angleDiff(d<4?bearing(a,P):.38*Math.sin(worldTime*.64+a.phase),a.dir)*Math.min(1,dt*5);a.task="On gate duty";return}
  if(a.field17!=null&&a!==buddy)return mind17(a,dt,d);
  if(a.family14&&familyMind14(a,dt,d))return;
  if(a.teacher||a.guest||a.groom10){a.dir+=angleDiff(bearing(a,P),a.dir)*dt*4;a.task=a.groom10?'Riding instructor':a.teacher?'Instructor':'Visitor';return}

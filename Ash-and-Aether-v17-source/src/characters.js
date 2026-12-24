@@ -41,6 +41,7 @@ function drawHuman(a,player=false){
  let coat=tint.map(n=>.49+n),flesh=a.hit>0?[1.55,.53,.43]:coat;
  if(scene12?.sit)sitRig15(a,base,bones);else if(scene12?.gesture)link15(scene12,bones,player);if(player)playerBones=bones;
  if(detail&&(player||a.field17!=null))dress17(a,bones,player);
+ if(a.watch18&&a!==buddy){draw(watchPike18,model(a.x+a.watch18*.39,y,a.z+.23,0))}
  if(player||a.kind==='npc'&&a.role!=='Camp marshal')dressed(a,bones,player,coat,hair,skin);else if(detail)upgradeHuman(a,bones,player,coat,hair,skin,flesh);else{draw(rig.hips,bones.hips);draw(rig.chest,bones.spine,flesh);
  if(a.boss||P.realm==='abyss'&&a.kind==='enemy')draw(armory.devil,bones.neck);if(a.boss)for(let j of [-1,1])draw(armory.wing,mul(pose(bones.spine,.122*j,.31,-.23,0,j*(.43+.25*Math.sin(worldTime*2)),j*(a.enraged?.25:-.51)),model(0,0,0,0,j,1,1)));if(player&&P.helm==='Crown')draw(armory.crown,bones.neck);if(player&&P.helm==='Knight')draw(armory.helm,bones.neck);else if(a.kind==='enemy')draw(rig.mask,bones.neck);else{draw(rig.head,bones.neck,skin);draw(rig.hair,bones.neck,hair);draw(rig.eyes,bones.neck)}
  for(let [th,sh,foot] of bones.legs){draw(rig.thigh,th,coat);draw(rig.shin,sh,coat);draw(rig.boot,foot)}

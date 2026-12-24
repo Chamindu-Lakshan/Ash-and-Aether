@@ -138,7 +138,7 @@ function dressed(a,bones,player,coat,hair,skin){
  let width=cfg.wide,depth=cfg.waist**.61,leg=cfg.limb**.53,arm=cfg.limb**.74;
  spine=scaled7(spine,width,1,depth*(1+breath*.023));
  hips=scaled7(hips,cfg.waist,1,depth);
- let ids=player?lookSlots():[0,a.role==='Forgekeeper'||a.role==='Merchant'?1:0,0,1,0,0];
+ let ids=player?lookSlots():a.watch18?[0,2,1,1,0,0]:[0,a.role==='Forgekeeper'||a.role==='Merchant'?1:0,0,1,0,0];
  let [,t,h,f,c,b]=ids,top=wardrobeModels[t],gloves=wardrobeModels[h],boots=wardrobeModels[f];
  let colors=player?htmlColor(P.armor):hex(a.color),fitted=feminineBody14(a,player)&&t<2?tailored14[t]:null;
  let tone=colors.map((v,i)=>!player&&a.woman10?.36+v*1.1:.64+v*.58);
@@ -149,7 +149,7 @@ function dressed(a,bones,player,coat,hair,skin){
  draw(bespoke.torso,spine,metal.map((v,i)=>v*tone[i]));draw(bespoke.belt,hips,metal);
  if(t>2)draw(top.plate,spine)
  }
- if(player&&P.helm==='Knight'&&!c&&!(modal==='inventory'&&slot6===4&&fit6===0))draw(armory.helm,neck);else showPerson(a,neck,player,hair,skin);
+ if(a.watch18&&a!==buddy||player&&P.helm==='Knight'&&!c&&!(modal==='inventory'&&slot6===4&&fit6===0))draw(armory.helm,neck);else showPerson(a,neck,player,hair,skin);
  if(c)draw(wardrobeModels[c].head,scaled7(neck,.91,.94,.94));
  
  for(let k=0;k<2;k++){

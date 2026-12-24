@@ -33,7 +33,8 @@ function acting15(a,nx,player,i,gain,mood){
  if(!player&&!adult14(a)||!player&&!scene12&&dist(a,P)>5&&a!==closeup?.person)return;
  let time=worldTime+(a.phase||0),speaking=!player&&modal==='dialogue'&&activeNpc===a&&worldTime<speakUntil15;
  let laugh=mood==='laugh',open=speaking||laugh||scene12&&!player&&scene12.t%3<1.25&&scene12.gesture!=='kiss';
- let blink=time%(3.65+.17*(i%7))<.139||scene12?.gesture==='kiss'&&scene12.t>1.6&&scene12.t<4.1;
+ const cycle=time%(4.1+.16*(i%7)),beat=cycle<.13||i%3===1&&cycle>.29&&cycle<.39;
+ let blink=beat||scene12?.gesture==='kiss'&&scene12.t>1.6&&scene12.t<4.1;
  if(blink)draw(expressionMesh14(i,'blink'),nx,player?gain:white);
  if(open){
  let t=clamp(.4+.37*Math.sin(17*time)+.21*Math.sin(33*time+.53),.04,1);
@@ -63,11 +64,14 @@ function conversation15(dt){
  }finally{[closeup,yaw,pitch]=saved;a.dir=dir}
 }
 function hemPose15(a,m){
- let f=motionCloth14(a),s=m.cfg.s;
+ let f=motionCloth14(a,a===P||a===scene12?.hero),s=m.cfg.s;
  let spread=Math.max(...m.legs.map(v=>{let p=sub(pt(v[1]),pt(m.hips));return Math.abs((p[0]*m.hips[8]+p[1]*m.hips[9]+p[2]*m.hips[10])/(s*s))}));
  if(scene12?.sit)return pose(scaled7(m.hips,m.cfg.pelvis,1.04,1.2),0,.025,.065,-1.02,0,0);
  let reach=clamp(spread-.09,0,.37);
- return pose(scaled7(m.hips,m.cfg.pelvis+reach*.16,1,1+reach*.99),0,0,0,-f.back*.27,0,f.side*.28)
+ const stride=bodyCache.get(a);
+ const flutter=.025*Math.sin((stride?.phase||0)*TAU*2)*clamp((stride?.speed||0)/4,0,1);
+ reach+=Math.abs(flutter);
+ return pose(scaled7(m.hips,m.cfg.pelvis+reach*.16,1,1+reach*.99),0,0,0,-f.back*.27+flutter,0,f.side*.28)
 }
 function sleeve15(a,player,k,bicep,fitted){
  let f=motionCloth14(a,player),arm=bodyCache.get(a),wave=clamp(f.back*.065+Math.sin((arm?.phase||0)*TAU+k*PI)*.019,-.044,.044);
@@ -79,12 +83,12 @@ function bedSeat15(){
 }
 function sitRig15(a,root,m){
  let s=scene12;if(!s?.sit)return m;
- let side=a===s.hero?1:-1,t=s.t,cuddle=s.gesture==='cuddle'||s.bed,lean=cuddle?smooth(clamp(t/1.45,0,1)):0;
+ let side=a===s.hero?1:-1,t=s.t,cuddle=s.gesture==='cuddle'||s.bed,lean=cuddle?smooth(clamp(t/1.45,0,1))*smooth(clamp((s.duration-t)/.8,0,1)):0;
  let hp=pose(I,0,.122,0),sp=pose(hp,0,0,0,(s.solo&&!s.bench?.26*smooth(clamp(t/1.3,0,1)):0)-.084+.022*Math.sin(t*1.6),side*lean*.12,-side*lean*.134);
  m.hips=mul(root,hp);m.spine=mul(root,sp);m.neck=pose(m.spine,0,.706,.012,s.solo&&!s.bench?.36:.06,side*.13,-side*lean*.17);
  m.legs=[-1,1].map(j=>{let thigh=pose(m.hips,j*.112,-.02,0,-1.46,j*.1),shin=pose(thigh,0,-.427,0,1.64);return [thigh,shin,pose(shin,0,-.421,0,-.18)]});
  m.arms=[-1,1].map(j=>{
- let reach=cuddle&&j===side&&side===1,u=pose(m.spine,.23*j,.414,0,reach?.22:-.38,0,reach?1.28:j*.16),e=pose(u,0,-.323,0,reach?.4:-1.07);
+ let reach=cuddle&&j===side&&side===1,u=pose(m.spine,.23*j,.414,0,reach?mix(-.38,.22,lean):-.38,0,reach?mix(j*.16,1.28,lean):j*.16),e=pose(u,0,-.323,0,reach?mix(-1.07,.4,lean):-1.07);
  return [u,e,pose(e,0,-.321,0,.11)]
  });
  return settle7(m)
@@ -125,9 +129,13 @@ function link15(s,m,player){
  if(s.sit)return m;
  let angle=s.gesture==='dance'?s.t*.96:s.angle||0,dx=Math.sin(angle),dz=Math.cos(angle),[x,y,z]=s.center;
  let t=smooth(clamp(s.t/.9,0,1))*smooth(clamp((s.duration-s.t)/.75,0,1)),g=s.gesture;
- if(g==='hold'||g==='walk')armReach14(m,player?1:0,[x+dx*.12,y+.79,z+dz*.12],t);
+ const scale=Math.min(physique(s.hero,true).s,physique(s.partner,false).s);
+ if(g==='hold'||g==='walk'){
+  const swing=.12+(g==='walk'?.095:.022)*Math.sin(s.t*4);
+  armReach14(m,player?1:0,[x+dx*swing,y+.79*scale+.025*Math.cos(s.t*4),z+dz*swing],t)
+ }
  else if(g==='dance'){
- for(let i=0;i<2;i++){let f=(i===0?1:-1)*(player?1:-1)*.37;armReach14(m,i,[x+dx*f,y+1.18+Math.sin(s.t*2.4)*.095,z+dz*f],t)}
+ for(let i=0;i<2;i++){let f=(i===0?1:-1)*(player?1:-1)*.37;armReach14(m,i,[x+dx*f,y+1.18*scale+Math.sin(s.t*2.4)*.095,z+dz*f],t)}
  }else return gestureRig14(player?s.hero:s.partner,m,player);
  return settle7(m)
 }

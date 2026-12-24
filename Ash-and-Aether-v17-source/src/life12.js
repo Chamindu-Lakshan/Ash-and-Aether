@@ -122,7 +122,7 @@ function finishScene12(done){
  }
  $('veil').animate([{opacity:.92},{opacity:0}],650);updateHUD()
 }
-const shapeTable12={masculine:[1.07,1.018,.965,1.04],androgynous:[1,1,1,1],feminine:[.975,.985,1.054,.975]};
+const shapeTable12={masculine:[1.07,1.018,.965,1.04],androgynous:[1,1,1,1],feminine:[.958,.974,1.036,.987]};
 function shape12(a,player){return shapeTable12[player?P.profile.bodyType:a.woman10?'feminine':'masculine']||shapeTable12.androgynous}
 function physique(a,player){let b=baseBody12(a,player),s=shape12(a,player);let q={...b,wide:b.wide*s[0],waist:b.waist*s[1],pelvis:b.pelvis*s[2]};if(player){q.wide*=1+P.profile.sculpt[4]*.011;q.pelvis*=1+P.profile.sculpt[5]*.011}return player?q:ageShape14(a,q)}
 function shapeMenu12(){return `<label class="field">Body profile<select id="profile12" onchange="P.profile.bodyType=this.value;if(started)save(true)">${Object.keys(shapeTable12).map(t=>`<option ${t===P.profile.bodyType?'selected':''} value="${t}">${t[0].toUpperCase()+t.slice(1)}</option>`).join('')}</select></label>`+sculptMenu15()}

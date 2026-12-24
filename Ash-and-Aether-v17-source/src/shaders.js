@@ -137,7 +137,9 @@ void main(){
  float blush=exp(-pow(abs(abs(vLocal.x)-.069)*35.,2.)-pow(abs(vLocal.y+.036)*42.,2.))*smoothstep(.042,.096,vLocal.z);
  float rim=pow(1.-max(0.,dot(n,normalize(uEye-vPos))),3.);
  col=base*(vec3(.68,.645,.675)+vec3(.54,.49,.445)*visibility*keyLight)*uLight+vec3(.043,.028,.022)*sheen;
- col+=vec3(.047,.013,.009)*blush+vec3(.09,.068,.055)*rim*visibility;
+ float softLight=smoothstep(-.55,.28,dot(n,uSun))*(1.-keyLight);
+ col+=vec3(.077,.023,.016)*blush*uLight+vec3(.09,.068,.055)*rim*visibility;
+ col+=base*vec3(.115,.048,.032)*softLight*visibility*uLight;
  }
  
  float d=length(vec3(abs(vPos.x-uFire.x)-9.7,vPos.y-1.96,vPos.z-uFire.y));

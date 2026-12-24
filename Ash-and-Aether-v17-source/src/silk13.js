@@ -129,8 +129,8 @@ const ornaments13=Array.from({length:4},(_,k)=>meshFrom(b=>{
 }));
 function attireHead13(nx,a,player,hair,i){
  let k=((player?i:a.silk13??i)+(player?0:Math.round(a.girth10*3)||0))%4;
- let f=motionCloth14(a,player),sway=f.side*.48+Math.sin(worldTime*2.3+i)*.009;
- draw(locks13[k],pose(nx,0,0,0,k===1?f.back*.65+sway*.4:0,0,k?sway:0),hair);
+ let f=motionCloth14(a,player),sway=f.side*.35+(f.trail||0)*.6+Math.sin(worldTime*2.3+i)*.009;
+ draw(locks13[k],pose(pose(nx,0,-.055,-.148,k===1?clamp(f.back*.65+sway*.3,-.02,.23):0,0,k?sway:0),0,.055,.148),hair);
  if(!player||P.helm==='Open')draw(ornaments13[k],nx)
 }
 const skirts13=[.35,.45,.54].map((len,k)=>meshFrom(b=>{

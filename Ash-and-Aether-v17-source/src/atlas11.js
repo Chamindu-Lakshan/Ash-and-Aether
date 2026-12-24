@@ -34,7 +34,7 @@ function catalog11(){
  for(let a of [{x:0,z:729,name:'Pearl Beach'},{x:-4,z:726,name:'Azurea harbor road'},{x:-117,z:84,name:'Lake Larkfield'},{x:river9(0,1),z:0,name:'Jade River'},{x:river9(0,-1),z:0,name:'Amber River'}])list.push({...a,kind:'water'});
  for(let p of places9){
  if(!p.v)list.push({x:p.x+6,z:p.z+9,name:p.name+' · Harbor access',kind:'port'});
- for(let b of buildings9[p.id])list.push({name:p.name+' · '+b.name+(b.u===12?' '+(1+buildings9[p.id].filter(t=>t.u===12&&t.serial<b.serial).length):''),inn:b.u===12,kind:'shop',x:b.x,z:b.doorZ+2.5})
+ for(let b of buildings9[p.id])list.push({name:p.name+' · '+b.name+(b.u===12?' '+(1+buildings9[p.id].filter(t=>t.u===12&&t.serial<b.serial).length):''),ward:b.u===13,inn:b.u===12,kind:'shop',x:b.x,z:b.u===13?b.z+9:b.doorZ+2.5})
  }
  return list
 }
@@ -167,6 +167,16 @@ function paintAtlas11(){
  }
  if(!a.sea&&k>1.1)for(let group of buildings9)for(let b of group){
   let x=px(b.x),y=pz(b.z);if(x< -30||y< -30||x>1130||y>730)continue;
+  if(b.u===13){
+   g.fillStyle='#203e36';g.fillRect(x-6*k,y-4*k,12*k,18*k);
+   for(const s of [-1,1]){
+    g.fillStyle='#9cb65d';
+    for(const v of [6.72,10.56])g.fillRect(x+(s*3.63-1.62)*k,y+(v-1.19)*k,3.24*k,2.38*k);
+    g.fillStyle='#e5cd9e';
+    for(const v of [-2.75,3.24,13]){g.beginPath();g.arc(x+s*4.65*k,y+v*k,k*1.65,0,TAU);g.fill()}
+   }
+   g.fillRect(x-4*k,y+12.5*k,8*k,k)
+  }
   g.fillStyle=b.u===12?'#9b8867':b.u===13?'#cb9451':'#8a6250';g.strokeStyle='#2f453c';g.lineWidth=1.5;
   g.fillRect(x-k*4.3,y-k*4,8.6*k,8*k);g.strokeRect(x-k*4.3,y-k*4,8.6*k,8*k);
   g.fillStyle='#efd295';g.fillRect(x-k,y+k*3.5,2*k,k)
@@ -235,7 +245,7 @@ function paintAtlas11(){
   $('scale16').textContent='Sea chart';return
  }
  $('boarding16').innerHTML=['farm','hamlet'].includes(a.spot?.kind)?'<p>'+crops17[a.spot.crop][0]+' · '+a.spot.description+'<br>Gather in the rows. Deliver 2 '+stuff9[crops17[a.spot.crop][2]][0]+' at the north stand, 06:00–19:00. The south lanterns start a scenic view.</p>':a.spot?.kind==='island'&&dist(origin,a.spot)>5?'<button onclick="nearestPort16()">Track nearest harbor</button>':'';
- $('readMap11').textContent=has?(a.label||'Map point')+' · '+km16(dist(P,target))+' away · '+Math.round(a.dx)+', '+Math.round(a.dz)+(a.spot?.kind==='island'?' · Sail here from any capital harbor.':''):'Tap a place or point to save a pin or track it. Drag to pan, pinch or scroll to zoom.';
+ $('readMap11').textContent=has?(a.label||'Map point')+' · '+km16(dist(P,target))+' away · '+Math.round(a.dx)+', '+Math.round(a.dz)+(a.spot?.ward?' · Stand in the courtyard and interact for an aerial view.':a.spot?.kind==='island'?' · Sail here from any capital harbor.':''):'Tap a place or point to save a pin or track it. Drag to pan, pinch or scroll to zoom.';
  $('scale16').textContent=a.fog&&k<.36?'Zoom in for exploration':(k<.105?'World':k<.36?'Region':k<2?'Local':'Street')+' · '+(k*12).toFixed(1)+'×';
  $('route16').innerHTML=waypoint?'<button onclick="focus11(waypoint.x,waypoint.z,1)">Tracking '+esc(waypoint.name)+'</button> <button onclick="waypoint=P.road.pin=null;save(true);paintAtlas11()">Stop tracking</button>':''
 }

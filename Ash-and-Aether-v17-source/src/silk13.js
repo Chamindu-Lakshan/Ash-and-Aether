@@ -78,7 +78,7 @@ function bio13(a){
 }
 function available13(a){return !P.spouse||P.spouse===a.id||P.profile.openMarriage}
 function spouseHere13(){
- return activeNpc&&activeNpc.id===P.spouse&&confirmed183&&adult14(activeNpc)&&nearby13().includes(activeNpc)
+ return activeNpc&&activeNpc.id===P.spouse&&adult14(activeNpc)&&nearby13().includes(activeNpc)
 }
 function vows13(){
  if(!spouseHere13())return '<p>Talk to your spouse in person.</p>';

@@ -41,7 +41,7 @@ function quiet12(){
  return !arena&&!P.vault&&!P.ex&&!riding10()&&!work10&&!swing&&P.hp>0&&(leased15()||venue183(room9())&&P.room.floor===1&&nightOpen183()||!P.room&&land9()&&!water9()&&(townNear(P.x,P.z)?.id==='camp'||!townNear(P.x,P.z)&&!place9(P.x,P.z,20)&&!onRoad10(P.x,P.z)))&&!actors.some(a=>a.kind==='enemy'&&!a.dead&&dist(a,P)<19||a.family14&&!adult14(a)&&dist(a,P)<6)
 }
 function boundary12(a){
- if(!confirmed183||!adult14(a))return 'Adult partners only.';
+ if(!adult14(a))return 'Adult partners only.';
  if(!together183(a)||!relation12(a).romanceFlag)return 'A willing partner with at least 80 trust is required.';
  const r=relation12(a);if(r.tension)return conflict183(a);
  if(!freeNight183(a))return 'I’m working tonight. Ask on my evening off.';
@@ -59,7 +59,7 @@ function social12(){
 }
 function evening12(){if(!quiet12())return notify('Find a quiet place first.');if(P.time>=19)P.day++;P.time=19;updateSeason8();save(true);renderPanel()}
 function invite12(i){
- let id=Object.keys(P.bonds)[i],b=P.bonds[id],r=P.profile.bonds[id];if(modal!=='social'||!confirmed183||!r?.romanceFlag||!adult14({...r.portrait,id}))return;
+ let id=Object.keys(P.bonds)[i],b=P.bonds[id],r=P.profile.bonds[id];if(modal!=='social'||!r?.romanceFlag||!adult14({...r.portrait,id}))return;
  activeNpc=actors.find(a=>a.id===id)||P.journey.convoys.map(courier13).find(a=>a.id===id)||{...r.portrait,id,name:b.name,role:b.role,x:P.x+1,z:P.z,dir:0,stride:0,dead:0,hit:0,line:'You wanted to see me?'};
  openPanel('invite12')
 }

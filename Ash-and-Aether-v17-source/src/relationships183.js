@@ -1,26 +1,4 @@
-// Only this browser can answer the launch prompt. Save files never supply the answer.
-const ageKey183='ash-aether-adult-confirmation-1';
-let confirmed183=false,resume183=null,offer183=null;
-function gate183(next=null){
- if(confirmed183)return true;
- const el=$('age183');resume183=next;
- $('title').inert=true;el.hidden=false;
- if(el.showModal&&!el.open)el.showModal();
- $('decline183').focus?.();return false
-}
-function answer183(accept){
- const el=$('age183');if(el.hidden)return;
- const next=resume183;resume183=null;el.close?.();el.hidden=true;$('title').inert=false;
- if(accept!==true){$('new').focus?.();return}
- confirmed183=true;
- try{localStorage.setItem(ageKey183,'yes')}catch{}
- next?.()
-}
-function launch183(){
- try{confirmed183=localStorage.getItem(ageKey183)==='yes'}catch{confirmed183=false}
- $('age183').oncancel=e=>{e.preventDefault();answer183(false)};
- gate183()
-}
+let offer183=null;
 function stage183(trust){
  return trust>=100?'Marriage proposal available':trust>=90?'Committed relationship':trust>=80?'Romance available':trust>=60?'Close friend':trust>=40?'Friend':trust>=20?'Acquaintance':'Stranger'
 }
@@ -31,12 +9,12 @@ function status183(id,b){
  return b.value>=90?'Romance available':stage183(b.value)
 }
 function together183(a){
- return confirmed183&&adult14(a)&&a.kind==='npc'&&!!a.id&&!a.dead&&!a.away&&
+ return adult14(a)&&a.kind==='npc'&&!!a.id&&!a.dead&&!a.away&&
   available13(a)&&getBond(a).value>=80&&relation12(a).boundary!=='off'&&
   !['Seeking shelter','Seeking safety'].includes(a.task)
 }
 function companion183(){
- if(!buddy||!confirmed183||!adult14(buddy)||buddy.dead||buddy.away||buddy.night183||!available13(buddy)||dist(P,buddy)>8||!sameRoom15(buddy))return false;
+ if(!buddy||!adult14(buddy)||buddy.dead||buddy.away||buddy.night183||!available13(buddy)||dist(P,buddy)>8||!sameRoom15(buddy))return false;
  const r=P.profile.bonds[buddy.id];
  return !!r?.romanceFlag&&!r.tension&&r.boundary!=='off'&&P.bonds[buddy.id]?.value>=90
 }
@@ -59,7 +37,7 @@ function conflict183(a){
  return r.tension==='jealous'?'I felt left out when you went on that date. Can we talk?':r.tension==='missed'?'I was looking forward to our supper. I wish you had come home.':r.tension==='heard'?'Thanks for listening. Let’s take a little time and talk tomorrow.':''
 }
 function consent183(a,kind){
- if(!confirmed183||!adult14(a)||!nearby13().includes(a)||!land14Safe())return 'Meet in person somewhere safe.';
+ if(!adult14(a)||!nearby13().includes(a)||!land14Safe())return 'Meet in person somewhere safe.';
  const b=getBond(a),r=relation12(a);
  if(!freeNight183(a))return 'I’m working tonight. Let’s talk on my next evening off.';
  if(!available13(a))return 'Your marriage is exclusive.';
@@ -112,7 +90,7 @@ function accept183(){
 }
 function resolve183(){
  const a=activeNpc;
- if(modal!=='dialogue'||!confirmed183||!adult14(a)||!nearby13().includes(a))return;
+ if(modal!=='dialogue'||!adult14(a)||!nearby13().includes(a))return;
  const r=relation12(a),b=getBond(a);
  if(!r.tension)return;
  if(r.tension==='heard'){
@@ -126,7 +104,7 @@ function resolve183(){
  save(true);renderPanel()
 }
 function partner183(a){
- if(!confirmed183||!adult14(a))return '';
+ if(!adult14(a))return '';
  const r=relation12(a),b=getBond(a),dating=consent183(a,'date'),wed=consent183(a,'marry');
  const issue=conflict183(a),near=modal==='dialogue',why=r.romanceFlag?boundary12(a):'';
  return `<section class="hearth"><h3>${esc(a.name)} · ${status183(a.id,b)}</h3>

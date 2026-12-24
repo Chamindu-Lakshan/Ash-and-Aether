@@ -1,7 +1,7 @@
 // Navigation stays out of encounters, confirmations and scene controls.
 const groups182=[
  ['Character', [['inventory','Equipment'],['pack9','Satchel'],['system','Attributes'],['skills','Skill tree'],['social','Relationships'],['belt11','Quick bar']]],
- ['Travel', [['sol191','Solcourt • Grand capital'],['map','World atlas'],['plans19','City & court plans'],['palaces','Royal castles'],['night','Nightlife · 18+'],['kingdom9','Kingdoms'],['ride10','Mounts & coaches'],['explore9','Ports & trails'],['roads11','Caravans'],['continents14','Continents'],['farms','Farms']]],
+ ['Travel', [['sol191','Solcourt • Grand capital'],['map','World atlas'],['plans19','City & court plans'],['palaces','Royal castles'],['night','Nightlife'],['kingdom9','Kingdoms'],['ride10','Mounts & coaches'],['explore9','Ports & trails'],['roads11','Caravans'],['continents14','Continents'],['farms','Farms']]],
  ['Adventure', [['journal','Quests'],['book','Story'],['field12','Field notes'],['wilds','Weather & time'],['delves','Dungeons'],['bestiary','Wildlife']]],
  ['Workshop', [['trades9','Professions'],['forge','Forge'],['tools10','Tools'],['hall','Guild']]],
  ['Settings', [['options11','Controls & saves'],['options12','Sound & display'],['guide','Field guide']]]
@@ -35,7 +35,7 @@ function filterMenu182(value){
 function hub182(){
  return `<div class="intro182"><div><small>DAY ${P.day} · ${clock8()}</small><h3>${esc(P.name)} · Level ${P.level}</h3></div>
  <button class="primary" onclick="closePanel()">Resume</button></div>
- <button class="primary" onclick="openPanel('sol191')">Explore Solcourt · V19.1</button><div class="short182"><button onclick="save();closePanel()">Save game</button><button onclick="loadSave()">Load save</button><button onclick="rest()">Rest</button><button onclick="exportSave()">Export save</button></div>
+ <button class="primary" onclick="openPanel('sol191')">Explore Solcourt · V19.1.1</button><div class="short182"><button onclick="save();closePanel()">Save game</button><button onclick="loadSave()">Load save</button><button onclick="rest()">Rest</button><button onclick="exportSave()">Export save</button></div>
  ${arena?'<button onclick="travel(arena.id)">Leave trial</button>':''}
  <input type="search" class="find182" placeholder="Find a menu, such as atlas, forge or skills" aria-label="Find a menu" oninput="filterMenu182(this.value)">
  <div class="groups182">${groups182.map(([name,items],i)=>`<section class="group182" data-group="${name}"><h3>${glyph182(i)}${name}</h3>${items.map(([id,label])=>`<button data-alias="${({inventory:'gear inventory',pack9:'bag items inventory',map:'maps',forge:'craft crafting',night:'brothel courtesan adult lounge salon',palaces:'moat drawbridge palace royal castle',skills:'skills abilities'})[id]||''}" onclick="destination182('${id}')">${label}<span>›</span></button>`).join('')}</section>`).join('')}</div>

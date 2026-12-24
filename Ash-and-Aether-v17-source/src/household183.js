@@ -12,7 +12,7 @@ function owns183(i=bedNear15()){
 }
 function family183(){
  const id=P.spouse,b=P.bonds[id],r=P.profile.bonds[id],a={...r?.portrait,id};
- if(!confirmed183||!b||!r||!adult14(a)||!r.romanceFlag)return '';
+ if(!b||!r||!adult14(a)||!r.romanceFlag)return '';
  const v=P.profile.home,here=owns183();
  let dest='';
  if(v){

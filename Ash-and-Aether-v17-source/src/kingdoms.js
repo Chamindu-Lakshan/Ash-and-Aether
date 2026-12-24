@@ -26,8 +26,8 @@ const shops9=[
  ['Market Hall','Merchant',['Commerce'],'Buy materials or sell your finished work.'],
  ['Inn & guest house','Host',[],'Rest here. Furnish a room of your own.'],
  ['Royal castle','Keeper',[],'Discover our court attire and ceremonial arms.'],
- ['Lantern House · Brothel','Courtesan',[],'Adults only · 17:00–02:00'],
- ['Evening salon','Storyteller',[],'Adults only · Private lounge upstairs'],
+ ['Lantern House · Brothel','Courtesan',[],'17:00–02:00'],
+ ['Evening salon','Storyteller',[],'Private lounge upstairs'],
  ['Cottage','Householder',[],'This hearth has been in our family for three generations.'],
  ['Manor','Noble',[],'Our library is upstairs. The council meets across the drawbridge.'],
  ['Shrine','Keeper of rites',[],'Travelers come here for a quiet hour before entering the city.']

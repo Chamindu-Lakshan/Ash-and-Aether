@@ -9,7 +9,7 @@ openPanel('dialogue');request12();assert.equal(modal,'confirm12');assert(!scene1
 r.boundary='off';startScene12();assert(!scene12);r.boundary='both';startScene12();assert(scene12);stepScene12(1);assert($('hud').inert);attack();assert(!swing);finishScene12(false);assert.equal(P.time,19);assert.equal(r.intimacyCount,0);assert(!$('hud').inert);
 openPanel('dialogue');request12();startScene12();stepScene12(12);assert.equal(r.intimacyCount,1);assert(boundary12(a));assert.equal(P.time,20);
 P.day++;P.time=19;P.spouse=a.id;move9({p:8,b:12,floor:1},0,0,0,'Inn');P.x=room9().x-.53;P.z=room9().z-1.42;P.profile.inn14[innKey14(1)]=time9()+24;openPanel('dialogue');request12();startScene12();stepScene12(5);assert.equal(+$('curtain12').style.opacity,1);stepScene12(5);assert.equal(r.intimacyCount,2);assert.equal(P.time,7);assert(P.profile.rested>time9());
-save(true);loadSave();assert.equal(P.profile.bonds[a.id].intimacyCount,2);assert(confirmed183);assert.equal(P.profile.home,null);assert.equal(P.profile.bonds[a.id].lastIntimateAt,time9());
+save(true);loadSave();assert.equal(P.profile.bonds[a.id].intimacyCount,2);assert.equal(P.profile.home,null);assert.equal(P.profile.bonds[a.id].lastIntimateAt,time9());
 console.log('PASS invitation, consent gates, cancellation, lock, completion, cooldown, save');
 move9(null,0,12,0,'Back to training camp');
 P.time=19;P.points=10;openPanel('skills');learn(0);augment12(0);preset12('save');P.gold=500;preset12('refund');assert.equal(P.points,10);preset12('load');assert(aug12(0));assert.equal(P.points,8);

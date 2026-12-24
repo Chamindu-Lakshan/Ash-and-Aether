@@ -1,4 +1,4 @@
-# Ash & Aether 19.1 verification
+# Ash & Aether 19.1.1 verification
 
 The Node test runner loads the actual offline document, injects simulated storage and a small DOM, and uses the software renderer. A stage fixture places the camera and characters for visual inspection. These checks do not cover live browser GPU performance, real audio output, pointer lock or touch input.
 
@@ -6,7 +6,7 @@ The Node test runner loads the actual offline document, injects simulated storag
 
 - **solcourt191** checks plot intersections and samples each entrance. The test uses movement keys to cross the three gates, ascend the keep to the roof, descend to B4 and return. It checks wall stairs, individual lookout flights, an upstairs balcony, saving during a climb, coach travel, four plan tabs, the deed, market stock, royal visitors, one-time vault loot and the prior save slot.
 - **routes191** flood-fills the collision model at half-metre intervals. It checks connections between the three rampart stairs and all 18 tower entrances, all 176 wing chambers, every street-building stair and the route to the keep.
-- **preview191** is optional. Run `node tests/run.cjs Ash-and-Aether-v19.1.html tests/preview191.js` with VIEW191 set to the desired JPEG path. The fixture uses the software renderer, the bundled sky and six playable viewpoints.
+- **preview191** is optional. Run `node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/preview191.js` with VIEW191 set to the desired JPEG path. The fixture uses the software renderer, the bundled sky and six playable viewpoints.
 - Manual checks still needed on the target device include WebGL frame time, mobile controls, browser file storage and labels in the full DOM.
 
 ## The Age of Kingdoms
@@ -20,12 +20,12 @@ Manual checks for a release include camera clipping at tower corners, day and ni
 
 ## Lantern quarters
 
-Run `python3 build.py`, then `npm test`. The suite includes 26 scenarios. The runner accepts the launch prompt in its simulated browser for legacy scenarios. The dedicated launch scenario starts with blank storage.
+Run `python3 build.py`, then `npm test`. The suite includes 26 scenarios. The test runner starts with blank storage and opens the title screen directly.
 
-- **relationships183** checks refusal, retry, saved confirmation, every trust threshold, cancellation, rechecking consent, adult eligibility, companion range, reconciliation, exclusive marriage, a shared suite, savings, meals, memories, save reload, venue catalogue, access, shift rotation, dialogue and upstairs tea.
+- **relationships183** checks direct launch, menu and map labels, every trust threshold, cancellation, rechecking consent, adult eligibility, companion range, reconciliation, exclusive marriage, a shared suite, savings, meals, memories, save reload, venue catalogue, access, shift rotation, dialogue and upstairs tea.
 - **walk15** walks through both nightlife entrances, climbs to their lounges, returns after closing and checks the original four building types.
 - **ward18** identifies the original keep guards separately from the palace bridge guards. **palaces182** checks the nine precincts and their expanded city plans.
-- For a browser smoke test, open the standalone file with fresh storage. Decline, retry, confirm and reload. Check that a declined launch never enters gameplay. Use Relationships at 19:00 to invite a willing partner and press Escape halfway through a scene. Check that the clock, rewards, HUD and controls are unchanged.
+- For a browser smoke test, open the standalone file with fresh storage. Check that New Game, Continue and Import need no launch confirmation. Use Relationships at 19:00 to invite a willing partner and press Escape halfway through a scene. Check that the clock, rewards, HUD and controls are unchanged.
 
 ## Farms and island settlements
 

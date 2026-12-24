@@ -101,7 +101,7 @@ function quarters19(p){
  const at=(name,j)=>{const d=buildings9[p.id][j];return [name,d.x-p.x,d.doorZ+1.84-p.z]};
  if(p.v)return [['Village green',0,2],at('Farmers’ market',2),at('Guest house',1),at('Wayside shrine',14),at('Cottage lane',7),['Kitchen gardens',15,-14],at('Honey yard',3)];
  const c=precincts182[p.k.i];
- return [['Grand market',0,3],at('Guild row',0),at('Artisans’ lane',5),at('Noble terraces',46),at('Temple close',48),at('Commoners’ court',52),at('Lantern quarter · 18+',44),['Harbor office',6,9],['Old keep',0,-31],['Royal summit',c.x-p.x,c.z-p.z-37],at('West trading road',35),['Stables',68,33]]
+ return [['Grand market',0,3],at('Guild row',0),at('Artisans’ lane',5),at('Noble terraces',46),at('Temple close',48),at('Commoners’ court',52),at('Lantern quarter',44),['Harbor office',6,9],['Old keep',0,-31],['Royal summit',c.x-p.x,c.z-p.z-37],at('West trading road',35),['Stables',68,33]]
 }
 function gateTown19(b,p){
  const {x,z,k}=p,stone=hex(k.wall),trim=hex(k.trim),roof=hex(k.roof),wood=hex(k.beam);

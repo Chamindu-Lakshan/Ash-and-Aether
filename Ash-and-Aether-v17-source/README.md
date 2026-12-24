@@ -1,4 +1,4 @@
-# Ash & Aether V19.1 — Solcourt
+# Ash & Aether V19.1.1 — Solcourt
 
 Open the standalone HTML in a desktop browser. The game and its assets run offline. For an existing character, export your save from the previous game before opening this file. Use **Continue** if your browser shares local storage between the files. Otherwise import your JSON save. V19.1 writes to a new slot and looks for V19 and older saves if that slot is empty.
 
@@ -53,11 +53,11 @@ V19.0 keeps the four continents and the existing campaign distances. Each royal 
 
 ## Moving a V18.3 household
 
-If the old game and new game share browser storage, **Continue** can read the V18 save without overwriting it. For a different file or browser, export JSON from the previous game's Field Guide and import it in V19. The V19.1 save key is `ash-aether-realms-19.1`. Old indoor saves resume on a safe landing of the same building and floor. Room ownership, furniture, balances and relationship history travel with the save. Browser age confirmation stays separate from save data.
+If the old game and new game share browser storage, **Continue** can read the V18 save without overwriting it. For a different file or browser, export JSON from the previous game's Field Guide and import it in V19. The V19.1 save key is `ash-aether-realms-19.1`. Old indoor saves resume on a safe landing of the same building and floor. Room ownership, furniture, balances and relationship history travel with the save.
 
 ## 18.3 · Lantern quarters
 
-Open the standalone HTML and confirm that you are 18 or older. This is a self-declaration. Return to title or press Escape to decline. New game, Continue and Import ask again if you declined. The answer stays in browser storage when available. Moving the file, using a private window or clearing browser data may prompt you again. A game save cannot supply confirmation. The game has no age or content switch in Settings.
+The game opens directly to the title screen. Trust and consent requirements apply to relationships.
 
 ### Meeting people
 
@@ -77,7 +77,7 @@ Trust alone never starts a relationship. NPCs have their own schedules and bound
 
 ### A night in the capital
 
-Select **Menu → Nightlife · 18+** to track a brothel or evening salon in any of the nine capitals. Both open at 17:00 and close at 02:00. Meet a host, courtesan or storyteller downstairs. Each takes a social evening every third day until 22:00. Take the east stairs to the private lounge for tea or a partner invitation. You can always walk out after closing.
+Select **Menu → Nightlife** to track a brothel or evening salon in any of the nine capitals. Both open at 17:00 and close at 02:00. Meet a host, courtesan or storyteller downstairs. Each takes a social evening every third day until 22:00. Take the east stairs to the private lounge for tea or a partner invitation. You can always walk out after closing.
 
 ### Starting a household
 
@@ -106,7 +106,7 @@ Run `npm test` after building to include the frontier checks alongside the earli
 
 ## Play offline
 
-Open `Ash-and-Aether-v19.1.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
+Open `Ash-and-Aether-v19.1.1.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
 
 The save schema stays at 15. Keep your previous HTML and an exported save, especially on browsers that isolate file storage by filename. Earlier saves use the four-continent migration where applicable.
 
@@ -202,12 +202,12 @@ Requires Python 3, ImageMagick identify, EGL/GLESv2 with a surfaceless driver su
 
 The build checks image dimensions and hashes, compiles shader pairs, and embeds all ordered script modules. To reproduce the expansion checks:
 
-    node tests/run.cjs Ash-and-Aether-v19.1.html tests/harvest17.js
-    node tests/run.cjs Ash-and-Aether-v19.1.html tests/views17.js
-    node tests/run.cjs Ash-and-Aether-v19.1.html tests/shores16.js
-    node tests/run.cjs Ash-and-Aether-v19.1.html tests/walk15.js
-    node tests/run.cjs Ash-and-Aether-v19.1.html tests/moments15.js
-    node tests/run.cjs Ash-and-Aether-v19.1.html tests/migration15.js
+    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/harvest17.js
+    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/views17.js
+    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/shores16.js
+    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/walk15.js
+    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/moments15.js
+    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/migration15.js
 
 The tests use a software rendering stub. They are deterministic simulations, not a complete real-browser compatibility test.
 

@@ -3,7 +3,7 @@ const hosts183=['Aster','Nessa','Ren','Samira','Lyra','Mei','Iria','Tala','Suri'
 const guests183=['Bryn','Edda','Aoi','Yara','Vera','Lian','Mira','Cora','Nila'];
 for(const list of buildings9)for(const d of list)if(venue183(d))d.name=nightNames183[d.p.k.i]+(d.u===14?' · Brothel':' · Evening salon');
 function venue183(d){return d?.u===14||d?.u===15}
-function nightOpen183(){return confirmed183&&(P.time>=17||P.time<2)}
+function nightOpen183(){return (P.time>=17||P.time<2)}
 function nightShift183(id){
  const m=/^night-(\d+)-(14|15)-(0|1)$/.exec(id);
  if(!m)return null;
@@ -65,7 +65,7 @@ function nightPrompt183(b){
 }
 function salon183(){
  const d=room9();if(!venue183(d)||!nightOpen183())return '';
- return `<div class="intro182"><h3>${esc(d.name)}</h3><small>UPPER LOUNGE · 18+</small></div>
+ return `<div class="intro182"><h3>${esc(d.name)}</h3><small>UPPER LOUNGE</small></div>
  <p>Settle in for tea or invite a partner for a quiet conversation. Guests decide for themselves whether to join you.</p>
  <div class="row"><button onclick="tea183()" ${P.gold<4?'disabled':''}>Tea · 4 gold · Restore stamina</button><button onclick="openPanel('social')">Partner invitations</button></div>`
 }

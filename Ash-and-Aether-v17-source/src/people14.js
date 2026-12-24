@@ -102,7 +102,7 @@ function land14Safe(){return !arena&&!P.vault&&!P.ex&&!riding10()&&!work10&&!swi
 let gesturePending14=null;
 const gestureNames14={hold:'Hold hands',hug:'Share a hug',kiss:'Share a kiss',walk:'Walk hand in hand',dance:'Dance together',sit:'Sit together',cuddle:'Sit and cuddle'};
 function gesturesPanel14(a){
- if(!confirmed183||!adult14(a)||!relation12(a).romanceFlag)return '';
+ if(!adult14(a)||!relation12(a).romanceFlag)return '';
  return '<section class="hearth"><h3>Shared moments</h3><p>Spend time together in person. Ask before each gesture.</p><div class="row">'+Object.entries(gestureNames14).map(([id,name])=>'<button onclick="askGesture14(\''+id+'\')" '+(!gestureAllowed14(a)?'disabled':'')+'>'+name+'</button>').join('')+'</div></section>'
 }
 function askGesture14(id){if(P.room&&['walk','dance'].includes(id))return notify('Find an open space outside.');if(modal!=='dialogue'||!Object.hasOwn(gestureNames14,id)||!gestureAllowed14(activeNpc))return;

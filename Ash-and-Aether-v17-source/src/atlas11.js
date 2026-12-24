@@ -34,11 +34,11 @@ function catalog11(){
  for(let a of [{x:0,z:729,name:'Pearl Beach'},{x:-4,z:726,name:'Azurea harbor road'},{x:-117,z:84,name:'Lake Larkfield'},{x:river9(0,1),z:0,name:'Jade River'},{x:river9(0,-1),z:0,name:'Amber River'}])list.push({...a,kind:'water'});
  for(let p of places9){
  if(!p.v)list.push({x:p.x+6,z:p.z+9,name:p.name+' · Harbor access',kind:'port'});
- for(let b of buildings9[p.id])list.push({name:p.name+' · '+b.name+(b.serial>=34&&b.serial<44?(b.x<p.x?' · West quay':' · East quay'):'')+(b.u===12?' '+(1+buildings9[p.id].filter(t=>t.u===12&&t.serial<b.serial).length):''),ward:b.u===13,inn:b.u===12,kind:venue183(b)?'night':'shop',description:venue183(b)?'18+ · 17:00–02:00 · Lounge upstairs':undefined,x:b.x,z:b.u===13?b.z+9:b.doorZ+2.5})
+ for(let b of buildings9[p.id])list.push({name:p.name+' · '+b.name+(b.serial>=34&&b.serial<44?(b.x<p.x?' · West quay':' · East quay'):'')+(b.u===12?' '+(1+buildings9[p.id].filter(t=>t.u===12&&t.serial<b.serial).length):''),ward:b.u===13,inn:b.u===12,kind:venue183(b)?'night':'shop',description:venue183(b)?'17:00–02:00 · Lounge upstairs':undefined,x:b.x,z:b.u===13?b.z+9:b.doorZ+2.5})
  }
  return list
 }
-const kinds16={all:'All places',district:'Solcourt wards',watch:'Wall stairs',night:'Nightlife · 18+',palace:'Royal castles',court:'Palace interiors',frontier:'Wild frontier',farm:'Farms & orchards',hamlet:'Island hamlets',capital:'Capitals',island:'Islands',port:'Harbors',pin:'My pins',village:'Villages',town:'Towns',shop:'Buildings & forges',gate:'Dungeons',trail:'Trails & ruins',stable:'Stables',tame:'Wild mounts',caravan:'Caravans',water:'Waterways'};
+const kinds16={all:'All places',district:'Solcourt wards',watch:'Wall stairs',night:'Nightlife',palace:'Royal castles',court:'Palace interiors',frontier:'Wild frontier',farm:'Farms & orchards',hamlet:'Island hamlets',capital:'Capitals',island:'Islands',port:'Harbors',pin:'My pins',village:'Villages',town:'Towns',shop:'Buildings & forges',gate:'Dungeons',trail:'Trails & ruins',stable:'Stables',tame:'Wild mounts',caravan:'Caravans',water:'Waterways'};
 const frames16=[[ -2050,80,.157],[ -1080,-2740,.119],[3910,-40,.14],[-510,2770,.129],[0,0,1/12]];
 function region16(i){
  let a=chart11;a.region=i;Object.assign(a,{query:'',filter:'all',dx:null,dz:null,label:'',spot:null});

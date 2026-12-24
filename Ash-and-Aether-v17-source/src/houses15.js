@@ -179,7 +179,7 @@ function floorPrompt14(){
  }
  return {x:P.x,z:P.z,label:floorName14(b,n),action9:()=>notify(n<0?'Treasury records trace the earliest sea routes.':b.u===12?'Approach a bed to rent a room.':'Walk along the stairs on the east wall.')}
 }
-function enter9(b){if(venue183(b)&&!nightOpen183())return notify('Adults only · Open from 17:00 to 02:00.');if(!b||riding10())return notify('Dismount to enter.');closePanel();b.open15=worldTime+4;notify('Walk through the open doorway.')}
+function enter9(b){if(venue183(b)&&!nightOpen183())return notify('Open from 17:00 to 02:00.');if(!b||riding10())return notify('Dismount to enter.');closePanel();b.open15=worldTime+4;notify('Walk through the open doorway.')}
 function doorAngle15(d){
  let near=(!venue183(d)||nightOpen183()||room9()===d||Math.abs(P.z-d.doorZ)<.45)&&!riding10()&&Math.abs(P.x-d.x)<1.68&&Math.abs(P.z-d.doorZ)<2.6;
  let dt=clamp(worldTime-(d.tick15??worldTime),0,.1);d.tick15=worldTime;

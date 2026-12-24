@@ -4,22 +4,14 @@ function checkButtons(){
  assert(!html.includes('undefined')&&!html.includes('NaN'));
  for(const [,fn] of html.matchAll(/on(?:click|input|change)="([^"]+)"/g))new Function(fn)
 }
-assert(!confirmed183);assert(!$('age183').hidden);assert($('title').inert);
-answer183(false);assert(!started&&$('age183').hidden&&!confirmed183);assert(!values[ageKey183]);
-$('new').onclick();assert(!$('age183').hidden);answer183(false);
-loadSave();assert(!$('age183').hidden);answer183(false);assert(!started);
-let readCount=0;importSave({files:[{text:()=>{readCount++}}]});answer183(false);assert.equal(readCount,0);
-const storage=localStorage;
-localStorage={getItem(){throw Error('storage unavailable')},setItem(){throw Error('storage unavailable')}};
-launch183();answer183(true);assert(confirmed183);assert(!$('title').inert);launch183();assert(!confirmed183);answer183(false);
-localStorage=storage;
-P=mkState();P.profile.ageConfirmed14=true;P.profile.intimacyMode='fade_to_black';
-begin();assert(!started);answer183(false);assert(!started);
-gate183();answer183(true);assert(confirmed183);assert.equal(values[ageKey183],'yes');
-confirmed183=false;launch183();assert(confirmed183&&$('age183').hidden);
-P=mkState();begin();assert(!('intimacyMode' in P.profile));
+assert(!started&&!$('title').inert);
+assert(!html.includes('id="age183"'));
+assert(!/\b18\s*\+|adults only/i.test([hub182(),kinds16.night,JSON.stringify(shops9),JSON.stringify(catalog11().filter(p=>p.kind==='night')),JSON.stringify(quarters19(places9[8]))].join(' ')));
+assert.equal(kinds16.night,'Nightlife');
+assert.equal(values['ash-aether-adult-confirmation-1'],undefined);
+P=mkState();begin();assert(started);assert(!('intimacyMode' in P.profile));
 assert.deepEqual([0,19,20,39,40,59,60,79,80,89,90,99,100].map(stage183),['Stranger','Stranger','Acquaintance','Acquaintance','Friend','Friend','Close friend','Close friend','Romance available','Romance available','Committed relationship','Committed relationship','Marriage proposal available']);
-console.log('PASS launch, refusal, retry, device flag and all trust tiers');
+console.log('PASS direct launch, rating-free labels and all trust tiers');
 const a=actors.find(v=>v.id==='camp-npc0'),b=getBond(a),r=relation12(a);
 P.time=19;P.x=a.x;P.z=a.z+1;py=height(P.x,P.z);
 talk13(a);b.value=79;say('date');assert.equal(modal,'dialogue');assert(!r.romanceFlag);

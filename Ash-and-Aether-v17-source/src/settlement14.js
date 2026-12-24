@@ -9,7 +9,7 @@ function floors14(b){
 }
 function floorName14(b,n){
  if(b.u===17)return n?'Private library':'Reception room';
- if(venue183(b))return n===1?'Private lounge':'Lantern quarter · 18+';
+ if(venue183(b))return n===1?'Private lounge':'Lantern quarter';
  return n===-1?'Cellar / vault':n===0?(b.u===13?'Great hall':b.u===12?'Inn reception':'Ground floor'):b.u===13?['','Royal library','Council gallery','Watchtower'][n]:b.u===12?'Guest rooms · floor '+n:'Meeting hall';
 }
 function restoreInn14(v){

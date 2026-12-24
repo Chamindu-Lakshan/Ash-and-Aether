@@ -1,5 +1,5 @@
 
-init11();init12();menuState();launch183();
+init11();init12();menuState();
 window.addEventListener('resize',resize);resize();let last=performance.now(),hudTime=0,streamTime=0,saveTime=0,acc=0;
 function frame(now){let startedFrame=performance.now();
  let dt=clamp((now-last)/1000,0,.15);last=now;if(!scene12)inputs11(dt);soundscape12(dt);

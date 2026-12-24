@@ -1,11 +1,11 @@
 const {spawnSync}=require('node:child_process');
 const {join}=require('node:path');
-const build=process.argv[2]||'Ash-and-Aether-v18.html';
-const tasks=[['relationships183'],['palaces182'],['ward18'],['frontier18'],['harvest17'],['shores16'],['walk15'],['moments15'],['expansion14'],['migration15'],['migration14'],['residents13'],['hearth'],['migration'],['journey'],['legacy'],['trades'],['vaults'],['voyage'],['campaign','Artificer'],['campaign','Ranger']];
+const build=process.argv[2]||'Ash-and-Aether-v19.html';
+const tasks=[['migration19'],['kingdoms19'],['battlements19'],['relationships183'],['palaces182'],['ward18'],['frontier18'],['harvest17'],['shores16'],['walk15'],['moments15'],['expansion14'],['migration15'],['migration14'],['residents13'],['hearth'],['migration'],['journey'],['legacy'],['trades'],['vaults'],['voyage'],['campaign','Artificer'],['campaign','Ranger']];
 for(const [file,hero] of tasks){
  console.log('Running',file,hero||'');
  const result=spawnSync(process.execPath,[join(__dirname,'run.cjs'),build,join(__dirname,file+'.js'),hero||''],{stdio:'inherit'});
  if(result.error)throw result.error;
  if(result.status!==0)process.exit(result.status||1)
 }
-console.log('21 test runs passed');
+console.log('24 test runs passed');

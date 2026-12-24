@@ -10,7 +10,7 @@ const realms9=[
  ['S','Thalassa','Azurea','Saltwind',0,480,'Limewashed domes','Sea linen','Mariner mail','Sea trident',0x2868b1,0xfff4de,0x97e4ff,0x305493],
  ['SE','Veyra','Canopy Rise','Lotus Bend',480,480,'Raised reed halls','Lotus cape','Reed cuirass','Lotus kris',0x6a743b,0xc09454,0xffd678,0x57432f]
 ].map(([dir,name,city,village,x,z,style,cloth,plate,blade,roof,wall,trim,beam],i)=>({dir,name,city,village,x:x+landShift14[i][0],z:z+landShift14[i][1],style,cloth,plate,blade,roof,wall,trim,beam,i}));
-const places9=realms9.flatMap(k=>[0,1].map(v=>({k,v,id:2*k.i+v,name:v?k.village:k.city,x:k.x+v*116,z:k.z+v*9,r:v?29:57})));
+const places9=realms9.flatMap(k=>[0,1].map(v=>({k,v,id:2*k.i+v,name:v?k.village:k.city,x:k.x+v*116,z:k.z+v*9,r:v?37:62})));
 const shops9=[
  ['Adventurers’ Guild','Guildmaster',['Exploration','Hunting'],'Earn coin for supplies the caravan needs.'],
  ['Blacksmiths’ Guild','Smith',['Mining','Smithing'],'Turn ore from the quarry into steel.'],
@@ -27,18 +27,14 @@ const shops9=[
  ['Inn & guest house','Host',[],'Rest here. Furnish a room of your own.'],
  ['Royal castle','Keeper',[],'Discover our court attire and ceremonial arms.'],
  ['Lantern House · Brothel','Courtesan',[],'Adults only · 17:00–02:00'],
- ['Evening salon','Storyteller',[],'Adults only · Private lounge upstairs']
+ ['Evening salon','Storyteller',[],'Adults only · Private lounge upstairs'],
+ ['Cottage','Householder',[],'This hearth has been in our family for three generations.'],
+ ['Manor','Noble',[],'Our library is upstairs. The council meets across the drawbridge.'],
+ ['Shrine','Keeper of rites',[],'Travelers come here for a quiet hour before entering the city.']
 ];
 const names9=['Una','Iven','Kei','Zahra','Elian','Lian','Jasra','Neri','Dara'],last9=['Farpath','Kiln','Sage','Green','Pepper','Thimble','Reel','Elm','Opal','Flint','Bloom','Penny','Key','Crest','Rose','Evening'];
 const site9=(p,u,x,z,serial)=>({p,u,x:p.x+x,z:p.z+z,serial,doorZ:p.z+z+4.06,name:shops9[u][0],teacher:names9[p.k.i]+' '+last9[u]});
-const buildings9=places9.map(p=>(p.v?[[3,-11,-10],[12,0,-10],[11,11,-10],[10,13,9],[6,-13,9],[12,0,-23]]:[
- [0,0,-18],[1,-12,-18],[2,12,-18],[3,34,11],[4,-24,-18],[5,24,-18],
- [6,-34,11],[7,-35,-18],[8,35,-18],[9,-23,11],[10,23,11],[11,13,11],[12,-13,11],[13,0,-40],
- ...[-36,-24,-12,12,24,36].flatMap(x=>[[12,x,33],[12,x,-39]]),
- ...[-47,47].flatMap(x=>[-30,-6,17,36].map(z=>[12,x,z])),
- ...[-52,52].flatMap(x=>[56,71,86,101,116].map((z,j)=>[[12,11,5,3,12][j],x,z])),
- [14,20,44],[15,33,44]
-]).map(([u,x,z],j)=>site9(p,u,x,z,j)));
+const buildings9=places9.map(plots19);
 function capital9(x,z){
  let c=continents14[continentAt14(x,z)],best=Infinity,result=realms9[c.kingdoms[0]];for(let i of c.kingdoms){let k=realms9[i],d=(k.x-x)**2+(k.z-z)**2;if(d<best){best=d;result=k}}return result
 }
@@ -46,7 +42,8 @@ function land9(){return !P.ex&&!P.vault&&P.realm==='surface'}
 function place9(x=P.x,z=P.z,extra=0){
  if(!land9())return null;
  let k=capital9(x,z),p=places9[2*k.i+(x-k.x>77?1:0)];
- if(!p.v&&Math.abs(x-p.x)<=61+extra&&z-p.z>=40-extra&&z-p.z<=123+extra)return p;
+ if(p.v&&p.k.i===4&&z<p.z-30-extra)return null;
+ if(!p.v&&Math.abs(x-p.x)<=61+extra&&z-p.z>=40-extra&&z-p.z<=132+extra)return p;
  return Math.abs(x-p.x)<=p.r+extra&&Math.abs(z-p.z)<=p.r+extra?p:null
 }
 function room9(){return P.room?buildings9[P.room.p][P.room.b]:null}
@@ -76,7 +73,7 @@ function wetName9(x=P.x,z=P.z){
 function levelLand9(x,z,h){
  if(!land9())return h;
  let p=place9(x,z,18);
- if(p){let r=Math.max(Math.abs(x-p.x),Math.abs(z-p.z));if(!p.v&&z>p.z+40)r=Math.min(r,57+Math.max(0,Math.abs(x-p.x)-61,z-p.z-123));return h*smooth(clamp((r-p.r)/18,0,1))}
+ if(p){let r=Math.max(Math.abs(x-p.x),Math.abs(z-p.z));if(!p.v&&z>p.z+40)r=Math.min(r,62+Math.max(0,Math.abs(x-p.x)-61,z-p.z-132));return h*smooth(clamp((r-p.r)/18,0,1))}
  if(Math.hypot(x,z)>850)h+=outer12(x,z).elevation*smooth(clamp((Math.hypot(x,z)-850)/560,0,1));h+=range9(x,z);if(mountainZone9(x,z))return h;let d=shore9(x,z);
  if(dock9(x,z))return .48;
  if(d<=0)return Math.max(-1.26,d*.31);

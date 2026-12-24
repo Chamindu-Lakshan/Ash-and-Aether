@@ -1,4 +1,40 @@
-# Ash & Aether XVIII — The Wild Frontier
+# Ash & Aether XIX — The Age of Kingdoms
+
+Open the standalone HTML in a desktop browser. V19 runs offline and includes the game assets. From Dawnwatch, follow the southern road to Solcourt. Open **Esc → City & court plans** and pick a district, gate or person to mark a destination. A marker never moves your character.
+
+## First walk through Solcourt
+
+1. From the market on foot, open **City & court plans → Survey from above**. Escape ends the camera tour. The kingdom selector lets you compare settlement plans. Switch between a capital and its village with the button beside the selector.
+2. Find the old keep north of the guilds. Its upper floors and vault remain accessible. Follow the road south past the market and through the two towers to reach the elevated palace.
+3. Approach the drawbridge from the north on foot. Wait for the deck to lower. Cross under the arch and turn left or right at the path just before the fountains.
+4. Walk toward the north along either stairway leading up the curtain wall. Turn outward at the landing. The wall walk forms a loop over the gateway. Take the outer stair at each corner to reach its upper lookout, then retrace your steps to descend. You can save on the stairs, wall walk or upper deck.
+5. At noon the king holds an audience in the throne room. Use **E** near the king, or open **R** to choose a nearby resident. In a hall, the court directory includes a conversation button when someone is close enough. Open a name in the court plan to read the day's schedule. A personal waypoint snapshots the current location, so check the plan again if someone has moved.
+
+## Nine royal courts
+
+| Capital | Palace | Landmarks |
+| --- | --- | --- |
+| Harthaven | Hartwood Royal Fortress | Timber gallery, pine palisades and great trees |
+| Skyrime | Ironfrost Mountain Citadel | Stepped pylons, forge lights and granite roofs |
+| Hanami | Crimson Crane Castle | Tiered keep, vermilion galleries and koi pools |
+| Orasun | Palace of the Golden Sun | Reflecting pools, sandstone terraces and tall lantern towers |
+| Solcourt | Lionspire Grand Castle | Twin garden spires, clerestory windows and a rose court |
+| Jade Quay | Jade Eternal Palace | Lantern trees and a crystal grove |
+| Rosevault | Rose Crown Palace | Domed halls, paired colonnades and the marble court |
+| Azurea | Pearlwater Royal Palace | Striped beacons and water gardens |
+| Canopy Rise | Emerald Sky Citadel | Hanging gardens, stepped temple roofs and treetop lanterns |
+
+Each court uses a distinct arrangement of the council hall, royal chambers, armory and barracks. The throne room is across the court from the north gate. The courts share the same outer defensive footprint, four walkable corner towers and two courtyard stairs. The upper roofs and ornamental spires are scenery. The old northern keeps are separate from the new southern residences.
+
+The nine households have 99 named residents in total. Each has a king, queen, adult heir, noble, steward, attendant, gardener and four wall guards. Their routes follow the game clock and resume when their district streams in. Guards patrol continuously. Court duties take precedence over travel invitations. The household schedule represents work, meals and sleep through locations, tasks and dialogue. Some activities share idle animations.
+
+## Scope of this build
+
+V19.0 keeps the four continents and the existing campaign distances. Each royal capital has 58 registered buildings and each village has 17, plus the palace structures and outdoor landmarks. These are compact settlements with one principal village per kingdom. The multi-kilometre cities, thousands of simulated residents, succession, faction warfare and underground cities in the long-term proposal remain future work.
+
+## Moving a V18.3 household
+
+If the old game and new game share browser storage, **Continue** can read the V18 save without overwriting it. For a different file or browser, export JSON from the previous game's Field Guide and import it in V19. The new save key is `ash-aether-realms-19`. Old indoor saves resume on a safe landing of the same building and floor. Room ownership, furniture, balances and relationship history travel with the save. Browser age confirmation stays separate from save data.
 
 ## 18.3 · Lantern quarters
 
@@ -32,11 +68,9 @@ A proposal costs 100 gold. Once married, stand beside an upstairs inn bed and op
 
 Choose **Menu → Royal castles**, select a palace, then track its gate. At each capital, walk south to the new district. Approach the bridge from the north and wait for the deck to lower. The moat blocks land travel. Interact at the threshold, inside a hall, or in the center of the gardens to open the court plan. Select a room to mark its doorway or take the overhead tour.
 
-Each district adds two streets with ten working buildings, a guarded bridge and five furnished halls. The audience hall lies straight ahead. The barracks and armory are on the gate side of the gardens. The council and private quarters are on the far side. These rooms are single storey and continuous with the streets. Towers and parapets are decorative. For upstairs rooms and the vault, visit the original keep north of the city center.
-
 Use **Inventory [I]** to switch between equipment, the satchel and quick slots. Search by item name, filter by category or sort by stack size, weight and base price. Use the equipment comparison section for stat differences.
 
-The offline build uses the existing V18 save format. To transfer progress between HTML files, export the save from the previous file, then import in Controls & saves.
+The offline build retains the V18 save schema. To transfer progress between HTML files, export the save from the previous file, then import in Controls & saves.
 
 ## 18.1 · Royal wards
 
@@ -53,9 +87,9 @@ Run `npm test` after building to include the frontier checks alongside the earli
 
 ## Play offline
 
-Open `Ash-and-Aether-v18.3.html` (a local source build defaults to `Ash-and-Aether-v18.html`) in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
+Open `Ash-and-Aether-v19.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
 
-From your previous game, use **Field Guide → Export JSON**. In V18 choose Import a saved journey. V18 uses the separate slot `ash-aether-realms-18` and reads the V17 slot when available. The data schema stays at 15. Keep your old HTML and exported save, especially if you play using file URLs where browser storage can be isolated by filename. If you import a V14 indoor save, you resume on a safe landing in the same building and on the same floor. The V14 room coordinates were local, so the exact position within that room will change. V15 saves preserve your global position, including progress on a stair flight. Older saves go through the four-continent migration first.
+The save schema stays at 15. Keep your previous HTML and an exported save, especially on browsers that isolate file storage by filename. Earlier saves use the four-continent migration where applicable.
 
 ## Your first harvest
 
@@ -99,7 +133,7 @@ The coast, collision and overview use a shared signed distance field. The world 
 
 ## Open Doors
 
-All 360 registered civic buildings in the 18 capitals and villages share their town's world coordinates, terrain and streaming tiles. Approach the front door directly on foot. It swings automatically. Walk in without pressing E. Walk out through the same door. The camera moves in close at tight walls. Dismount before entering. Jumping is disabled inside to keep players below the ceiling.
+All 675 registered civic buildings in the 18 capitals and villages share their town's world coordinates, terrain and streaming tiles. Approach the front door directly on foot. It swings automatically. Walk in without pressing E. Walk out through the same door. The camera moves in close at tight walls. Dismount before entering. Jumping is disabled inside to keep players below the ceiling.
 
 To try it from Dawnwatch, open **M**, search **Solcourt** and track an **Inn & guest house**. One inn has a doorway near (−13, 153). Its staircase is along the east side, on your right as you enter facing north. Climb from the front landing toward the back. Descend by starting at the back and walking forward toward the front door. Walk around the rail through the aisle between flights. One flight has 18 steps and rises 3.24 metres. The cellar descends below the street. Use **E** near counters, window shutters, benches and beds. The old scenic shells in campaign outposts do not have interiors. Ship and dungeon transitions retain their previous behavior.
 
@@ -149,12 +183,12 @@ Requires Python 3, ImageMagick identify, EGL/GLESv2 with a surfaceless driver su
 
 The build checks image dimensions and hashes, compiles shader pairs, and embeds all ordered script modules. To reproduce the expansion checks:
 
-    node tests/run.cjs Ash-and-Aether-v18.html tests/harvest17.js
-    node tests/run.cjs Ash-and-Aether-v18.html tests/views17.js
-    node tests/run.cjs Ash-and-Aether-v18.html tests/shores16.js
-    node tests/run.cjs Ash-and-Aether-v18.html tests/walk15.js
-    node tests/run.cjs Ash-and-Aether-v18.html tests/moments15.js
-    node tests/run.cjs Ash-and-Aether-v18.html tests/migration15.js
+    node tests/run.cjs Ash-and-Aether-v19.html tests/harvest17.js
+    node tests/run.cjs Ash-and-Aether-v19.html tests/views17.js
+    node tests/run.cjs Ash-and-Aether-v19.html tests/shores16.js
+    node tests/run.cjs Ash-and-Aether-v19.html tests/walk15.js
+    node tests/run.cjs Ash-and-Aether-v19.html tests/moments15.js
+    node tests/run.cjs Ash-and-Aether-v19.html tests/migration15.js
 
 The tests use a software rendering stub. They are deterministic simulations, not a complete real-browser compatibility test.
 

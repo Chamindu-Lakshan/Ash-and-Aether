@@ -1,7 +1,7 @@
 // Navigation stays out of encounters, confirmations and scene controls.
 const groups182=[
  ['Character', [['inventory','Equipment'],['pack9','Satchel'],['system','Attributes'],['skills','Skill tree'],['social','Relationships'],['belt11','Quick bar']]],
- ['Travel', [['map','World atlas'],['palaces','Royal castles'],['night','Nightlife · 18+'],['kingdom9','Kingdoms'],['ride10','Mounts & coaches'],['explore9','Ports & trails'],['roads11','Caravans'],['continents14','Continents'],['farms','Farms']]],
+ ['Travel', [['map','World atlas'],['plans19','City & court plans'],['palaces','Royal castles'],['night','Nightlife · 18+'],['kingdom9','Kingdoms'],['ride10','Mounts & coaches'],['explore9','Ports & trails'],['roads11','Caravans'],['continents14','Continents'],['farms','Farms']]],
  ['Adventure', [['journal','Quests'],['book','Story'],['field12','Field notes'],['wilds','Weather & time'],['delves','Dungeons'],['bestiary','Wildlife']]],
  ['Workshop', [['trades9','Professions'],['forge','Forge'],['tools10','Tools'],['hall','Guild']]],
  ['Settings', [['options11','Controls & saves'],['options12','Sound & display'],['guide','Field guide']]]

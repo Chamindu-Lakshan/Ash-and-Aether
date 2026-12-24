@@ -1,13 +1,14 @@
 // Floors are linked interior zones; retaining the same building ID preserves services.
 function floors14(b){
  if(!b)return [];
- if(venue183(b))return [0,1];
+ if(b.u===17||venue183(b))return [0,1];
  if(b.u===13)return [-1,0,1,2,3];
  if(b.u===12)return [-1,0,1,2];
  if(b.u===0)return [0,1];
  return [0];
 }
 function floorName14(b,n){
+ if(b.u===17)return n?'Private library':'Reception room';
  if(venue183(b))return n===1?'Private lounge':'Lantern quarter · 18+';
  return n===-1?'Cellar / vault':n===0?(b.u===13?'Great hall':b.u===12?'Inn reception':'Ground floor'):b.u===13?['','Royal library','Council gallery','Watchtower'][n]:b.u===12?'Guest rooms · floor '+n:'Meeting hall';
 }

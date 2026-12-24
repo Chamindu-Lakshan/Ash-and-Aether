@@ -22,7 +22,7 @@ for(const p of precincts182){
  for(let h of p.halls){
   for(let i=h.i===3?3:0;i<h.l+2;i+=.2)assert(!blocked(h.x,h.z+h.face*i,.26,true),p.name+' '+h.name+' '+i);
  }
- assert.equal(buildings9[k.i*2].length,46);
+ assert.equal(buildings9[k.i*2].length,58);
  if(k.i===4){
   walkTo(x,z);walkTo(x,z+13);assert.equal(courtRoom182(p).i,0);
   interact();assert.equal(modal,'court182');closePanel();walkTo(x,z-37);

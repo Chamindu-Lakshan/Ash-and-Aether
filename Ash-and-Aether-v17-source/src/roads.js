@@ -58,7 +58,7 @@ function pad10(x,z){
  if(Math.abs(x)<207&&z> -45&&z<291)for(let q of doors10)if(Math.abs(x-q.x)<16&&Math.abs(z-q.z)<16)return q
 }
 function landHeight10(x,z,h){if(!started)return h;
- let city=place9(x,z,0);if(city)return 0;
+ let city=place9(x,z,0);if(city)return terrace19(city,x,z);
  if(land9()){h=valley17(x,z,h);let estate=estate17(x,z,17);if(estate)return fieldHeight17(estate,x,z,h)}
  let site=pad10(x,z),d=roadDist10(x,z);
  if(d<34){

@@ -15,7 +15,7 @@ function update(dt){
  if(riding10())rideStep10(wx,wz,dt);else{if(work10)spd=0;velX=mix(velX,wx*spd,1-Math.exp(-16*dt));velZ=mix(velZ,wz*spd,1-Math.exp(-16*dt))}
  let px=P.x,pz=P.z;
  if(P.road.trip)coachStep10(dt);else if(airborne11())flyStep11(dt);else moveEntity(P,velX*dt,velZ*dt);P.stride=(P.stride||0)+Math.hypot(P.x-px,P.z-pz)*1.92;
- syncHouse15();if(!airborne11()){vy-=19*dt;py+=vy*dt;let h=floorY15();if(P.road.trip||riding10()&&ride10.air===0){py=h;vy=0}if(py<=h){if(riding10())ride10.air=0;if(vy< -3.9){landing=Math.min(1,-vy*.12);let r=bodyCache.get(P)||newBody7(P);r.landV=Math.min(5,-vy*.65)}py=h;vy=0}}landing=Math.max(0,landing-dt*4.4);simulateFabric(dt);casting=Math.max(0,casting-dt);
+ syncHouse15();stepWall19();if(!airborne11()){vy-=19*dt;py+=vy*dt;let h=floorY15();if(P.road.trip||riding10()&&ride10.air===0){py=h;vy=0}if(py<=h){if(riding10())ride10.air=0;if(vy< -3.9){landing=Math.min(1,-vy*.12);let r=bodyCache.get(P)||newBody7(P);r.landV=Math.min(5,-vy*.65)}py=h;vy=0}}landing=Math.max(0,landing-dt*4.4);simulateFabric(dt);casting=Math.max(0,casting-dt);
  let t=townNear(P.x,P.z);if(t&&!P.visited.includes(t.id)){P.visited.push(t.id);notify('Discovered '+t.name);checkQuest()}
  sweep(dt);updateShots(dt);
  for(let a of [P,...actors]){
@@ -23,8 +23,9 @@ function update(dt){
  if(a.kx||a.kz)forceStep(a,dt);
  if(a===P)continue;
  a.hit=Math.max(0,a.hit-dt);a.cd-=dt;a.moving=false;let d=dist(P,a);
+ if(a.court19){courtMind19(a,dt);continue}
  if(d>64||a.kind==='resource'||a.kind==='relic')continue;
- if(sameRoom15(a)&&!P.road.trip&&d<.79&&d>.001&&py-height(a.x,a.z)<1.5)moveEntity(P,(P.x-a.x)*(.79-d)/d,(P.z-a.z)*(.79-d)/d);
+ if(!a.court19&&sameRoom15(a)&&!P.road.trip&&d<.79&&d>.001&&py-height(a.x,a.z)<1.5)moveEntity(P,(P.x-a.x)*(.79-d)/d,(P.z-a.z)*(.79-d)/d);
  if(a.kind==='enemy')tickMind(a,dt);if(a.trial){let r=dist(a,arena.t);if(r>10.7){a.x=arena.t.x+(a.x-arena.t.x)*10.7/r;a.z=arena.t.z+(a.z-arena.t.z)*10.7/r}}if(a.stun>0){a.stun-=dt;a.task='Staggered';continue}
  if(a.kind==='enemy')thinkEnemy(a,dt,d);else if(a.kind==='npc')thinkResident(a,dt,d);
  if(modal)return

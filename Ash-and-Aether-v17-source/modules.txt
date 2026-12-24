@@ -36,6 +36,7 @@ src/creatures.js
 src/dungeons.js
 src/geography16.js
 src/continents14.js
+src/settlements19.js
 src/kingdoms.js
 src/professions.js
 src/architecture.js
@@ -74,9 +75,11 @@ src/harvest17.js
 src/cinema17.js
 src/castle18.js
 src/frontier18.js
+src/battlements19.js
 src/palaces182.js
 src/menu182.js
 src/relationships183.js
 src/household183.js
 src/night183.js
+src/court19.js
 src/boot.js

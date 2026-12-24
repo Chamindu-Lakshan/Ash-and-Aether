@@ -70,8 +70,8 @@ function lifestyle9(){
  $('taskAction').textContent=b?'Visit counter':'Town directory';
  const palace=palaceAt182(),hall=courtRoom182(palace);
  if(palace&&!b){
-  $('questTitle').textContent=hall?.name||palace.name;
-  $('questDesc').textContent=hall?'Interact for the court directory.':'Approach the north bridge to lower it. Explore the halls around the gardens.';
+  $('questTitle').textContent=P.walk19?wallLabel19(palace):hall?.name||palace.name;
+  $('questDesc').textContent=P.walk19?'Follow the battlements. Outer stairs lead up to the lookouts.':hall?'Interact for the court directory.':'Approach the north bridge to lower it. Explore the halls around the gardens.';
  }
  $('zone').textContent=b?b.name:hall?.name||palace?.name||p.name+' · '+p.k.name
 }
@@ -117,8 +117,8 @@ function shoreGround9(x,z){
  if(!land9())return null;
  let p=place9(x,z);if(p){
  let a=Math.abs(x-p.x),d=z-p.z;
- if(a<4.88||Math.abs(d+7)<4||Math.abs(d-19)<3.11||Math.abs(a-17.9)<2.52||Math.abs(d-1)<3.95||Math.abs(d+28)<3)
- return col(hex(p.k.i===7?0xc4b898:p.k.i===1?0x8c96a3:p.k.i===3?0xc59261:0x9f8e7b),.93+hash(x,z)*.11)
+ if(lane19(p,x,z))
+ return col(hex(p.v?0xb79767:p.k.i===7?0xc4b898:p.k.i===1?0x8c96a3:p.k.i===3?0xc59261:0x9f8e7b),.93+hash(x,z)*.11)
  }
  let f=shore9(x,z);
  if(f<10)return col(hex(f<1.1?0xb8a075:0xf2d493),.82+.17*noise(x*.43,z*.43,45))
@@ -126,8 +126,7 @@ function shoreGround9(x,z){
 function road9(x,z){
  let p=place9(x,z);
  if(!p)return false;
- let a=Math.abs(x-p.x),d=z-p.z;
- return (!p.v&&d>42&&(Math.abs(a-45)<3||Math.abs(d-47)<3||Math.abs(d-122)<3))||a<4.88||Math.abs(d+7)<4||Math.abs(d-19)<3.11||Math.abs(a-17.9)<2.52||Math.abs(d-1)<3.95||Math.abs(d+28)<3
+ return lane19(p,x,z)
 }
 function swim9(m,o){
  let f=worldTime*3.14,s=clamp(o.speed*.43,0,1);

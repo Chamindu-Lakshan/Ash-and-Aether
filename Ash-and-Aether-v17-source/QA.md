@@ -1,10 +1,19 @@
-# Ash & Aether 18.3 verification
+# Ash & Aether 19.0 verification
 
 The Node test runner loads the actual offline document, injects simulated storage and a small DOM, and uses the software renderer. A stage fixture places the camera and characters for visual inspection. These checks do not cover live browser GPU performance, real audio output, pointer lock or touch input.
 
+## The Age of Kingdoms
+
+- **kingdoms19** checks 18 settlement plans, plot spacing, the nine wing layouts, 99 court actors, the king's daily schedule and wall patrol motion. It samples household routes against loaded collision shapes at 40 cm intervals. It also checks that a capital and a village camera survey return to exactly the same location and time, and that selecting a destination places a waypoint.
+- **battlements19** walks an entire Solcourt circuit with movement keys, crosses the drawbridge, ascends the courtyard stairs and all four lookouts, reloads a mid-stair save and each upper landing, then returns to the street.
+- **migration19** reads a save produced by V18.3 containing a married character and a furnished suite with household savings. It verifies the room, relationship history and old storage slot after migration and reload.
+- **views19** and **gallery19** are optional visual fixtures. Set VIEW19 and GALLERY19 to output JPEG paths before running the two scripts through tests/run.cjs. These are software-rendered scenes from the game. They omit browser HUD overlays.
+
+Manual checks for a release include camera clipping at tower corners, day and night visibility, high-DPI menu layout, browser storage across file renames, and frame rate while approaching the crowded market. No headless pass establishes live GPU performance.
+
 ## Lantern quarters
 
-Run `python3 build.py`, then `npm test`. The suite includes 21 scenarios. The runner accepts the launch prompt in its simulated browser for legacy scenarios. The dedicated launch scenario starts with blank storage.
+Run `python3 build.py`, then `npm test`. The suite includes 24 scenarios. The runner accepts the launch prompt in its simulated browser for legacy scenarios. The dedicated launch scenario starts with blank storage.
 
 - **relationships183** checks refusal, retry, saved confirmation, every trust threshold, cancellation, rechecking consent, adult eligibility, companion range, reconciliation, exclusive marriage, a shared suite, savings, meals, memories, save reload, venue catalogue, access, shift rotation, dialogue and upstairs tea.
 - **walk15** walks through both nightlife entrances, climbs to their lounges, returns after closing and checks the original four building types.

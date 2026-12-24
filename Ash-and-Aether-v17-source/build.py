@@ -14,7 +14,7 @@ app='\n'.join((src/x).read_text() for x in modules)
 app=app.replace('/*localPack*/{}', registry(src/'local'))
 html=re.sub(r'@@(assets/[\w.]+)@@',inject,page.replace('@@game@@',app).replace('@@styles@@',(src/'style.css').read_text()))
 assert '@@' not in html
-dest=Path(sys.argv[1] if len(sys.argv)>1 else 'Ash-and-Aether-v18.html')
+dest=Path(sys.argv[1] if len(sys.argv)>1 else 'Ash-and-Aether-v19.html')
 assert len(html.encode()) < 11500000, "bundle exceeds 11.5 MB"
 dest.write_text(html)
 print(dest,len(html),'characters')

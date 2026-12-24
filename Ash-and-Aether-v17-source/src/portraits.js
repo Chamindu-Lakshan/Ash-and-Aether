@@ -180,6 +180,7 @@ function showPerson(a,neck,player,hair,skin){
  let cc=player?P.cut:a.cut10??(i%2?1:0);
  let nx=mul(neck,model(0,-.004,0,0,.899*shape12(a,player)[3],.82,.878));
  if(!player)nx=scaled7(nx,a.race10===2?1.13:1,a.race10===1?1.06:1,1)
+ if(!player&&a.court19&&a.rank19<3)draw(diadem19,nx);
  if(dermal)draw(necks[i],nx,gain.map(k=>k*.86));draw(nape,nx,base.map((v,k)=>v*gain[k]*.91));
  let mood=mood15(a,player),gaze=player?0:scene12?0:dist(a,P)<5?Math.round(clamp(angleDiff(bearing(a,P),a.dir)*1.6,-1,1)):0;
  if(dermal)draw(headMesh(i,!!scene12||studio6()||closeup?.person===a||(!soft&&quality==='High'&&player)||(!soft&&dist(P,a)<4),player?P.profile.sculpt:null,mood,gaze),nx,gain);

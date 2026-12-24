@@ -7,9 +7,15 @@ function render(){if(started&&!studio6())updateSeason8();
  let elevated10=riding10()&&!studio6()&&!closeup;let d=(camDistance+framing12*1.5+(elevated10?(P.road.trip?4.1:airborne11()?5.3:2.5):0))*Math.cos(pitch),shakeX=Math.sin(worldTime*157)*shake*settings11.shake;
  let aim=[P.x,py+1.64*physique(P,true).s+shakeX+(elevated10?(airborne11()?.52:.16):0),P.z];
  let ss=Math.sin(yaw),cc=Math.cos(yaw);
- for(let i=.6;i<d;i+=.23){if(!airborne11()&&blocked(P.x+ss*i,P.z+cc*i,.15)||mountainZone9(P.x,P.z)&&height(P.x+ss*i,P.z+cc*i)>py+1.37+Math.tan(pitch)*i){d=Math.max(.8,i-.35);break}}
+ for(let i=.6;i<d;i+=.23){if(!airborne11()&&!P.walk19&&blocked(P.x+ss*i,P.z+cc*i,.15)||mountainZone9(P.x,P.z)&&height(P.x+ss*i,P.z+cc*i)>py+1.37+Math.tan(pitch)*i){d=Math.max(.8,i-.35);break}}
  if(started)bakeSun();let x=P.x+ss*d,z=P.z+cc*d;
  eye=[x,Math.max(py+1.85+(elevated10?(airborne11()?.75:.55):0)+Math.tan(pitch)*d,height(x,z)+.95),z];
+ if(P.walk19&&!studio6()&&!closeup){
+  const q=palaceAt182();
+  if(q&&Math.abs(P.x-q.x)>30&&Math.abs(P.z-q.z)>22&&P.walk19<9){
+   const len=1.65;eye=[P.x+ss*len,py+2.07+Math.tan(pitch)*.85,P.z+cc*len]
+  }
+ }
  let preview=studio6();
  if(closeup)setPortraitCamera(w,h,aim);else if(!preview&&d>2.4){let n=(w/h>.85?.53:.25);aim[0]+=cc*n;aim[2]-=ss*n;eye[0]+=cc*n;eye[2]-=ss*n}if(preview){eye=portrait?[0,1.66,Math.max(.77,.57*h/w)]:[0,1.34,Math.max(2.57,1.97*h/w)];aim=[0,portrait?1.62:.963,0];
  let factor=physique(P,true).s;
@@ -62,7 +68,7 @@ function render(){if(started&&!studio6())updateSeason8();
  else{
  let terrainQueue11=[];
  for(let [key,c] of chunks){let [cx,cz]=key.split(',').map(Number),dx=cx*SIZE+24-eye[0],dz=cz*SIZE+24-eye[2];
- if(P.ex){draw(c.mesh);continue}if(P.room&&Math.abs(cx*SIZE+24-P.x)<31&&Math.abs(cz*SIZE+24-P.z)<31){draw(c.mesh);continue}if(c.precinct&&Math.hypot(P.x-c.precinct.x,P.z-c.precinct.z)<84){c.mesh.location=[c.precinct.x,c.precinct.z];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz});continue}if(Math.hypot(dx,dz)>(low12?83:soft?98:130)||dx*ss+dz*cc>38||Math.abs(dx*cc-dz*ss)>42+Math.max(0,-dx*ss-dz*cc)*.55*w/h)continue;c.mesh.location=[cx*SIZE+24,cz*SIZE+24];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz})}
+ if(P.ex){draw(c.mesh);continue}if(P.room&&Math.abs(cx*SIZE+24-P.x)<31&&Math.abs(cz*SIZE+24-P.z)<31){draw(c.mesh);continue}if(c.precinct&&Math.hypot(P.x-c.precinct.x,P.z-c.precinct.z)<84){c.mesh.location=[c.precinct.x,c.precinct.z];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz});continue}if(reel17?.f.city19||reel17?.f.palace){if(Math.hypot(dx,dz)>176)continue}else if(Math.hypot(dx,dz)>(low12?83:soft?98:130)||dx*ss+dz*cc>38||Math.abs(dx*cc-dz*ss)>42+Math.max(0,-dx*ss-dz*cc)*.55*w/h)continue;c.mesh.location=[cx*SIZE+24,cz*SIZE+24];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz})}
  for(let c of terrainQueue11.sort((a,b)=>a.d-b.d))draw(c.mesh)
  if(soft&&!fastMode){worldColor=pixels.slice();worldDepth=depth.slice();worldCache=stamp}
  }
@@ -75,7 +81,7 @@ function render(){if(started&&!studio6())updateSeason8();
  for(let a of [...actors,P]){
  if(a!==P&&a.house15!=null&&!sameRoom15(a))continue;
  if(P.room&&a!==P&&a.house15==null&&(!threshold||P.room.floor||dist(a,P)>16||building15(a.x,a.z)))continue;if(closeup&&a!==closeup.person&&dist(closeup.person,a)<1.56)continue;let dd=dist(a,P);if(a.away||a.dead>0||dd>(low12?26:soft?34:49)||Math.abs((a.x-eye[0])*cc-(a.z-eye[2])*ss)>2+Math.max(0,(eye[0]-a.x)*ss+(eye[2]-a.z)*cc)*.53*w/h||(a.x-eye[0])*ss+(a.z-eye[2])*cc>3)continue;
- let y=a===P?floorY15():height(a.x,a.z),ox=a.x,oz=a.z;
+ let y=a===P?floorY15():a.y15??height(a.x,a.z),ox=a.x,oz=a.z;
  let base=nearTown&&Math.abs(ox-nearTown.x)<13&&Math.abs(oz-nearTown.z)<11?.083:.024;
  draw(shadowMesh,model(ox-.71,y+base+.003,oz-.39,-.46,1.11,1,.29),[.94,.95,1.04]);draw(shadowMesh,model(ox,y+base+.005,oz,0,.386,1,.26),[.58,.57,.61]);
  if(a===P){if(P.room&&Math.hypot(eye[0]-P.x,eye[2]-P.z)<.88&&!closeup)continue;if(!P.road.trip||closeup)drawHuman(P,true);continue}

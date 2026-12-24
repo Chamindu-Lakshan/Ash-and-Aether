@@ -30,6 +30,7 @@ function rideStep10(x,z,dt){
  if(!blocked(P.x+velX*dt,P.z+velZ*dt))l.ridden+=r.speed*dt
 }
 function mountKey10(){
+ if(P.walk19)return notify('Return to the courtyard to mount.');
  if(!started||modal)return;
  if(P.road.trip)return stop10(false);
  if(P.road.mounted)return dismount10();
@@ -37,7 +38,7 @@ function mountKey10(){
  rideNow10(P.road.active)
 }
 function rideNow10(i){
- let l=P.road;if(P.room||airborne11()||!land9()||arena||l.trip||!l.lesson||!mounts10[i]||!(l.owned&1<<i)||swing||work10||vy!==0)return notify('Stand still outdoors to mount.');
+ let l=P.road;if(P.walk19||P.room||airborne11()||!land9()||arena||l.trip||!l.lesson||!mounts10[i]||!(l.owned&1<<i)||swing||work10||vy!==0)return notify('Stand still outdoors to mount.');
  closePanel();l.active=i;l.mounted=true;guard=false;lockId='';focus=null;ride10.speed=ride10.air=ride10.lean=0;dodgeT=0;save(true);notify('Riding '+mounts10[i].name+' · Shift or Faster to gallop')
 }
 function dismount10(){

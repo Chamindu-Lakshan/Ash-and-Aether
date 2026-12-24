@@ -130,7 +130,7 @@ function partner183(a){
  const r=relation12(a),b=getBond(a),dating=consent183(a,'date'),wed=consent183(a,'marry');
  const issue=conflict183(a),near=modal==='dialogue',why=r.romanceFlag?boundary12(a):'';
  return `<section class="hearth"><h3>${esc(a.name)} · ${status183(a.id,b)}</h3>
- ${r.romanceFlag&&b.value>=90&&!a.night183&&!a.courier13&&available13(a)&&!issue?'<p>Travel together within 8 m for 1 extra focus per second.</p>':''}
+ ${r.romanceFlag&&b.value>=90&&!a.court19&&!a.night183&&!a.courier13&&available13(a)&&!issue?'<p>Travel together within 8 m for 1 extra focus per second.</p>':''}
  <p>Trust ${b.value}/100 · Affinity ${r.affinity} · ${r.intimacyCount} shared evenings</p>
  ${issue?`<p>“${issue}”</p>${near?`<button onclick="resolve183()" ${r.tension==='heard'&&P.day<r.reconcileDay?'disabled':''}>${r.tension==='heard'?'Make peace':'Listen and apologize'}</button>`:''}`:''}
  ${near&&!issue?`<div class="row"><button onclick="say('date')" ${dating?'disabled':''}>Ask for a date</button>${!P.spouse?`<button onclick="say('marry')" ${wed?'disabled':''}>Propose · 100 gold</button>`:''}</div><p>${dating||(!P.spouse&&r.romanceFlag?wed:'')||'You can ask for a date.'}</p>`:''}

@@ -69,6 +69,14 @@ function interior15(d){
  for(let i=0;i<5;i++)box(10,i%2?tint:golden,.47,1.115+i*.067,-1.61,.54,.063,.36);
  lantern(b,-1.78,y+1.46,-1.62,.72);
  if(d.u===1||d.u===4){box(4,wall,-3.6,1,0,.93,2,2);box(6,hex(0xe27929),-3.1,.9,0,.04,.62,1.12)}
+ if(d.u===16){
+  box(3,beam,2.94,.33,-2.13,1.36,.63,2.4);box(10,linen,2.94,.72,-2.13,1.32,.18,2.34);
+  box(10,tint,2.94,.83,-1.8,1.34,.09,1.67);oval8(b,2.94,.88,-2.91,.5,.16,.27,white)
+ }
+ if(d.u===18){
+  for(let j of [-1,1]){box(4,wall,j*2.26,1.34,-2.92,.48,2.68,.48);lantern(b,j*2.26,2.84,-2.92,.93)}
+  banner(b,0,2.93,-3.59,tint,1.64)
+ }
  if(d.u===12&&P.life.furn)box(3,oak9,-3.45,.37,2.7,.95,.71,.75);
  }else if(n<0){
  for(let i=0;i<5;i++){let z=-2.65+i*1.22;b.mat=3;b.cone(-3.25,y,z,.47,.49,1.13,oak9,12);for(let h of [.22,.95])box(5,iron,-3.25,h,z,.98,.09,.96)}
@@ -109,6 +117,7 @@ function hosts15(d,key){
  for(let guest of [false,true])addActor({id:(guest?'visitor-':'teach-')+d.p.id+'-'+d.serial,name:guest?'Lumi':d.teacher,role:guest?'Visitor':shops9[d.u][1],teacher:!guest,civil:d.p.id,guest,house15:d.serial,kind:'npc',x:d.x+(guest?-2.63:-.52),z:d.z+(guest?.83:-2.73),chunk:key,color:guest?k.beam:k.roof})
 }
 function sameRoom15(a){
+ if((P.walk19||a.court19)&&a!==P&&Math.abs((a.court19&&a.watch18?wallY19:0)-(P.walk19||0))>1.32)return false;
  if(a.night183)return nightOpen183()&&adult14(a)&&P.room?.p===a.civil&&P.room.b===a.house15&&!P.room.floor;
  if(venue183(room9())&&!adult14(a)&&a!==P)return false;
  if(a.house15!=null)return P.room?P.room.p===a.civil&&P.room.b===a.house15&&!P.room.floor:dist(a,P)<10&&clearLine(a,P);
@@ -138,12 +147,13 @@ function blockHouse15(x,z,r,walk=false){
  if(fs.length>1&&abs(v)<half15+r*.48&&abs(u-2.14)<r+.055)return true;
  if(Math.abs(support15(d,x,z,h)-h)>.51)return true;
  if(n===1&&venue183(d)&&((abs(u+.9)<1.82+r&&abs(abs(v)-2.56)<.45+r)||(abs(u+2.77)<.6+r&&abs(v)<1+r)))return true;
+ if(n===0&&d.u===16&&abs(u-2.94)<.68+r&&abs(v+2.13)<1.2+r)return true;
  if(n===0&&d.u===12&&P.life.furn&&abs(u+3.45)<.48+r&&abs(v-2.7)<.38+r)return true;
  if(n===0&&((abs(u+.53)<1.58+r&&abs(v+1.67)<.44+r)||(abs(u+3.48)<.36+r&&abs(v-1.25)<.85+r)||([1,4].includes(d.u)&&u< -3+r&&abs(v)<1+r)))return true;
  if(n>0&&d.u===12&&suites15.some(([a,b])=>abs(u-a)<.69+r&&abs(v-b)<1.03+r||abs(u-a)<1+r&&abs(v-.03)<.08+r))return true;
  return n===-1&&(u< -2.7+r||abs(u-.42)<.75+r&&abs(v+2.8)<.42+r)||n===1&&d.u!==12&&u< -3.39+r||n>=2&&d.u!==12&&abs(u+2.34)<1.38+r&&abs(v+1.07)<.58+r
 }
-function floorY15(){return P.room?.elevation??height(P.x,P.z)}
+function floorY15(){return P.room?.elevation??(height(P.x,P.z)+walkHeight19())}
 function syncHouse15(){
  if(!land9()||airborne11()||riding10()){P.room=null;return}
  let d=building15(P.x,P.z);

@@ -22,9 +22,10 @@ function load9(s,n){
  for(let [id,plot] of Object.entries(a.plots||{}))if(/^\d{1,2}-[0-3]$/.test(id)&&['grain','herb','flax'].includes(plot?.type))l.plots[id]={type:plot.type,ready:+plot.ready||0,water:!!plot.water};
  for(let key of ['cool','orders'])for(let [id,v] of Object.entries(a[key]||{}))if(/^[\w,.:-]{1,40}$/.test(id)&&Number.isFinite(v))l[key][id]=v;
  l.furn=integer(a.furn);l.dog=!!a.dog;
+ n.walk19=Number.isFinite(s.walk19)?clamp(s.walk19,0,topY19):0;
  n.room=null;restoreSea9(s,n,a);
  if(!n.ex&&!n.vault&&s.room&&Number.isInteger(s.room.p)&&Number.isInteger(s.room.b)&&buildings9[s.room.p]?.[s.room.b]){
- n.room={p:s.room.p,b:s.room.b,floor:floors14(buildings9[s.room.p][s.room.b]).includes(s.room.floor)?s.room.floor:0};let d=buildings9[n.room.p][n.room.b],old=!Number.isFinite(s.room.elevation)||Math.abs(n.x-d.x)>4.1||Math.abs(n.z-d.z)>4.1;
+ n.room={p:s.room.p,b:s.room.b,floor:floors14(buildings9[s.room.p][s.room.b]).includes(s.room.floor)?s.room.floor:0};let d=buildings9[n.room.p][n.room.b],old=!Object.hasOwn(s,"walk19")||!Number.isFinite(s.room.elevation)||Math.abs(n.x-d.x)>4.1||Math.abs(n.z-d.z)>4.1;
  if(old){n.x=d.x-.7;n.z=d.z+2.63}
  n.room.elevation=support15(d,n.x,n.z,old?n.room.floor*rise15:s.room.elevation)
  }

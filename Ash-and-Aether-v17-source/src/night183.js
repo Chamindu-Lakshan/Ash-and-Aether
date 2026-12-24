@@ -13,6 +13,7 @@ function nightShift183(id){
  return P.time>=17&&P.time<18?'Preparing the salon':P.time>=1&&P.time<2?'Closing the salon':'Hosting guests'
 }
 function freeNight183(a){
+ if(a.id?.startsWith('court19-'))return P.time>=19&&P.time<22&&Number(a.id.split('-')[2])<7;
  const shift=nightShift183(a.id);return !shift||shift==='Social evening'
 }
 function nightStaff183(d,key){

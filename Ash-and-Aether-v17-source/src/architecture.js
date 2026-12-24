@@ -65,9 +65,9 @@ function roof9(b,x,y,z,r,k,major){
  }
 }
 function facade9(b,d){
- let {x,z,p,u}=d,k=p.k,w=4.32,h=venue183(d)?6.89:u===13?13.35:u===12?9.96:u===0?6.89:p.v?3.61:4.15+hash(x,z)*1.21;
+ let {x,z,p,u}=d,k=p.k,w=4.32,h=u===17||venue183(d)?6.89:u===13?13.35:u===12?9.96:u===0?6.89:p.v?3.61:4.15+hash(x,z)*1.21;
  let frame=hex(k.beam),stone=hex(k.wall),c=hex(k.roof),trim=hex(k.trim),front=z+4;
- shell15(b,d,h);
+ shell15(b,d,h);if(u>=16)residence19(b,d);
  if(venue183(d))nightFacade183(b,d);
  if(u===13)return royalKeep18(b,d,h);
  for(let j of [-1,1]){
@@ -119,7 +119,7 @@ function district9(b,cx,cz,key){
  for(let p of places9){
  if(Math.abs(p.x-48*cx-24)>90||Math.abs(p.z-48*cz-24)>155)continue;
  for(let d of buildings9[p.id])if(in9(d.x,d.z)){facade9(b,d);if(p.v||d.u===12||d.u===3)doorway17(b,d);hosts15(d,key);if(d.u===13)watch18(d,key)}
- if(!in9(p.x,p.z))continue;
+ if(!in9(p.x,p.z))continue;gateTown19(b,p);
  let {x,z,k,v}=p;spawnWomen13(p.id,key);spawnFamily14(p,key);if(v)kitchen17(b,p);
  if(!v){box9(b,3,oak9,x+6.7,1,z+9,.13,2,.13);box9(b,3,hex(k.beam),x+6.7,1.85,z+9,1.2,.55,.15);banner(b,x+6.7,1.9,z+9.1,hex(k.trim),.55);lantern(b,x+6.7,2.3,z+9,.64)}
  for(let j of [-1,1]){

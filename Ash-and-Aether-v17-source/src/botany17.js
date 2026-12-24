@@ -122,6 +122,7 @@ function verges17(b,cx,cz){
  for(let n=0;n<76;n++){
   let x=x0+hash(cx,cz,600+n)*SIZE,z=z0+hash(cx,cz,700+n)*SIZE;
   let road=roadDist10(x,z);
+  if(frontierAt18(x,z)?.a.type==="mountain"&&height(x,z)>52)continue;
   if(road<4.8||place9(x,z,2)||estate17(x,z,2)||townNear(x,z)||shore9(x,z)<4||mountainClear9(x,z))continue;
   let k=capital9(x,z).i,s=phen8(zone8(x,z));
   if(s===3||s===4||s===5&&n%4)continue;

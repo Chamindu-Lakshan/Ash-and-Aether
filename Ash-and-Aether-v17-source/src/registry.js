@@ -30,7 +30,10 @@ const frontier18=[
 ];
 function frontierAt18(x,z){
  if(!land9())return null;
- for(const a of frontier18){let d=Math.hypot(x-a.x,z-a.z)/a.r;if(d<1)return {a,d,w:1-smooth(clamp((d-.55)/.45,0,1))}}
+ for(const a of frontier18){const u=x-a.x,v=z-a.z;
+  if(u*u+v*v>=a.r*a.r)continue;
+  const d=Math.sqrt(u*u+v*v)/a.r;
+  return {a,d,w:1-smooth(clamp((d-.55)/.45,0,1))}}
  return null
 }
 function frontierHeight18(x,z,h){
@@ -38,14 +41,24 @@ function frontierHeight18(x,z,h){
  const {a,d,w}=f,u=x-a.x,v=z-a.z;
  let t=h;
  if(a.type==='grass'||a.type==='flower')t=5+2*Math.sin(u*.024)+1.8*Math.cos(v*.019);
- if(a.type==='mountain')t=h+105*Math.pow(1-d,1.5)+22*Math.pow(Math.abs(Math.sin(u*.025+v*.011)),3);
+ if(a.type==='mountain'){
+  // Warp the spine at two scales so the ridge changes direction along the pass.
+  const axis=u*.82+v*.57+12*(noise(x*.04,z*.04,31)-.5);
+  const crest=1-Math.abs(Math.sin(axis*.031));
+  const crags=1-Math.abs(2*noise(x*.084,z*.084,32)-1);
+  t=h+83*Math.pow(1-d,1.3)+19*crest+6*crags+8*(noise(x*.03,z*.03,33)-.5);
+ }
  if(a.type==='pit')t=h-48*Math.pow(Math.max(0,1-d*d),2);
  if(a.type==='canyon')t=h-32*Math.exp(-Math.pow((v-16*Math.sin(u*.025))/24,2));
  return mix(h,t,w*smooth(clamp((shore9(x,z)-24)/24,0,1)))
 }
 function frontierColor18(x,z,h){
  const f=frontierAt18(x,z);if(!f||shore9(x,z)<24||place9(x,z,24)||estate17(x,z,20))return;
- const c={grass:0x879b49,flower:0x76934e,mountain:h>65?0xe2e7e8:0x838b86,pit:0x927a60,canyon:0xb18060}[f.a.type];
+ const c={grass:0x879b49,flower:0x76934e,mountain:0x838b86,pit:0x927a60,canyon:0xb18060}[f.a.type];
  const base=soil12(x,z,h),t=hex(c),w=f.w;
+ if(f.a.type==="mountain"){
+  const snow=smooth(clamp((h-50+12*(noise(x*.08,z*.08,18)-.5))/30,0,1));
+  hex(0xf2f6fc).forEach((v,i)=>t[i]=mix(t[i],v,snow));
+ }
  return base.map((v,i)=>mix(v,t[i],w*.85))
 }

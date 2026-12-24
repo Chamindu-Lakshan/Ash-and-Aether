@@ -25,3 +25,17 @@ loadSave();
 assert.equal(catalog11().filter(p=>p.recorded).length,5);
 assert.deepEqual(cleanJourney11({surveys:['pit','pit','fake']}).surveys,['pit']);
 console.log('Frontier surveys, terrain and persistence passed');
+function blossoms(day){
+ P.day=day;
+ let flowers=0,grass=0;
+ const mesh={v(pos,normal,uv){
+  assert(pos.every(Number.isFinite));
+  if(uv[1]<.5)flowers++;else grass++;
+ }};
+ frontierPlants18(mesh,3,-12);
+ assert(grass>0);
+ return flowers
+}
+assert(blossoms(30)>0);
+assert.equal(blossoms(300),0);
+console.log('Spring blooms and winter dormancy passed');

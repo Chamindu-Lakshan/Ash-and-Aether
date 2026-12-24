@@ -1,10 +1,18 @@
-# Ash & Aether XVII — Harvest Winds
+# Ash & Aether XVIII — The Wild Frontier
+
+## Frontier survey
+
+Open the map and select **Wild frontier**. Choose a marker and track it. Approach on foot within 18 metres and interact. Each survey adds field notes to the atlas and pays 25 gold and 25 XP. The fifth pays an additional 75 of each.
+
+Start with Sunsea Downs and Poppy Reach for rolling grassland and seasonal flowers. Continue to Crown of Ice for the snowline, Redwall Cut for a winding canyon and Wyrm Hollow for a deep sinkhole. These five regions use the existing four continents.
+
+Run `npm test` after building to include the frontier checks alongside the earlier campaigns.
 
 ## Play offline
 
-Open `Ash-and-Aether-v17.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
+Open `Ash-and-Aether-v18.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
 
-From your previous game, use **Field Guide → Export JSON**. In V17 choose Import a saved journey. V17 uses the separate slot `ash-aether-realms-17` and reads the V16 slot when available. The data schema stays at 15. Keep your old HTML and exported save, especially if you play using file URLs where browser storage can be isolated by filename. If you import a V14 indoor save, you resume on a safe landing in the same building and on the same floor. The V14 room coordinates were local, so the exact position within that room will change. V15 saves preserve your global position, including progress on a stair flight. Older saves go through the four-continent migration first.
+From your previous game, use **Field Guide → Export JSON**. In V18 choose Import a saved journey. V18 uses the separate slot `ash-aether-realms-18` and reads the V17 slot when available. The data schema stays at 15. Keep your old HTML and exported save, especially if you play using file URLs where browser storage can be isolated by filename. If you import a V14 indoor save, you resume on a safe landing in the same building and on the same floor. The V14 room coordinates were local, so the exact position within that room will change. V15 saves preserve your global position, including progress on a stair flight. Older saves go through the four-continent migration first.
 
 ## Your first harvest
 
@@ -100,12 +108,12 @@ Requires Python 3, ImageMagick identify, EGL/GLESv2 with a surfaceless driver su
 
 The build checks image dimensions and hashes, compiles shader pairs, and embeds all ordered script modules. To reproduce the expansion checks:
 
-    node tests/run.cjs Ash-and-Aether-v17.html tests/harvest17.js
-    node tests/run.cjs Ash-and-Aether-v17.html tests/views17.js
-    node tests/run.cjs Ash-and-Aether-v17.html tests/shores16.js
-    node tests/run.cjs Ash-and-Aether-v17.html tests/walk15.js
-    node tests/run.cjs Ash-and-Aether-v17.html tests/moments15.js
-    node tests/run.cjs Ash-and-Aether-v17.html tests/migration15.js
+    node tests/run.cjs Ash-and-Aether-v18.html tests/harvest17.js
+    node tests/run.cjs Ash-and-Aether-v18.html tests/views17.js
+    node tests/run.cjs Ash-and-Aether-v18.html tests/shores16.js
+    node tests/run.cjs Ash-and-Aether-v18.html tests/walk15.js
+    node tests/run.cjs Ash-and-Aether-v18.html tests/moments15.js
+    node tests/run.cjs Ash-and-Aether-v18.html tests/migration15.js
 
 The tests use a software rendering stub. They are deterministic simulations, not a complete real-browser compatibility test.
 

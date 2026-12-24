@@ -1,6 +1,6 @@
 // Persist only JSON state. Render caches, input buffers and audio have a session lifetime.
 function journey11(){
- return {armor:0,saddle:0,plates:1,seats:1,marks:[],fog:{},rep:Array(9).fill(0),markets:{},tasks:{},belt:['tonics','bread','stew','tea','horse','draw','tools','atlas','pack'],slot:0,convoys:[],escorts:0,flight:0,companion:''}
+ return {surveys:[],armor:0,saddle:0,plates:1,seats:1,marks:[],fog:{},rep:Array(9).fill(0),markets:{},tasks:{},belt:['tonics','bread','stew','tea','horse','draw','tools','atlas','pack'],slot:0,convoys:[],escorts:0,flight:0,companion:''}
 }
 function cleanJourney11(j){
  let o=journey11();if(!j||typeof j!=='object')return o;
@@ -18,6 +18,7 @@ function cleanJourney11(j){
  if(/^[0-8]$/.test(id)&&Object.hasOwn(stuff9,item)&&v)o.markets[k]={qty:int(v.qty,9999),day:int(v.day,1e7)}
  }
  for(let i=0;i<9;i++)if(j.tasks?.[i])o.tasks[i]=int(j.tasks[i],1e7);
+ if(Array.isArray(j.surveys))o.surveys=frontier18.map(a=>a.type).filter(id=>j.surveys.includes(id));
  o.convoys=restoreTraffic11(j.convoys);return o
 }
 // Small non-security checksum detects accidental truncation and corruption.
@@ -41,7 +42,7 @@ function read11(text){
 }
 function saved(){
  try{
- for(let key of [KEY,KEY+'.stage',KEY+'.backup',...[16,15,14,13,12,11,10,9,8,7,6].map(i=>'ash-aether-realms-'+i),'ash-aether-last-furnace','ash-aether-rpg-v2','ash-aether-rpg-v1']){
+ for(let key of [KEY,KEY+'.stage',KEY+'.backup',...[17,16,15,14,13,12,11,10,9,8,7,6].map(i=>'ash-aether-realms-'+i),'ash-aether-last-furnace','ash-aether-rpg-v2','ash-aether-rpg-v1']){
  let s=localStorage.getItem(key);if(s)try{return read11(s)}catch{}
  }
  }catch{}return null

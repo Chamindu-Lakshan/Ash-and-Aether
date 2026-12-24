@@ -30,7 +30,7 @@ function location16(){
 }
 function catalog11(){
  if(nautical16())return [...islands16,...realms9.map((p,i)=>({name:p.city+' Harbor',x:p.x,z:p.z,kind:'port',port:i}))];
- let list=[...islands16,...estates17,...stations12.filter(s=>s.realm===P.realm),...places9.map(p=>({...p,kind:p.v?'village':'capital'})),...towns.filter(t=>t.realm==='surface').map(p=>({...p,kind:'town'})),...spots10,...ruins14,...P.journey.marks.map((m,i)=>({...m,kind:'pin',mark:i})),...P.journey.convoys.map((c,i)=>({...c,name:(c.status==='ambush'?'Ambush · ':'Convoy · ')+yards10[c.to].town,kind:'caravan',caravan:i}))];
+ let list=[...islands16,...estates17,...journal18(),...stations12.filter(s=>s.realm===P.realm),...places9.map(p=>({...p,kind:p.v?'village':'capital'})),...towns.filter(t=>t.realm==='surface').map(p=>({...p,kind:'town'})),...spots10,...ruins14,...P.journey.marks.map((m,i)=>({...m,kind:'pin',mark:i})),...P.journey.convoys.map((c,i)=>({...c,name:(c.status==='ambush'?'Ambush · ':'Convoy · ')+yards10[c.to].town,kind:'caravan',caravan:i}))];
  for(let a of [{x:0,z:729,name:'Pearl Beach'},{x:-4,z:726,name:'Azurea harbor road'},{x:-117,z:84,name:'Lake Larkfield'},{x:river9(0,1),z:0,name:'Jade River'},{x:river9(0,-1),z:0,name:'Amber River'}])list.push({...a,kind:'water'});
  for(let p of places9){
  if(!p.v)list.push({x:p.x+6,z:p.z+9,name:p.name+' · Harbor access',kind:'port'});
@@ -38,7 +38,7 @@ function catalog11(){
  }
  return list
 }
-const kinds16={all:'All places',farm:'Farms & orchards',hamlet:'Island hamlets',capital:'Capitals',island:'Islands',port:'Harbors',pin:'My pins',village:'Villages',town:'Towns',shop:'Buildings & forges',gate:'Dungeons',trail:'Trails & ruins',stable:'Stables',tame:'Wild mounts',caravan:'Caravans',water:'Waterways'};
+const kinds16={all:'All places',frontier:'Wild frontier',farm:'Farms & orchards',hamlet:'Island hamlets',capital:'Capitals',island:'Islands',port:'Harbors',pin:'My pins',village:'Villages',town:'Towns',shop:'Buildings & forges',gate:'Dungeons',trail:'Trails & ruins',stable:'Stables',tame:'Wild mounts',caravan:'Caravans',water:'Waterways'};
 const frames16=[[ -2050,80,.157],[ -1080,-2740,.119],[3910,-40,.14],[-510,2770,.129],[0,0,1/12]];
 function region16(i){
  let a=chart11;a.region=i;Object.assign(a,{query:'',filter:'all',dx:null,dz:null,label:'',spot:null});
@@ -80,7 +80,7 @@ function atlas11(body){
  <div id="route16"></div></div></div>
  <aside class="index11"><div class="query16"><input type="search" placeholder="Place or kingdom" aria-label="Search places" oninput="search16()" onkeydown="if(event.key==='Enter'&&chart11.results.length)selectSpot11(chart11.results[0])" id="queryMap11"><button onclick="region16(-1)">Reset</button></div>
  <select aria-label="Place type" onchange="search16()" id="typeMap11">${Object.entries(kinds16).filter(([v])=>!sea||['all','island','port'].includes(v)).map(([v,s])=>`<option value="${v}">${s}</option>`).join('')}</select>
- <div class="quick16">${['island','port','pin'].filter(v=>!sea||v!=='pin').map(v=>`<button id="quick16${v}" onclick="quick16('${v}')">${kinds16[v]}</button>`).join('')}</div>
+ <div class="quick16">${['island','port','pin',...(sea?[]:['frontier'])].filter(v=>!sea||v!=='pin').map(v=>`<button id="quick16${v}" onclick="quick16('${v}')">${kinds16[v]}</button>`).join('')}</div>
  <small id="count16"></small><div id="placeList11"></div></aside></div>
  <details class="links16"><summary>Map key & travel tools</summary>
  <p>Blue arrow · You &nbsp; ◆ Gold · Capital &nbsp; ◆ Turquoise · Island landing &nbsp; ◆ Coral · Saved pin<br>Dashed blue · Shipping lane &nbsp; Gold · Coach road &nbsp; Dashed white · Bearing to your destination</p>
@@ -124,8 +124,8 @@ function listMap11(){
  names.sort((i,j)=>rank(all[i])-rank(all[j])||dist(location16(),all[i])-dist(location16(),all[j]));
  a.results=names;
  for(let i=0;i<5;i++)$('region16'+i).classList.toggle('chosen16',i===a.region+1);
- for(let v of ['pin','port','island'])$('quick16'+v)?.classList.toggle('chosen16',a.filter===v);
- $('count16').textContent=(a.region<0?'World':continents14[a.region].name)+' · '+names.length+' found';
+ for(let v of ['pin','port','island','frontier'])$('quick16'+v)?.classList.toggle('chosen16',a.filter===v);
+ $('count16').textContent=(a.region<0?'World':continents14[a.region].name)+' · '+names.length+' found'+(a.filter==='frontier'?' · '+P.journey.surveys.length+'/'+frontier18.length+' surveyed':'');
  $('placeList11').innerHTML=names.map(i=>{let p=all[i];return `<div><button onclick="selectSpot11(${i})"><b>${esc(p.name)}</b><small>${p.description||kinds16[p.kind]} · ${km16(dist(location16(),p))}</small></button>${p.kind==='pin'?`<button aria-label="Remove pin" onclick="removePin11(${p.mark})">×</button>`:''}</div>`}).join('')||'<p>'+(a.filter==='pin'?'Select a point on the map and save your first pin.':'No matches here. Reset to search the whole world.')+'</p>';
  $('placeList11').scrollTop=0
 }
@@ -205,10 +205,10 @@ function paintAtlas11(){
  let draw=[],markers=[];
  for(let p of (specific?all.filter(match16):all).sort((p,q)=>(ranks[p.kind]??10)-(ranks[q.kind]??10))){
   let x=px(p.x),y=pz(p.z);if(x<0||x>1100||y<0||y>700)continue;
-  if(!a.sea&&!specific&&k<({pin:0,capital:0,island:0,farm:.4,hamlet:.23,town:.32,village:.42,gate:.48,shop:2.6,port:1.1,stable:.6}[p.kind]??.88))continue;
+  if(!a.sea&&!specific&&k<({pin:0,frontier:.2,capital:0,island:0,farm:.4,hamlet:.23,town:.32,village:.42,gate:.48,shop:2.6,port:1.1,stable:.6}[p.kind]??.88))continue;
   if(markers.some(t=>Math.abs(x-t.x)<14&&Math.abs(y-t.y)<14))continue;
   let t={x,y,p,w:compact?12:8,h:compact?12:8};markers.push(t);used.push(t);a.hits.unshift({...t,w:compact?24:13,h:compact?24:13});
-  let color={pin:'#ff876c',farm:'#caff76',hamlet:'#f0ab73',gate:'#edb7ff',island:'#6ff5e6',port:'#87dcff',shop:'#e6e9d1'}[p.kind]||'#ffda86';
+  let color={frontier:p.recorded?'#83efc0':'#ffab89',pin:'#ff876c',farm:'#caff76',hamlet:'#f0ab73',gate:'#edb7ff',island:'#6ff5e6',port:'#87dcff',shop:'#e6e9d1'}[p.kind]||'#ffda86';
   g.save();g.translate(x,y);g.rotate(Math.PI*.25);let r=p.kind==='capital'||p.kind==='pin'?6:4.5;if(compact)r*=1.6;
   g.lineWidth=2.5;g.strokeStyle='#112631';g.fillStyle=color;g.fillRect(-r,-r,r*2,r*2);g.strokeRect(-r,-r,r*2,r*2);
   if(p.kind==='capital'){g.fillStyle='#7e4f26';g.fillRect(-2,-2,4,4)}g.restore();

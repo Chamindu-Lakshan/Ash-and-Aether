@@ -69,7 +69,7 @@ function eat9(k){
  result9('Enjoyed '+stuff9[k][0]+' · stamina restored')
 }
 function purse9(){
- return nav9()+msg9()+`<h3>Satchel · ${P.gold} gold</h3><div class="grid">${Object.entries(stuff9).map(([k,[label]])=>qty9(k)?`<div class="row9">${label} × ${qty9(k)} ${dishes9[k]?`<button onclick="eat9('${k}')">Use</button>`:''}</div>`:'').join('')}</div>
+ return bag182()+`
  <p>A rod improves each catch. Star rings add 8 maximum mana while carried. Bring a cedar chest to a guest house to furnish your room.</p>
  <h3>Kingdom clothing & arms</h3><p>Craft garments with a tailor, armor and weapon fittings with a smith. Each uses the local design. Wear these over your regular equipment.</p>${[0,1,2].map(i=>realms9.map(r=>!(P.life.outfits[i]&(1<<r.i))?'':`<div class="row9">${outName9(r,i)}<button onclick="piece9(${i},${P.life.wear[i]===r.i?-1:r.i})">${P.life.wear[i]===r.i?'Remove':'Equip'}</button></div>`).join('')).join('')}
  <div class="bar9"><button onclick="openPanel('inventory')">View gear</button><button onclick="openPanel('market9')" ${!storefront9()?'disabled':''}>Trade</button></div>`

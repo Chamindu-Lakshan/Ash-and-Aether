@@ -188,7 +188,7 @@ void main(){
  }
  float scatter=pow(max(0.,dot(-V,uSun)),6.)*sun;
  float ground=1.-smoothstep(0.,23.,vPos.y);
- float haze=1.-exp(-mix(.000127,.000258,ground)*l*l);
+ float haze=1.-exp(-mix(.000127,.000258,ground)*l*l*mix(1.,.22,smoothstep(20.,42.,uEye.y-vPos.y)));
  vec3 warmth=mix(vec3(1.,.53,.29),vec3(1.,.84,.56),sun);
  vec3 air=uFog+warmth*scatter*.23;
  if(uReef<.5&&vaultColor.g<.01){

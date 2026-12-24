@@ -1,5 +1,5 @@
 function worldEffects(){
- if(P.ex){seaDraw9();return}if(land9()){drawLand10();drawTraffic11()}drawCity9();if(P.room)return;air8();if(!place9()&&!water9())wildlife8();if(P.vault)vaultGlow8();
+ if(P.ex){seaDraw9();return}if(land9()){drawLand10();drawTraffic11()}drawCity9();bridges182();if(P.room)return;air8();if(!place9()&&!water9())wildlife8();if(P.vault)vaultGlow8();
  if(arena){
  let {x,z}=arena.t;draw(ringMesh,model(x,.118,z,0,11.17,1,11.17),[1,1.03,.9]);
  for(let v of danger){

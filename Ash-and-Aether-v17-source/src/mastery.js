@@ -20,9 +20,9 @@ let tempering=0;
 function apothecary(){return `<div class="listitem"><div><strong>Healing tonic × ${P.tonics}</strong><p>Restores 45% vitality. Press H or tap the flask.</p></div><button onclick="purchase()" ${P.gold<22||tempering?'disabled':''}>Buy · 22g</button></div>`}
 function extras(p,body){
  if(['menu','map','system'].includes(p)&&started&&!arena&&!P.vault)body.insertAdjacentHTML('afterbegin',roadNav10());
- if(['menu','system','journal','inventory'].includes(p)&&!P.vault&&!arena)body.insertAdjacentHTML('afterbegin',nav9());
+ if(['system','journal'].includes(p)&&!P.vault&&!arena)body.insertAdjacentHTML('afterbegin',nav9());
  if(p==='system')body.insertAdjacentHTML('afterbegin','<p>'+P.race+' · '+gifts8[races8.indexOf(P.race)]+'</p>');
- if(p==='menu')body.insertAdjacentHTML('afterbegin',`<div class="go8"><button onclick="mouseMode10();renderPanel()">Mouse look [Y] · ${mouse10?'On':'Off'}</button><button onclick="openPanel('wilds')">World & seasons</button><button onclick="openPanel('delves')">Dungeons</button></div>`);
+
  if(['journal','menu','system','dialogue','victory','epilogue'].includes(p)){
  let q=P.kit,k=leaves6[q.chapter],r=k&&k[4]();
  let entry=`<button class="story6" onclick="openPanel('book')">${icon6(12)}<span><small>THE SILENT BELL · ${k?'LEAF '+(q.chapter+1):'EPILOGUE'}</small><strong>${k?k[0]:'Bellmaster'}</strong></span><b>${r?'Collect':'Read'} ›</b></button>`;
@@ -31,7 +31,7 @@ function extras(p,body){
  if(p==='system')body.insertAdjacentHTML('beforeend',`<div class="item6"><h3>${smithTitle6()}</h3><p>Defense ${bonuses6().def}% · ${item6(0,P.kit.worn[0])} +${P.weapon} · ${P.kit.skill} proficiency</p>${nav6()}</div>`);
  if(p==='dialogue'&&activeNpc?.role==='Merchant')body.insertAdjacentHTML('beforeend',supplies6()+buy6());
  
- if(p==='menu')body.insertAdjacentHTML('afterbegin','<div class="row"><button class="small" onclick="beginPortrait(P)">Portrait · P</button><button class="small" onclick="qualityChange()">Graphics · '+quality+'</button><button class="small" onclick="closePanel();toggleView()">Hide HUD</button><button class="small" onclick="toggleSound();renderPanel()">Sound · '+(muted?'Off':'On')+'</button></div><p>V or Power spends 27 stamina on a heavy strike. Fill the gold bar to break an enemy’s guard. Press B to hide or restore the HUD.</p>');
+
 
  if(p==='skills')body.insertAdjacentHTML('beforeend',pathUI());
  if(p==='map')showAtlas(body);if(p==='inventory')body.insertAdjacentHTML('beforeend',apothecary()+'<div class="listitem"><div><strong>Relics · '+P.relics.length+'</strong><p>+'+P.relic0*8+' vitality · +'+P.relic1*5+' focus · +'+P.relic2*2+' attack</p></div><button onclick="findRuin()" '+(arena?'disabled':'')+'>Track relic</button></div>');
@@ -44,7 +44,7 @@ function extras(p,body){
   let a=activeNpc,b=getBond(a);
   body.insertAdjacentHTML('beforeend',`<p>Travel together at 30 trust, date at 45 and propose at 90. All partners are adults.</p>${a.role==='Herbalist'?apothecary():''}${a.role==='Camp marshal'&&home()&&!arena?trialCard(home().id):''}${a.role==='Cartographer'?`<button onclick="openPanel('map')">Show the routes</button>`:''}<div class="row"><small>${a.trait} · Age ${a.age}</small>${b.favor!==P.day?`<button onclick="favor()" ${P.ore<2?'disabled':''}>Help repair the town · 2 ore</button>`:'<p>You helped with repairs today.</p>'}</div>`)
  }
- if(p==='menu'&&arena)body.insertAdjacentHTML('afterbegin',`<button onclick="travel('${arena.id}')">Leave trial</button>`);
+
 }
 function favor(){
  let b=getBond(activeNpc);
@@ -57,7 +57,7 @@ function alternate(p,body){
  let content;if(p==='ride10')content=['Stables & journeys',stableMenu10()];if(p==='tools10')content=['Work tools',toolsMenu10()];if(p==='tame10')content=['Wild bonds',tamePanel10()];
  if(p==='explore9')content=['Ports & wild places',exploreMenu9()];if(p==='kingdom9')content=['Nine kingdoms',travelPanel9()];
  if(p==='trades9')content=['Professions',tradePanel9()];
- if(p==='pack9')content=['Goods & regional gear',purse9()];
+ if(p==='pack9')content=['Satchel',purse9()];
  if(p==='lesson9'&&P.room)content=[room9().name,lesson9()];
  if(p==='market9')content=['Market',market9()];
  if(p==='garden9')content=['Shared garden',garden9()];

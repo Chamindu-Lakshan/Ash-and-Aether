@@ -23,7 +23,8 @@ function quote11(k,sell,i=here9()?.k.i??4){
  let mid=q*supply;let tariff=(i===race11().home?0:.06)*(1-P.journey.rep[i]/100);
  return sell?Math.max(1,Math.floor(mid*(.65+discount))):Math.max(2,Math.ceil(mid*(1.13+tariff-discount)))
 }
-function mass11(){return Object.keys(stuff9).reduce((a,k)=>a+qty9(k)*(['wood','steel','ore','board'].includes(k)?1.8:.3),0)}
+function unitWeight182(k){return ['wood','steel','ore','board'].includes(k)?1.8:.3}
+function mass11(){return Object.keys(stuff9).reduce((a,k)=>a+qty9(k)*unitWeight182(k),0)}
 function capacity11(){return 120+P.stats.Power*5+(P.road.mounted&&P.journey.saddle===2?65:0)}
 function tradeOK11(k,sell){
  if(!sell&&!stock11(here9().k.i,k)){result9('Sold out. Try tomorrow.');return false}

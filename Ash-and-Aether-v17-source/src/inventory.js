@@ -92,12 +92,12 @@ function kitPanel(){
  let q=P.kit,i=slot6,w=q.worn,t=fit6??w[i],a=lookSlots(),z=bonuses6(a),old=bonuses6(),set=set6(a),cost=recipe6(i,t);
  let why=['','Finish training and speak to Rowan.','Win the camp hunt or reach Three broken oaths.','Win a royal seal.','Choose a smith path in Story, advance your class and visit Emberfall.'][t];
  let diff=(n,k)=>n===k?'':(n>k?' +':' ')+(n-k);
- return nav6()+`<div class="stats6"><span>ATK <b>${atk()}${diff(z.atk,old.atk)}</b></span><span>DEF <b>${old.def}${diff(z.def,old.def)}%</b></span><span>HP <b>${maxHP()}${diff(z.hp,old.hp)}</b></span><span>MP <b>${maxMP()}${diff(z.mp,old.mp)}</b></span></div>
+ return packHead182()+`<div class="stats6"><span>ATK <b>${atk()}${diff(z.atk,old.atk)}</b></span><span>DEF <b>${old.def}${diff(z.def,old.def)}%</b></span><span>HP <b>${maxHP()}${diff(z.hp,old.hp)}</b></span><span>MP <b>${maxMP()}${diff(z.mp,old.mp)}</b></span></div>
  <details class="edit7"><summary>Body settings</summary>
  <div class="row physique7">${shapeMenu12()}<label class="field">Build<select onchange="P.body=this.value;save(true)">${['Athletic','Slender','Powerful','Balanced'].map((label,i)=>`<option value="${'ABCD'[i]}" ${P.body==='ABCD'[i]?'selected':''}>${label}</option>`).join('')}</select></label>
  ${['stature','muscle'].map((key,i)=>`<label class="field"><span>${i?'Muscle':'Height'} <output>${P[key]}%</output></span><input type="range" min="${i?80:90}" max="${i?122:112}" value="${P[key]}" oninput="P.${key}=+this.value;this.previousElementSibling.querySelector('output').textContent=this.value+'%'" onchange="save(true)"></label>`).join('')}</div></details>
- <div class="slots6">${slots6.map((s,j)=>`<button title="${item6(j,w[j])}" onclick="inspect6(${j})" class="${i===j?'picked':''}" style="--r:${colors6[w[j]]}">${image6(j,w[j])}<span>${s}</span></button>`).join('')}</div>
- <div class="rank6">${sets6.map((s,k)=>`<button style="--r:${colors6[k]}" onclick="inspect6(${i},${k})" class="${t===k?'picked':''}">${['Base','I','II','III','IV'][k]} ${w[i]===k?'◆':has6(i,k)?'✓':access6(k)?'✧':'·'}</button>`).join('')}</div>
+ <h4 class="hint182">1 &nbsp; Choose an equipment slot</h4><div class="slots6">${slots6.map((s,j)=>`<button title="${item6(j,w[j])}" onclick="inspect6(${j})" class="${i===j?'picked':''}" style="--r:${colors6[w[j]]}">${image6(j,w[j])}<span>${s}</span></button>`).join('')}</div>
+ <h4 class="hint182">2 &nbsp; Preview a tier</h4><div class="rank6">${sets6.map((s,k)=>`<button style="--r:${colors6[k]}" onclick="inspect6(${i},${k})" class="${t===k?'picked':''}">${['Base','I','II','III','IV'][k]}<small>${w[i]===k?'Worn':has6(i,k)?'Owned':access6(k)?'Recipe':'Locked'}</small></button>`).join('')}</div>
  <article class="item6" style="--r:${colors6[t]}"><div class="line6">${image6(i,t)}<div><small>${grades6[t]} · ${w[i]===t?'EQUIPPED':has6(i,t)?'OWNED':'PREVIEW'}</small><h3>${item6(i,t)}${i===0?' +'+P.weapon:''}</h3><p>${stat6(i,t)}</p></div></div>
  ${t===w[i]&&!(i===4&&P.helm==='Knight'&&!t)?`<p>${t?sets6[t]+' set · '+a.filter(v=>v===t).length+'/6':'Choose a rank above to try it on.'}</p>`:has6(i,t)?`<div class="row"><button class="primary" onclick="equip6(${i},${t})">Equip</button>${t?`<button onclick="this.textContent='Confirm salvage';this.onclick=()=>unmake6(${i},${t})">Salvage</button>`:''}</div>`:access6(t)?`<p>${cost6(cost)}</p>${t===4&&i===0?'<input id="signature6" placeholder="Name your masterpiece" maxlength="24">':''}<button class="primary" onclick="craft6(${i},${t})" ${canPay6(cost)?'':'disabled'}>Craft & equip</button>`:`<p>Recipe locked · ${why}</p>`}
  ${gearNote?'<p class="gold6">'+gearNote+'</p>':''}
@@ -105,7 +105,7 @@ function kitPanel(){
  <div class="tools6"><button class="small" onclick="wearBest6()">Best owned</button><button class="small" onclick="changeKit6(${t})" ${q.owned.every((_,j)=>has6(j,t))?'':'disabled'}>Full set</button><button class="small" onclick="changeKit6(0)">Beginner</button></div>
  <p class="caption6">Matching pieces · 2 grant 18 HP, 4 add 6 attack, 6 add 5% defense and heal 2 HP per hit.</p>
  <div class="tools6"><label>Cloth <input type="color" value="${P.armor}" oninput="dye6('armor',this.value)"></label><label>Cape <input type="color" value="${P.cape}" oninput="dye6('cape',this.value)"></label><button class="small" onclick="resetDye6()">Reset dye</button><button class="small" onclick="openPanel('system')">Stats</button></div>
- <p>◆ Equipped &nbsp; ✓ Owned &nbsp; ✧ Recipe learned</p>`
+ ${nav6()}`
 }
 function studio6(){return modal==='creation'||modal==='inventory'}
 function enterFit6(){resetLab7();

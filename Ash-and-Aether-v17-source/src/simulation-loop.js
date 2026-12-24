@@ -1,5 +1,5 @@
 function update(dt){
- worldTime+=dt;if(!started||modal)return;tick11(dt);tick12(dt);seaTrade14(dt);tick10(dt);if(P.voy)cruise9(dt);if(waypoint?.convoy!=null){let t=P.journey.convoys[waypoint.convoy];if(t){waypoint.x=t.x;waypoint.z=t.z}}if(waypoint&&!waypoint.id&&dist(P,waypoint)<4){waypoint=P.road.pin=null;notify('Waypoint reached')}arenaStep(dt);if(modal)return;combatClock+=dt;P.time+=dt*.055;if(P.time>=24){P.time-=24;P.day++;updateSeason8()}
+ worldTime+=dt;if(!started||modal)return;bridgeTick182(dt);tick11(dt);tick12(dt);seaTrade14(dt);tick10(dt);if(P.voy)cruise9(dt);if(waypoint?.convoy!=null){let t=P.journey.convoys[waypoint.convoy];if(t){waypoint.x=t.x;waypoint.z=t.z}}if(waypoint&&!waypoint.id&&dist(P,waypoint)<4){waypoint=P.road.pin=null;notify('Waypoint reached')}arenaStep(dt);if(modal)return;combatClock+=dt;P.time+=dt*.055;if(P.time>=24){P.time-=24;P.day++;updateSeason8()}
  if(noticeT>0&&(noticeT-=dt)<=0)$('notice').textContent='';
  guardAge+=dt;stagger=Math.max(0,stagger-dt);P.hit=Math.max(0,(P.hit||0)-dt);shake*=.84;rollCD=Math.max(0,rollCD-dt);
  chainClock-=dt;counter-=dt;queued-=dt;lastAttack=Math.max(0,lastAttack-dt);dodgeT=Math.max(0,dodgeT-dt);cool=cool.map(v=>Math.max(0,v-dt));

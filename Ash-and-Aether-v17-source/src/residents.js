@@ -68,7 +68,12 @@ function lifestyle9(){
  $('questDesc').textContent=b?floorName14(b,P.room.floor)+(floors14(b).length>1?' · East stairs, climb from the front, descend from the back.':' · Visit the counter.'):'Enter a guild to learn a trade. Visit the market to buy and sell.';
  $('progress').textContent=p.k.name+' · '+(b?shops9[b.u][1]:p.v?'Village':'Capital');
  $('taskAction').textContent=b?'Visit counter':'Town directory';
- $('zone').textContent=b?b.name:p.name+' · '+p.k.name
+ const palace=palaceAt182(),hall=courtRoom182(palace);
+ if(palace&&!b){
+  $('questTitle').textContent=hall?.name||palace.name;
+  $('questDesc').textContent=hall?'Interact for the court directory.':'Approach the north bridge to lower it. Explore the halls around the gardens.';
+ }
+ $('zone').textContent=b?b.name:hall?.name||palace?.name||p.name+' · '+p.k.name
 }
 function cityDots9(g){
  if(P.room||!land9())return;
@@ -122,7 +127,7 @@ function road9(x,z){
  let p=place9(x,z);
  if(!p)return false;
  let a=Math.abs(x-p.x),d=z-p.z;
- return a<4.88||Math.abs(d+7)<4||Math.abs(d-19)<3.11||Math.abs(a-17.9)<2.52||Math.abs(d-1)<3.95||Math.abs(d+28)<3
+ return (!p.v&&d>42&&(Math.abs(a-45)<3||Math.abs(d-47)<3||Math.abs(d-122)<3))||a<4.88||Math.abs(d+7)<4||Math.abs(d-19)<3.11||Math.abs(a-17.9)<2.52||Math.abs(d-1)<3.95||Math.abs(d+28)<3
 }
 function swim9(m,o){
  let f=worldTime*3.14,s=clamp(o.speed*.43,0,1);

@@ -1,5 +1,15 @@
 # Ash & Aether XVIII — The Wild Frontier
- 
+
+## 18.2 · Royal cities
+
+Choose **Menu → Royal castles**, select a palace, then track its gate. At each capital, walk south to the new district. Approach the bridge from the north and wait for the deck to lower. The moat blocks land travel. Interact at the threshold, inside a hall, or in the center of the gardens to open the court plan. Select a room to mark its doorway or take the overhead tour.
+
+Each district adds two streets with ten working buildings, a guarded bridge and five furnished halls. The audience hall lies straight ahead. The barracks and armory are on the gate side of the gardens. The council and private quarters are on the far side. These rooms are single storey and continuous with the streets. Towers and parapets are decorative. For upstairs rooms and the vault, visit the original keep north of the city center.
+
+Use **Inventory [I]** to switch between equipment, the satchel and quick slots. Search by item name, filter by category or sort by stack size, weight and base price. Use the equipment comparison section for stat differences.
+
+The offline build uses the existing V18 save format. To transfer progress between HTML files, export the save from the previous file, then import in Controls & saves.
+
 ## 18.1 · Royal wards
 
 Search the atlas for Royal castle. Walk through the gate between the two guards. Interact in the middle of the courtyard to reveal a nine-second aerial view and floor plan. Use either garden passage to leave or enter the keep to reach the great hall, vault and upper floors. Save format and build command are unchanged.

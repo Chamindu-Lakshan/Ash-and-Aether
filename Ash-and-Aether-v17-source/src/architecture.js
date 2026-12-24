@@ -116,7 +116,7 @@ function district9(b,cx,cz,key){
  if(!land9())return;
  let in9=(x,z)=>Math.floor(x/SIZE)===cx&&Math.floor(z/SIZE)===cz;
  for(let p of places9){
- if(Math.abs(p.x-48*cx-24)>90||Math.abs(p.z-48*cz-24)>90)continue;
+ if(Math.abs(p.x-48*cx-24)>90||Math.abs(p.z-48*cz-24)>155)continue;
  for(let d of buildings9[p.id])if(in9(d.x,d.z)){facade9(b,d);if(p.v||d.u===12||d.u===3)doorway17(b,d);hosts15(d,key);if(d.u===13)watch18(d,key)}
  if(!in9(p.x,p.z))continue;
  let {x,z,k,v}=p;spawnWomen13(p.id,key);spawnFamily14(p,key);if(v)kitchen17(b,p);
@@ -199,7 +199,7 @@ function drawCity9(){
 
  if(!land9())return;
  for(let p of places9){
- if(dist(P,p)>p.r+52)continue;
+ if(dist(P,p)>p.r+116)continue;
  if(dist(P,p)<49)carts9(p);
  for(let d of buildings9[p.id])if(dist(P,d)<37)fittings9(d,false);
  for(let a of beds9[p.id]){

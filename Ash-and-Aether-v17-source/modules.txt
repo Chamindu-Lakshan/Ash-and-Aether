@@ -74,4 +74,6 @@ src/harvest17.js
 src/cinema17.js
 src/castle18.js
 src/frontier18.js
+src/palaces182.js
+src/menu182.js
 src/boot.js

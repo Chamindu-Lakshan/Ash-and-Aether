@@ -1,12 +1,12 @@
 // Short in-engine crane shot. The player and clock stay anchored to the same field.
 let reel17=null;
 function tour17(f){
- if(modal||reel17||P.room||arena||!land9()||riding10()||work10||swing||!f||Math.hypot(P.x-f.x,P.z-f.z-11.6)>4.7)return;
+ if(modal||reel17||P.room||arena||!land9()||riding10()||work10||swing||!f||!f.palace&&Math.hypot(P.x-f.x,P.z-f.z-11.6)>4.7)return;
  clearKeys12();drag=null;centerSky11();lockId='';focus=null;
  $("plan18").hidden=!f.ward;
  reel17={f,t:0,duration:9,yaw,pitch};modal='scenic17';
  document.body.classList.add('scenic17');$('hud').inert=true;$('labels').innerHTML='';
- $('reelName17').textContent=f.name;$('reelSub17').textContent=f.ward?'Royal ward · Gatehouse, gardens and keep':(f.hamlet?'Island farms':realms9[f.i].name)+'  ·  '+provinces17[f.i][0];
+ $('reelName17').textContent=f.name;$('reelSub17').textContent=f.palace?f.description:f.ward?'Royal ward · Gatehouse, gardens and keep':(f.hamlet?'Island farms':realms9[f.i].name)+'  ·  '+provinces17[f.i][0];
  $('reel17').hidden=false
 }
 function stopTour17(){
@@ -27,6 +27,10 @@ function lens17(pos,aim){
   let {f,t,duration}=reel17,u=t/duration;
   // Ease into a lateral sweep, cross above the rows and descend to the market lane.
   let fade=smooth(clamp(u*5,0,1))*smooth(clamp((1-u)*5,0,1));
+  if(f.palace){
+   const angle=(u-.5)*1.8;
+   return [lerp7(pos,[f.x+52*Math.sin(angle),31+22*Math.sin(u*PI),f.z-59*Math.cos(angle)],fade),lerp7(aim,[f.x,5,f.z],fade)]
+  }
   if(f.ward){
    const a=(u-.5)*1.6;
    const to=[f.x+Math.sin(a)*18,16+15*Math.sin(u*PI),f.z+21+4*Math.cos(a)];

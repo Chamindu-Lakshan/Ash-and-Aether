@@ -33,7 +33,8 @@ const buildings9=places9.map(p=>(p.v?[[3,-11,-10],[12,0,-10],[11,11,-10],[10,13,
  [0,0,-18],[1,-12,-18],[2,12,-18],[3,34,11],[4,-24,-18],[5,24,-18],
  [6,-34,11],[7,-35,-18],[8,35,-18],[9,-23,11],[10,23,11],[11,13,11],[12,-13,11],[13,0,-40],
  ...[-36,-24,-12,12,24,36].flatMap(x=>[[12,x,33],[12,x,-39]]),
- ...[-47,47].flatMap(x=>[-30,-6,17,36].map(z=>[12,x,z]))
+ ...[-47,47].flatMap(x=>[-30,-6,17,36].map(z=>[12,x,z])),
+ ...[-52,52].flatMap(x=>[56,71,86,101,116].map((z,j)=>[[12,11,5,3,12][j],x,z]))
 ]).map(([u,x,z],j)=>site9(p,u,x,z,j)));
 function capital9(x,z){
  let c=continents14[continentAt14(x,z)],best=Infinity,result=realms9[c.kingdoms[0]];for(let i of c.kingdoms){let k=realms9[i],d=(k.x-x)**2+(k.z-z)**2;if(d<best){best=d;result=k}}return result
@@ -42,6 +43,7 @@ function land9(){return !P.ex&&!P.vault&&P.realm==='surface'}
 function place9(x=P.x,z=P.z,extra=0){
  if(!land9())return null;
  let k=capital9(x,z),p=places9[2*k.i+(x-k.x>77?1:0)];
+ if(!p.v&&Math.abs(x-p.x)<=61+extra&&z-p.z>=40-extra&&z-p.z<=123+extra)return p;
  return Math.abs(x-p.x)<=p.r+extra&&Math.abs(z-p.z)<=p.r+extra?p:null
 }
 function room9(){return P.room?buildings9[P.room.p][P.room.b]:null}
@@ -71,7 +73,7 @@ function wetName9(x=P.x,z=P.z){
 function levelLand9(x,z,h){
  if(!land9())return h;
  let p=place9(x,z,18);
- if(p){let r=Math.max(Math.abs(x-p.x),Math.abs(z-p.z));return h*smooth(clamp((r-p.r)/18,0,1))}
+ if(p){let r=Math.max(Math.abs(x-p.x),Math.abs(z-p.z));if(!p.v&&z>p.z+40)r=Math.min(r,57+Math.max(0,Math.abs(x-p.x)-61,z-p.z-123));return h*smooth(clamp((r-p.r)/18,0,1))}
  if(Math.hypot(x,z)>850)h+=outer12(x,z).elevation*smooth(clamp((Math.hypot(x,z)-850)/560,0,1));h+=range9(x,z);if(mountainZone9(x,z))return h;let d=shore9(x,z);
  if(dock9(x,z))return .48;
  if(d<=0)return Math.max(-1.26,d*.31);

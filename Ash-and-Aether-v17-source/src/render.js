@@ -62,7 +62,7 @@ function render(){if(started&&!studio6())updateSeason8();
  else{
  let terrainQueue11=[];
  for(let [key,c] of chunks){let [cx,cz]=key.split(',').map(Number),dx=cx*SIZE+24-eye[0],dz=cz*SIZE+24-eye[2];
- if(P.ex){draw(c.mesh);continue}if(P.room&&Math.abs(cx*SIZE+24-P.x)<31&&Math.abs(cz*SIZE+24-P.z)<31){draw(c.mesh);continue}if(Math.hypot(dx,dz)>(low12?83:soft?98:130)||dx*ss+dz*cc>38||Math.abs(dx*cc-dz*ss)>42+Math.max(0,-dx*ss-dz*cc)*.55*w/h)continue;c.mesh.location=[cx*SIZE+24,cz*SIZE+24];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz})}
+ if(P.ex){draw(c.mesh);continue}if(P.room&&Math.abs(cx*SIZE+24-P.x)<31&&Math.abs(cz*SIZE+24-P.z)<31){draw(c.mesh);continue}if(c.precinct&&Math.hypot(P.x-c.precinct.x,P.z-c.precinct.z)<84){c.mesh.location=[c.precinct.x,c.precinct.z];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz});continue}if(Math.hypot(dx,dz)>(low12?83:soft?98:130)||dx*ss+dz*cc>38||Math.abs(dx*cc-dz*ss)>42+Math.max(0,-dx*ss-dz*cc)*.55*w/h)continue;c.mesh.location=[cx*SIZE+24,cz*SIZE+24];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz})}
  for(let c of terrainQueue11.sort((a,b)=>a.d-b.d))draw(c.mesh)
  if(soft&&!fastMode){worldColor=pixels.slice();worldDepth=depth.slice();worldCache=stamp}
  }

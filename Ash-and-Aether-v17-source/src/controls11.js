@@ -55,7 +55,7 @@ function inputs11(dt){
 function snack11(k){if(!qty9(k))return notify('No '+stuff9[k][0].toLowerCase()+' in pack.');eat9(k);notify('Used '+stuff9[k][0])}
 function beltUse11(i){if(!started||modal)return;P.journey.slot=i;actions11[P.journey.belt[i]][2]();hud11()}
 function beltPanel11(){
- return `<p>Tap an item, press Alt + 1–9, or select with [ and ] and use with Enter. Keys 1–3 still cast skills. Equipment changes in Gear.</p>
+ return packHead182()+`<p>Tap an item, press Alt + 1–9, or select with [ and ] and use with Enter. Keys 1–3 still cast skills. Equipment changes in Gear.</p>
  <div class="grid">${P.journey.belt.map((key,i)=>`<label class="field">Slot ${i+1}<select onchange="P.journey.belt[${i}]=this.value;save(true)">${Object.entries(actions11).map(([k,a])=>`<option value="${k}" ${k===key?'selected':''}>${a[0]}</option>`).join('')}</select></label>`).join('')}</div>`
 }
 function toggleDebug11(){debug11=!debug11;$('debug11').hidden=!debug11}
@@ -68,7 +68,7 @@ function options11(){
  ${dev11?`<h3>Developer</h3><button onclick="move9(null,0,146,0,'Solcourt')">Jump to Solcourt</button><button onclick="devSpawn11()">Spawn opponent</button><button onclick="download11('balance.json',balance11)">Export tuning</button><input type="file" accept=".json" onchange="this.files[0].text().then(x=>tune11(JSON.parse(x))).then(()=>notify('Tuning applied')).catch(()=>notify('Invalid tuning'))">`:''}`
 }
 function customPanel11(id){
- let section={options11:['Controls & saves',options11],belt11:['Quick bar',beltPanel11],roads11:['Trade routes',roadside11]}[id];
+ let section={court182:['Royal court',courtPanel182],options11:['Controls & saves',options11],belt11:['Quick bar',beltPanel11],roads11:['Trade routes',roadside11]}[id];
  if(!section)return false;
  $('modalTitle').textContent=section[0];$('modalSub').textContent='Ash & Aether';$('body').innerHTML=section[1]();return true
 }
@@ -79,16 +79,16 @@ function filterRows11(){let q=$('filter11').value.toLowerCase(),only=$('only11')
  for(let e of document.querySelectorAll('#body [data-filter]'))e.style.display=(!only||e.dataset.have==='1')&&e.dataset.filter.includes(q)?'':'none'}
 function extraUI11(p){
  let b=$('body');
- if(p==='guide')b.insertAdjacentHTML('afterbegin','<div class="where9"><h3>The Wild Frontier</h3><p>Choose Wild frontier on the map and track a site. Dismount within 18 m of its marker and interact to record field notes. Survey all five for a guild bonus.</p><h3>Harvest Winds</h3><p>Open Map → Farms to find crops. Track a farm and walk into a planted bed. Use the interact button to gather, then deliver two portions at the striped stand. Find a scenic view at the flower arch on the south path.</p></div><div class="where9"><h3>Open doors</h3><p>Walk into a city or village building on foot. Use the east stairs from the front to climb and from the back to descend. Walk around the landing to take another flight. Press E at a counter, bench or guest bed.</p></div>');
+ if(p==='guide')b.insertAdjacentHTML('afterbegin','<div class="where9"><h3>Royal castles</h3><p>Open Menu → Royal castles and track the gate. Approach from the north. Cross the drawbridge and interact at the center of the gardens to view the plan or track a hall. The original keep still holds the library and cellar.</p><h3>The Wild Frontier</h3><p>Choose Wild frontier on the map and track a site. Dismount within 18 m of its marker and interact to record field notes. Survey all five for a guild bonus.</p><h3>Harvest Winds</h3><p>Open Map → Farms to find crops. Track a farm and walk into a planted bed. Use the interact button to gather, then deliver two portions at the striped stand. Find a scenic view at the flower arch on the south path.</p></div><div class="where9"><h3>Open doors</h3><p>Walk into a city or village building on foot. Use the east stairs from the front to climb and from the back to descend. Walk around the landing to take another flight. Press E at a counter, bench or guest bed.</p></div>');
  if(p==='guide')b.insertAdjacentHTML('afterbegin',`<div class="where9"><small>FIRST RIDE · XVIII</small><h3>Take the road to Dawnwatch Stables</h3><p>Choose World → Stable and track Dawnwatch. Use the instructor for a free horse and bait. Fit tack at a yard. Strike while riding, or choose Convoys in the menu to protect a wagon.</p><p>Track the Sun griffin or Cinder dragon under Wild mount. Approach slowly with fish or a gem. Space takes off and lands. Hold R to rise or C to descend. Touch controls appear beside the flight status.</p><p>Tab edits your nine slots. Alt + 1–9 uses a slot. The menu includes control settings, JSON saves and a frame graph.</p></div>`);
- if(p==='menu')b.insertAdjacentHTML('afterbegin',`<div class="bar9"><strong>Paused</strong>${land9()&&!arena?'<button onclick="farms17()">Find a farm</button>':''}<button onclick="openPanel('options11')">Controls & saves</button><button onclick="openPanel('belt11')">Quick bar</button><button onclick="openPanel('roads11')">Convoys</button></div>`);
- if(p==='pack9'||p==='inventory')b.insertAdjacentHTML('afterbegin',`<div class="bar9"><button onclick="openPanel('belt11')">Edit quick bar</button><span>${mass11().toFixed(1)} / ${capacity11()} kg ${mass11()>capacity11()?'· Heavy load, walking speed −14%':''}</span></div>`);
+
+
  if(p==='kingdom9')b.insertAdjacentHTML('beforeend',commission11(loc9)+roadside11()+seaPanel14());
  if(p==='lesson9'&&room9()?.u===0)b.insertAdjacentHTML('afterbegin',commission11(room9().p.k.i,true));
- if(p==='inventory')b.insertAdjacentHTML('beforeend',`<h3>Equipment comparison</h3><div class="bar9">${filters11('Owned')}</div>`+compareGear11());
+ if(p==='inventory')b.insertAdjacentHTML('beforeend',`<details class="fold182"><summary>Compare all equipment</summary>${filters11('Owned only')}${compareGear11()}</details>`);
  if(p==='system')b.insertAdjacentHTML('afterbegin',`<p>${race11().gift} · Local trade bonus in ${realms9[race11().home].name}</p>`);
  if(p==='tools10')b.insertAdjacentHTML('afterbegin',filters11('Craftable now'));
- if(p==='pack9'||p==='trades9'||p==='lesson9'){
+ if(p==='trades9'||p==='lesson9'){
  let rows=document.querySelectorAll('#body '+(p==='trades9'?'.tile':'.row9'));
  if(rows.length){b.insertAdjacentHTML('afterbegin',filters11(p==='lesson9'?'Available now':'Show actions'));for(let e of rows){e.dataset.filter=e.textContent.toLowerCase();e.dataset.have=e.querySelector('button:not(:disabled)')?'1':'0'}}
  }

@@ -134,7 +134,7 @@ function lockHUD12(){
 function panel12(id){
  let v={morning15:['Good morning',morningPanel15],family14:['Community resident',familyPanel14],gesture14:['Confirm gesture',gestureConfirm14],continents14:['Four continents',continentPanel14],directory13:['New residents',directory13],vows13:['Marriage agreement',vows13],invite12:['Private invitation',()=>bio13(activeNpc)+partner12()],confirm12:['Confirm invitation',confirmPanel12],options12:['Sound & display',mixPanel12],skills:['Mastery constellation',tree12],field12:['Field journal',fieldPanel12]}[id];
  if(!v)return false;
- $('modalTitle').textContent=v[0];$('modalSub').textContent='Harvest Winds';$('body').innerHTML=v[1]();if(id==='skills')mountTree12();return true
+ $('modalTitle').textContent=v[0];$('modalSub').textContent='Ash & Aether';$('body').innerHTML=v[1]();if(id==='skills')mountTree12();return true
 }
 function after12(id){
  let b=$('body');
@@ -147,8 +147,8 @@ function after12(id){
  b.insertAdjacentHTML('beforeend',partner12()+(P.spouse===activeNpc.id?'<button onclick="openPanel(\'vows13\')">Discuss marriage boundaries</button>':'')+gesturesPanel14(activeNpc))
  }
  if(['lesson9','ride10','roads11','explore9','market9'].includes(id)&&nearby13().length)b.insertAdjacentHTML('afterbegin',`<button onclick="openPanel('social')">Talk to someone nearby</button>`);
- if(id==='lesson9'&&room9()?.u===12)b.insertAdjacentHTML('afterbegin',settings12());if(id==='menu')b.insertAdjacentHTML('afterbegin',`<div class="row"><button onclick="openPanel('options12')">Sound & display</button><button onclick="openPanel('social')">Bonds & preferences</button><button onclick="openPanel('field12')">Field journal</button></div>`);
+ if(id==='lesson9'&&room9()?.u===12)b.insertAdjacentHTML('afterbegin',settings12());
  if(id==='forge')meter12();
- if(id==='menu')b.insertAdjacentHTML('afterbegin',`<button onclick="openPanel('continents14')">Four continents</button>`);
+
  if(id==='lesson9'&&room9()&&floors14(room9()).length>1)b.insertAdjacentHTML('beforeend','<p>Use movement keys on the east stairs. Start at the front to climb or at the rear to descend.</p>')
 }

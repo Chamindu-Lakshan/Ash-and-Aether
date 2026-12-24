@@ -103,7 +103,7 @@ function softwareDraw(m,mat,tint,first11=0,last11=m.data.length){
  if(Math.ceil(h-Math.max(y0,y1,y2)*h)>Math.floor(h-Math.min(y0,y1,y2)*h))continue
  }
  let nx=a[i+3],ny=a[i+4],nz=a[i+5],X=mat[0]*nx+mat[4]*ny+mat[8]*nz,Y=mat[1]*nx+mat[5]*ny+mat[9]*nz,Z=mat[2]*nx+mat[6]*ny+mat[10]*nz;
- if(mat!==I){let norm=1/(Math.sqrt(X*X+Y*Y+Z*Z)||1);X*=norm;Y*=norm;Z*=norm}let sun=Math.max(0,.72*X+.59*Y+.36*Z), l=(v[2]+v[7]+v[12])/3, f=smooth(clamp((l-5)/96,0,1))*.93,lit=255*softLight*(1-f),shine=0;
+ if(mat!==I){let norm=1/(Math.sqrt(X*X+Y*Y+Z*Z)||1);X*=norm;Y*=norm;Z*=norm}let sun=Math.max(0,.72*X+.59*Y+.36*Z), l=(v[2]+v[7]+v[12])/3, f=smooth(clamp((l-5)/(reel17?.f.palace?215:96),0,1))*.93,lit=255*softLight*(1-f),shine=0;
  sun=.10+.34*smooth(clamp((sun-.048)/.167,0,1))+.24*smooth(clamp((sun-.45)/.21,0,1))+.32*sun;
  if(typ===5){let h=X*(.72+Math.sin(yaw))+Y*(.59+pitch)+Z*(.36+Math.cos(yaw));shine=lit*(.037+.45*Math.pow(clamp(h*.61,0,1),20))}
  let r=a[i+6]*tint[0],g=a[i+7]*tint[1],b=a[i+8]*tint[2];

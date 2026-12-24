@@ -1,0 +1,14 @@
+# Generated offline release (build in CI)
+Ash-and-Aether-v*.html
+# Captured previews, local test artifacts, logs
+results/
+*.log
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+# The upload archive is an intermediate import only
+Ash-and-Aether-v17-source.zip

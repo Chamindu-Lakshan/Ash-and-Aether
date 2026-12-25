@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 P=mkState();
-let count=0,rooms=0;
+let count=0;
 for(let q of cities192.filter(Boolean)){
  let {cx,cz}=q;
  for(let [j,r] of q.rings.entries()){
@@ -29,20 +29,6 @@ for(let q of cities192.filter(Boolean)){
    assert.equal(P.lift191,h+4.8);count++
   }
  }
- P.lift191=q.bottom*5;
- for(let f=q.bottom;f<q.top;f++){
-  assert(interiorPlan192(q,f).includes(q.floorNames[f-q.bottom]));
-  for(let u of [-30,-16,16,30])for(let v of [-11,-2,2,11]){
-   assert.equal(staticHit192(q,cx+u,cz+v,.29,true),!openBay192(q,f,u,v))
-  }
-  for(let s of [-1,1])for(let u of [13,27])for(let v of [-15.5,-6.5,6.5,15.5]){
-   for(let t=4;t<=u;t+=.25)assert(!staticHit192(q,cx+s*t,cz+v,.29,true),'Wing '+[q.name,f,s,t,v]);rooms++
-  }
-  for(let v=7;v>=-7;v-=.22){
-   assert(!staticHit192(q,cx+3.5,cz+v,.29,true));P.lift191=rise192(q,cx+3.5,cz+v,P.lift191)
-  }
-  assert(Math.abs(P.lift191-(f+1)*5)<.001)
- }
  console.log(q.name,q.towers.length,q.top-q.bottom)
 }
-console.log('PASS',count,'towers and',rooms,'side chambers')
+console.log('PASS',count,'towers')

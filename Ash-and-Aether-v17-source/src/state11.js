@@ -43,7 +43,7 @@ function read11(text){
 }
 function saved(){
  try{
- for(let key of [KEY,KEY+'.stage',KEY+'.backup',...[19.1,19,18,17,16,15,14,13,12,11,10,9,8,7,6].map(i=>'ash-aether-realms-'+i),'ash-aether-last-furnace','ash-aether-rpg-v2','ash-aether-rpg-v1']){
+ for(let key of [KEY,KEY+'.stage',KEY+'.backup',...[19.2,19.1,19,18,17,16,15,14,13,12,11,10,9,8,7,6].map(i=>'ash-aether-realms-'+i),'ash-aether-last-furnace','ash-aether-rpg-v2','ash-aether-rpg-v1']){
  let s=localStorage.getItem(key);if(s)try{return read11(s)}catch{}
  }
  }catch{}return null

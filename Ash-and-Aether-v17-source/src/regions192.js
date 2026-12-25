@@ -152,7 +152,7 @@ function makeRegions192(){
   courtPlan192(q);
   let stop={x:q.cx,z:q.cz+92,name:k.city+' · Royal approach',town:k.city+' · New districts',coach:yards10.length,king192:k.i,kind:'stable',code:'royal'+k.i};
   q.stop=stop;stop192.push(stop);yards10.push(stop);spots10.push(stop);
-  guides192.push({x:q.cx,z:q.cz+23,name:palace,kind:'citadel',description:k.city+' · Main entrance'},...q.districts.map(p=>({...p,name:k.city+' · '+p.name,kind:'ward192'})))
+  guides192.push({x:q.cx+blueprints193[k.i].rooms[3][1],z:q.cz+25,name:palace,kind:'citadel',description:k.city+' · Main entrance'},...q.districts.map(p=>({...p,name:k.city+' · '+p.name,kind:'ward192'})))
  }
 }
 

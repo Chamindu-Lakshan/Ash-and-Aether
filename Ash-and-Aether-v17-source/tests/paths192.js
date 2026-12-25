@@ -10,7 +10,7 @@ for(let q of sites192){
     if(region192(x,z)===q&&staticHit192(q,x,z,.46,true)){coaches.push([q.name,x-q.x,z-q.z]);break}
    }
   }
-  for(let t=92;t>=10;t-=.2)if(staticHit192(q,q.cx,q.cz+t,.3,true)){access.push([q.name,t]);break}
+  for(let t=92;t>=25;t-=.2)if(staticHit192(q,q.cx,q.cz+t,.3,true)){access.push([q.name,t]);break}
  }
  for(let a of q.houses){
   P.lift191=0;

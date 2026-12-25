@@ -21,7 +21,7 @@ for(let i=0;i<vertices.length;i+=10)if(Math.abs(vertices[i]-q.cx)<=33&&Math.abs(
 assert(underground>5000);
 P.time=15.5;P.x=q.cx;P.z=q.cz+7;py=floorY15();stream();update(1/60);
 let king=actors.find(a=>a.id==='court19-2-0');assert(king&&!king.away);P.time=18;update(1/60);assert(king.away);
-P.z=q.cz+15.5;P.x=q.cx+27;P.lift191=q.bottom*5;py=floorY15();
+P.z=q.cz+plans193[2].sealZ;P.x=q.cx+plans193[2].sealX;P.lift191=q.bottom*5;py=floorY15();
 save(true);loadSave();assert.equal(P.lift191,q.bottom*5);
 openPanel('local192');deal192(0);assert(P.seals192&4);assert.equal(offers192().length,0);closePanel();
 console.log('Audience, basement and seal');

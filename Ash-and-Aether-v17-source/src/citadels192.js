@@ -34,15 +34,12 @@ function courtPlan192(q){
  'Throne gallery','Council chambers','Banquet hall',q.landmark,'Royal apartments','Sovereign’s rooms','Star charts','High command'].slice(0,q.top-q.bottom);
  q.floorNames[0]=q.deep;q.floorNames.push('Roof walk')
 }
-function inSeat192(q,x=P.x,z=P.z,r=0){return !!q?.major&&Math.abs(x-q.cx)<=32+r&&Math.abs(z-q.cz)<=20+r}
+function inSeat192(q,x=P.x,z=P.z,r=0){return !!q?.major&&Math.abs(x-q.cx)<=35+r&&Math.abs(z-q.cz)<=25+r}
 function rise192(q,x,z,h){
  if(!q)return 0;
  if(q.major){
   let u=x-q.cx,v=z-q.cz;
-  if(inSeat192(q,x,z)){
-   if(u>2&&u<5&&Math.abs(v)<6)return flight191(v,h,6,-6,5,q.bottom,q.top);
-   return clamp(Math.round(h/5),q.bottom,q.top)*5
-  }
+  if(inSeat192(q,x,z))return lift193(plans193[q.k.i],x,z,h);
   if(Math.abs(u)<92&&Math.abs(v)<88){
    for(let p of q.towers){
     if(Math.hypot(u-p.u,v-p.z)>5.65)continue;
@@ -79,7 +76,7 @@ function staticHit192(q,x,z,r,walk){
  if(walk&&(Math.abs(n-h)>.61||riding10()&&Math.abs(n)>.05))return true;
  if(q.major){
   let u=x-q.cx,v=z-q.cz;
-  if(inSeat192(q,x,z,r+.4))return hit191(480+u,-328+v,r,false,q.top,q);
+  if(inSeat192(q,x,z,r+.4))return blockPlan193(plans193[q.k.i],x,z,r);
   if(h<1&&channel192(q,x-q.x,z-q.z))return true;
   if(Math.abs(u)<92&&Math.abs(v)<87){
    for(let [j,[p]] of q.rings.entries())if(h<1&&Math.hypot(Math.abs(u)-7.75,v-p[1])<3.3+r)return true;
@@ -127,41 +124,3 @@ function tickHeight192(q){
 function nearCourt192(a){return a.court19&&a.civil!==8&&a.rank19<3&&guest191()}
 
 
-// Which bays open into a shared hall, read west to east. Four bits select
-// the half-walls at north outer, north inner, south inner and south outer.
-const wings192=[
- [9,15,15,9], [6,1,8,6], [1,5,10,8], [15,6,6,15], null,
- [7,14,7,14], [0,15,15,0], [10,5,5,10], [12,3,12,3]
-];
-function openBay192(q,f,x,z){
- if(!q||f===4||f===5)return false;
- let i=(x>0?2:0)+(Math.abs(x)>20?1:0);
- let bit=(z>0?2:0)+((Math.abs(z)>6)===(z>0)?1:0);
- let pattern=wings192[q.k.i][i];
- if(f<0)pattern&=f===q.bottom?9:6;
- if(f===1||f===2)pattern=(pattern<<1|pattern>>3)&15;
- return !!(pattern&(1<<bit))
-}
-// Generate the drawing from the same room centres and wall masks used in play.
-function interiorPlan192(q,f){
- let line=(x,z,u,v)=>'<path d="M'+x+' '+z+'L'+u+' '+v+'"/>';
- let out='<svg class="sheet191" viewBox="-35 -23 70 46" role="img" aria-label="'+q.floorNames[f-q.bottom]+' floor plan, north up"><rect x="-32" y="-20" width="64" height="40" rx=".5" fill="#203c40"/><g stroke="#dabb8d" stroke-width=".38" fill="none">';
- out+=line(-32,-20,32,-20);
- for(let s of [-1,1]){
-  out+=line(32*s,-20,32*s,20)+line(32*s,20,f?0:3*s,20);
-  if(f===q.top)continue;
-  for(let t of [-1,1]){
-   for(let k of [8,18,22])for(let [a,b] of [[1.25,5.25],[7.75,14.25],[16.75,20]])out+=line(k*s,t*a,k*s,t*b);
-   for(let X of [13,27])for(let z of [2,11]){
-    if(openBay192(q,f,X*s,z*t))continue;
-    for(let j of [-1,1])out+=line(s*X+j*1.25,t*z,s*X+j*5,t*z)
-   }
-   for(let x of [10.6,24.6])for(let z of [4.4,12.9])out+='<rect x="'+(s*x-.9)+'" y="'+(t*z-1.5)+'" width="1.8" height="3" stroke="none" fill="#91745e"/>'
-  }
- }
- out+='</g><path d="M0 19V-18" stroke="#a4574a" stroke-width="2.9"/><path d="M3.5 6V-6" stroke="#ebc484" stroke-width="3"/><text x="3.5" y=".8" font-size="3.4" text-anchor="middle">↑</text>';
- if(!f)out+='<rect x="-2.4" y="-19" width="4.8" height="3.4" fill="#f5d18c"/>';
- if(f===q.bottom&&!(P.seals192&1<<q.k.i))out+='<circle cx="27" cy="15" r="1.32" fill="#ffd16d"/>';
- if(inSeat192(q)&&Math.round(P.lift191/5)===f)out+='<circle cx="'+(P.x-q.cx)+'" cy="'+(P.z-q.cz)+'" r=".9" fill="#62fcdd" stroke="white" stroke-width=".2"/>';
- return out+'</svg>'
-}

@@ -108,7 +108,7 @@ function home191(b,a){
   if(j)box9(b,10,lime191,-w+.9,y+1.15,-d+.77,1.22,.2,.74);
   box9(b,3,timber,-w+.4,y+1.2,1.4,.56,2.4,1.54)
  }
- embellish191(b,a);shift191(b,start,a.x,level191(a.z),a.z,a.face,a.side)
+ embellish191(b,a);clad193(b,start,4);shift191(b,start,a.x,level191(a.z),a.z,a.face,a.side)
 }
 function turret191(b,x,y,z,r,h,roof=true){
  b.mat=4;b.cone(x,y,z,r,r*.91,h,lime191,12);
@@ -182,7 +182,7 @@ function bastion191(b,p){
  }
  for(let t of [-1,1])box9(b,4,lime191,x,y+4.6,z+t*4.16,6,.4,2.33);
  stair191(b,x,y,z-3,2.21,-6,4.8,18);
- if((p.i+p.j)%2===0){
+ if(b.style192!=null)watch193(b,b.style192,x,y,z,p.j);else if((p.i+p.j)%2===0){
   b.mat=3;b.cone(x,y+8.2,z,6.4,.15,10,blue191,14);
   for(let i=0;i<6;i++)box9(b,3,dark191,x+4.97*Math.cos(i*PI/3),y+6.5,z+4.97*Math.sin(i*PI/3),.28,3.46,.28);
   b.mat=5;b.cone(x,y+18.2,z,.4,0,2,gold9,6)

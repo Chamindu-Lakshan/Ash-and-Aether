@@ -110,74 +110,8 @@ function home192(b,a){
   let X=-w*.65;b.mat=4;b.cone(X,h,0,1.63,1.42,5.1,wall,10);
   dome192(b,X,h+5,0,1.72,trim);banner(b,0,h-.05,d+.64,c,1.66)
  }
- shift191(b,start,a.x,q.major?hill192(q,a.x-q.x,a.z-q.z):q.ground,a.z,a.face,a.side)
+ clad193(b,start,i);shift191(b,start,a.x,q.major?hill192(q,a.x-q.x,a.z-q.z):q.ground,a.z,a.face,a.side)
 }
-function crest192(b,q,top){
- const i=q.k.i,[stone,tile,beam,trim]=pigments192[i];
- const box=(m,c,x,y,z,w,h,d)=>box9(b,m,c,x,y,z,w,h,d);
- // Each skyline has its own structure, kept clear of the rooftop stair.
- if(i===0){
-  for(let [x,z,w,d,h] of [[0,-13,22,6,11],[-23,1,6,13,7],[23,1,6,13,7]]){
-   for(let s of [-1,1])for(let t of [-1,1])box(3,beam,x+s*w*.85,top+2,z+t*d*.84,.6,4,.6);
-   roof191(b,x,top+4,z,w,d,h,tile,beam,w>d)
-  }
-  for(let s of [-1,1])for(let t=0;t<4;t++)box(3,beam,s*(14+t*4.7),top/2,20.45,.92,top,1.2)
- }else if(i===1){
-  for(let j=-6;j<=6;j++){
-   let x=j*6.53,h=40+32*hash(j,95);
-   b.mat=4;b.cone(x,0,-25,6.3,3,h,hex(0x5a6978),7);
-   b.cone(x,h*.78,-25,4.12,0,h*.33,hex(0xf1f4ff),7)
-  }
-  for(let s of [-1,1])for(let j=0;j<4;j++){
-   let h=top+6-j*6,x=s*(8+j*7);
-   box(4,beam,x,h/2,21.61,3.05,h,3.54);box(5,trim,x,h*.58,23.46,.56,h*.67,.23);
-   box(6,hex(0x74ccef),x,h*.81,23.68,1.07,1.09,.27)
-  }
- }else if(i===2){
-  for(let j=1;j<=q.top;j++)for(let t of [-1,1])eave192(b,0,j*5-.1,t*21.1,35.5-j*.22,2.65,2.2,tile);
-  for(let j=0;j<3;j++){
-   box(4,stone,0,top+3.7+j*4,-12,23-4*j,4.2,11-j);
-   eave192(b,0,top+5.3+4*j,-12,15-2*j,8-j,4,tile)
-  }
- }else if(i===3||i===7){
-  dome192(b,0,top+1,-10,i===3?12:9,i===3?gold9:tile);
-  for(let t of [-1,1]){
-   dome192(b,t*21,top,7,7,tile);
-   for(let j of [0,1,2]){
-    let x=t*(7+j*9);
-    b.mat=4;b.cone(x,0,21.25,.83,.62,top+1,stone,11);
-    for(let n=1;n<q.top;n+=2)arch9(b,x+4.5*t,n*5-2,21.61,4.38,2.3,trim,.42)
-   }
-   b.mat=4;b.cone(t*30,top,16,2.47,1.84,13,stone,12);
-   dome192(b,t*30,top+13,16,2.4,trim)
-  }
- }else if(i===5){
-  b.mat=3;b.cone(0,0,-30,9,4,top+23,beam,14);
-  for(let j=0;j<14;j++){
-   let a=j*2.4,x=29*Math.cos(a),z=18*Math.sin(a)-7,y=top+12+j*.86;
-   cord(b,[[0,top+2,-30],[x*.56,top+10,-12],[x,y,z]],[3,2,.65],beam,8);
-   b.mat=1;b.sphere(x,y,z,13,6.5,10,hex(j%3?0x50966b:0x89c67b),10,6);
-   cord(b,[[x,y,z],[x,y-9,z]],.066,trim,4);b.mat=6;b.sphere(x,y-9,z,.5,1,.49,hex(0xa0ffdf),6,4)
-  }
-  for(let t of [-1,1])for(let j=0;j<4;j++)cord(b,[[t*(7+6*j),0,23],[t*(8+5*j),18,21],[t*29,top,18],[0,top+9,-13]],[1.21,1.5,1,.8],beam,8)
- }else if(i===6){
-  for(let s of [-1,1])for(let j=0;j<6;j++){
-   let x=s*(4.8+j*4.8);b.mat=4;b.cone(x,0,22.51,.91,.68,top,stone,9);
-   box(4,stone,x,top,22.51,2.16,.81,2.16)
-  }
-  roof191(b,0,top+.45,17,34,7,7,tile,stone,true);
-  dome192(b,-16,top+2,-7,9.24,hex(0xbb795c))
- }else{
-  for(let j=0;j<q.top;j++){
-   for(let t of [-1,1]){box(4,j%2?stone:beam,0,j*5+4.72,t*(22.7-j*.32),78-j*2,.53,5.83-j*.61);box(4,stone,t*(35.5-j*.5),j*5+4.72,0,7-j,.53,40)}
-   for(let t of [-1,1])box(1,hex(0x608042),t*26,j*5+5.44,25-j*.61,15,.78,1.5)
-  }
-  for(let j=0;j<6;j++)box(4,j%2?stone:beam,0,top+1+j*2,-11,31-j*4,2,17-j*2)
- }
-}
-
-// Gatehouses frame the bridge differently in each capital. Keep a clear
-// passage on the ground and a straight east-west walk at battlement level.
 function gate192(b,u,z,h,j,i){
  let [wall,tile,wood,gold]=pigments192[i],y=53;
  let box=(m,c,x,v,d,w,H,D)=>box9(b,m,c,u+x,y+v,z+d,w,H,D);

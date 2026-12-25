@@ -35,7 +35,7 @@ function filterMenu182(value){
 function hub182(){
  return `<div class="intro182"><div><small>DAY ${P.day} · ${clock8()}</small><h3>${esc(P.name)} · Level ${P.level}</h3></div>
  <button class="primary" onclick="closePanel()">Resume</button></div>
- <button class="primary" onclick="openPanel('nine192')">Nine Kingdoms · V19.2</button><button onclick="openPanel('sol191')">Explore Solcourt</button><div class="short182"><button onclick="save();closePanel()">Save game</button><button onclick="loadSave()">Load save</button><button onclick="rest()">Rest</button><button onclick="exportSave()">Export save</button></div>
+ <button class="primary" onclick="openPanel('nine192')">Nine Kingdoms · V19.3.6</button><button onclick="openPanel('sol191')">Explore Solcourt</button><div class="short182"><button onclick="save();closePanel()">Save game</button><button onclick="loadSave()">Load save</button><button onclick="rest()">Rest</button><button onclick="exportSave()">Export save</button></div>
  ${arena?'<button onclick="travel(arena.id)">Leave trial</button>':''}
  <input type="search" class="find182" placeholder="Find a menu, such as atlas, forge or skills" aria-label="Find a menu" oninput="filterMenu182(this.value)">
  <div class="groups182">${groups182.map(([name,items],i)=>`<section class="group182" data-group="${name}"><h3>${glyph182(i)}${name}</h3>${items.map(([id,label])=>`<button data-alias="${({inventory:'gear inventory',pack9:'bag items inventory',map:'maps',forge:'craft crafting',night:'brothel courtesan adult lounge salon',palaces:'moat drawbridge palace royal castle',skills:'skills abilities'})[id]||''}" onclick="destination182('${id}')">${label}<span>›</span></button>`).join('')}</section>`).join('')}</div>

@@ -50,7 +50,7 @@ function flushDraws(w,h,preview,sun){
  if(m===shadowMesh||m===rig.spark||m===ringMesh||m===rig.arrow)continue;
  if(m.location&&Math.hypot(m.location[0]-P.x,m.location[1]-P.z)>rad+46)continue;if(modelMat!==I&&Math.hypot(modelMat[12]-P.x,modelMat[14]-P.z)>rad*1.65)continue;
  gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(depthPos,3,gl.FLOAT,false,40,0);gl.vertexAttribPointer(leafIndex,3,gl.FLOAT,false,40,24);gl.vertexAttribPointer(med,1,gl.FLOAT,false,40,36);gl.uniformMatrix4fv(depthObj,false,modelMat);
- gl.drawArrays(gl.TRIANGLES,0,m.count)
+ drawRange193(m,true)
  }
  gl.enable(gl.DITHER);gl.disableVertexAttribArray(depthPos);gl.disableVertexAttribArray(leafIndex);gl.disableVertexAttribArray(med);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h)
  }

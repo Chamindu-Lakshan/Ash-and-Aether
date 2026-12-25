@@ -2,7 +2,7 @@
 let framePixels,depth,pixels;
 const triV=new Float64Array(15), clipped=new Float64Array(20);
 function raster(v,i,j,k,r,g,b,mat,strength){
- let W=framePixels.width,H=framePixels.height,za=1/v[i+2],zb=1/v[j+2],zc=1/v[k+2],
+ let surface=mat<=-20?grain193(-20-mat):null;let W=framePixels.width,H=framePixels.height,za=1/v[i+2],zb=1/v[j+2],zc=1/v[k+2],
  ax=(v[i]*za+1)*W*.5,ay=(1-v[i+1]*za)*H*.5,bx=(v[j]*zb+1)*W*.5,by=(1-v[j+1]*zb)*H*.5,cx=(v[k]*zc+1)*W*.5,cy=(1-v[k+1]*zc)*H*.5;
  let left=Math.max(0,Math.ceil(Math.min(ax,bx,cx))),right=Math.min(W-1,Math.floor(Math.max(ax,bx,cx))),top=Math.max(0,Math.ceil(Math.min(ay,by,cy))),bottom=Math.min(H-1,Math.floor(Math.max(ay,by,cy)));
  if(left>right||top>bottom)return;
@@ -25,6 +25,10 @@ function raster(v,i,j,k,r,g,b,mat,strength){
  let q=1-u-t;if(u<-.00001||t<-.00001||q<-.00001)continue;
  let z=u*za+t*zb+q*zc;if(z<=depth[idx])continue;
  let off=idx*4;
+ if(mat>.40&&mat<.42){
+ let a=57+28*Math.sin((u*va+t*vb+q*vc)/z*.025-worldTime*15);
+ pixels[off]=r+a;pixels[off+1]=g+a;pixels[off+2]=b+a;pixels[off+3]=255;depth[idx]=z;continue
+ }
  if(mat>.365&&mat<.375){
  let U=(u*ua+t*ub+q*uc)/z,V=(u*va+t*vb+q*vc)/z,T=worldTime;
  let wave=.5+.5*Math.sin(4.3*V+1.4*T+.81*Math.sin(U*2.1+1.9*T)+.61*Math.sin(2*V+U*3.5));
@@ -46,7 +50,9 @@ function raster(v,i,j,k,r,g,b,mat,strength){
  pixels[off]=R*r+g*softFog[0];pixels[off+1]=G*r+g*softFog[1];pixels[off+2]=B*r*1.08+g*softFog[2];pixels[off+3]=255;depth[idx]=z;continue
  }
  depth[idx]=z;
- if(mat===8&&dermal){
+ if(surface){let xx=Math.floor((u*ua+t*ub+q*uc)/z*.39)&255,yy=Math.floor((u*va+t*vb+q*vc)/z*.39)&255;
+ let gain=1+(surface[xx+256*yy]/129-1)*strength;pixels[off]=r*gain;pixels[off+1]=g*gain;pixels[off+2]=b*gain
+ }else if(mat===8&&dermal){
  let ix=((u*ua+t*ub+q*uc)/z)|0,iy=((u*va+t*vb+q*vc)/z)|0,o=(ix+iy*2048)*4;
  pixels[off]=r*mix(.61,dermal[o]/255,strength);pixels[off+1]=g*mix(.38,dermal[o+1]/255,strength);pixels[off+2]=b*mix(.26,dermal[o+2]/255,strength);
  }else if(gearData&&(mat===5||mat>8)){

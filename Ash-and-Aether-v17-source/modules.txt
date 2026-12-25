@@ -99,4 +99,10 @@ src/climb192.js
 src/society192.js
 src/routes192.js
 src/directory192.js
+src/plans193.js
+src/materials193.js
+src/accents193.js
+src/stonework193.js
+src/skyline193.js
+src/court193.js
 src/boot.js

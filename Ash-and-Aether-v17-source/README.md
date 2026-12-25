@@ -1,13 +1,35 @@
-# Ash & Aether V19.2 — Nine Kingdoms
+# Ash & Aether V19.3.6 — Royal Wonders
 
-Open **Ash-and-Aether-v19.2.html** in a desktop browser with hardware acceleration. The assets are embedded. For an existing character, export a JSON save from the earlier game first. **Continue** checks compatible saves when the browser shares local storage. If the new file opens with a blank profile, import the exported save. V19.2 writes to `ash-aether-realms-19.2` and leaves the V19.1 slot intact.
+Open **Ash-and-Aether-v19.3.6.html** in a desktop browser with hardware acceleration. The assets are embedded. For an existing character, export a JSON save from the earlier game first. **Continue** checks compatible saves when the browser shares local storage. If the new file opens with a blank profile, import the exported save. The new slot is `ash-aether-realms-19.3.6`. V19.2 and older slots stay intact. If the old coordinates lie in a wall or above a courtyard, you resume at the closest floor of the main stair.
+
+## The nine royal compounds
+
+The plans use local coordinates in metres. Each hall has its own footprint, roof, number of storeys and basement depth. The ground entrance, bridges, vaults, arrangement of rooms and orientation of the main stair vary by capital. The original Old Courts are still available.
+
+| Capital | What to look for | Ascend | Seal location |
+| --- | --- | --- | --- |
+| Harthaven | Cross-braced fire watch and timber hearth hall | South | B3 under Ranger gallery |
+| Skyrime | Split basalt batteries and magma forge | West | B5 under Cold treasury |
+| Hanami | Bent gate, covered bridges and screen hall | North | B3 under Tea pavilion |
+| Orasun | Well house, wind tower and vaulted baths | East | B4 under Bath vault |
+| Solcourt | Old round keep, petition court and east chapel | North | B4 under Chapel crypt |
+| Jade Quay | Root bridges, suspended flowers and living throne | South | B4 under Observatory |
+| Rosevault | Marble senate, stepped seats and wine cellar | West | B3 under Wine gallery |
+| Azurea | Four islands, cargo jibs, chart room and lighthouse | East | B4 under Sea gate |
+| Canopy Rise | Rain court, temple terraces and twin cascades | North | B4 under Cascade shrine |
+
+The map uses gold for the stair and mint for your position. G is the entrance level. B labels mark basements and L labels mark upper levels. Look for a side passage around the handrail between flights. Each level opens onto a different set of rooms. Press E in the bottom vault, away from nearby residents, to recover the seal. Each seal pays out once.
+
+### Scope
+
+Stairs, bridges, wall walks and lookout decks are traversable without a level load. Spires, cranes, roof gardens and many ornaments are scenery. Each compound has a main stair with straight flights. Structural pieces, furniture and some room uses repeat across the world. Staff change rooms on a schedule. The original court simulation handles the royal family outside afternoon audiences. Water, glowing channels and falls use visual effects. The game does not simulate fluid dynamics, operable lifts or timed tidal entrances.
 
 ## First journey
 
 1. Open **Esc → Nine Kingdoms**. Choose a capital, then a numbered district to mark its position on your compass. **Atlas** centres the full map there. **Explore Solcourt** keeps the east-bank guide and routes.
 2. Start with Orasun on the home continent. Follow **Nearest stables** to Dawnwatch at (34, 31). Press **E** there to board a cart for 4 gold or a covered coach for 9. Use a ship to reach the other continents and board a local coach after arrival.
 3. Enter the royal complex from the south. A stair just west of each gate leads to its wall walk. At a tower, start on the north side of the stair and walk south to the lookout. Guards patrol both rings.
-4. In the throne gallery walk north up the stair just east of the red carpet. Walk south on the carpet to reach the foot of the next flight. Reverse direction to descend. **Inside the castle** shows a north-up plan for each level. Visit the royal family between 15:00 and 17:45, or search the deepest southeast chamber for a royal seal.
+4. Choose **Inside the castle** and select a floor. Follow the entry causeway, then the gold stair. Visit the audience hall between 15:00 and 17:45. The seal chamber is marked on the deepest plan.
 5. Select **Inns & trade** to mark a nearby shop door. Walk in and press **E** for services. Shops trade from 07:00 to 20:00. Inns cost 6 gold. The new districts offer one additional home for 160 gold. It has a separate deed from the Solcourt and household systems. Rest for free by a campfire.
 6. In **Countryside**, choose a kingdom, expand a settlement category and select a destination. A marker sets a heading. You still travel there.
 
@@ -28,7 +50,7 @@ From the Dawnwatch training square, head south through the arch to the practice 
 | Azurea | Pearlwater Island Palace | Nested channels and coastal piers | 12 | 6 / 4 |
 | Canopy Rise | Emerald Falls Citadel | Waterfall terraces and a northern stepped court | 14 | 7 / 4 |
 
-The new 480 × 480 metre districts extend the original cities. The existing guilds, ports, old palaces, quests and households keep their addresses. The new castles use individual outer plans and gatehouses with a common gallery and stair system. Their wing openings vary by kingdom and floor. Drawbridges in the new complexes stay lowered. Old court schedules continue outside the afternoon audience.
+The new 480 × 480 metre districts extend the original cities. The existing guilds, ports, old palaces, quests and households keep their addresses. Drawbridges in the new complexes stay lowered.
 
 The countryside adds 27 cities, 45 towns, 90 villages, 100 hamlets and 150 camps. Reusable regional building and camp designs keep the offline file small. The original villages and quest hubs gain additional gateways, yards, gardens or frontage details. City and countryside markers in the atlas are available through **Grand palaces**, **Capital districts** and **Country settlements**.
 
@@ -38,15 +60,15 @@ The countryside adds 27 cities, 45 towns, 90 villages, 100 hamlets and 150 camps
 
 1. Open **Esc → Explore Solcourt**. Select **Track nearest coach stop**. Dawnwatch Stables is at (34, 31), southeast of the training field. Old Solcourt Stables is at (68, 171).
 2. At the stables, press **E** and choose the Grand Exchange or Lionspire. An open cart costs 4 gold and a covered coach costs 9. The cart crosses the river and follows the avenue. Press **E** to get off on a clear stretch. To walk instead, head east along the road at Z = 68 and cross Rivergate bridge.
-3. Use **Districts** to track one of 18 destinations, including Old Solcourt. **Castle** shows the three defensive rings. **Floors** shows the four wings, stairs and your current position. **Services** lists landmarks, your town house and the nearest inn. Click a numbered destination to follow it. The atlas also has a Solcourt wards filter.
+3. Use **Districts** to track one of 18 destinations, including Old Solcourt. **Castle** shows the three defensive rings. **Floors** shows the halls, bridges, stairs and your current position. **Services** lists landmarks, your town house and the nearest inn. Click a numbered destination to follow it. The atlas also has a Solcourt wards filter.
 4. Enter a building on foot through its street-facing opening. Press **E** inside for available services or near a resident to talk. Stalls trade from 07:00 to 20:00. Inns offer overnight stays. Buying a residence gives you a rest point independent of your original shared household. The earlier guilds, salons, forging stations and household suites remain in Old Solcourt.
 5. Follow the central avenue north to Crown Heights. Cross the three drawbridges. On the courtyard side of each gate, turn west to reach the foot of the rampart stair. Walk east up it and turn south onto the wall. For a higher lookout, approach the north end of the tower stair and walk south.
-6. Walk north into the Hall of the Sun. The royal family visits from 15:00 until 17:45. For the main stairs, step to the east side of the red carpet. Start at the **south** end to go up and the **north** end to go down. Walk back along the carpet between flights. Follow the cross corridors to reach the side rooms. Search the northeast chamber on B4 for a one-time reward.
+6. Walk north through the petition court. Take the east bridge to the Hall of the Sun for an audience between 15:00 and 17:45. Climb north on the Crown stair. Descend south. On B4 take the east bridge and turn north for the seal vault.
 
 ## How the expansion works
 
 - Solcourt occupies a continuous 384 by 960 metre east-bank strip. Six terraces rise 50 metres from the commons to the crown. This layout fits the existing campaign geography, Jade River, roads and frontier landmarks. Three bridges connect the western approach.
-- The new plots add 312 enterable buildings, including ten castle outbuildings. The main keep has seven interior levels above ground, four below, a roof walk and 176 side chambers. It has a separate entrance and floor plan from Lionspire Old Court.
+- The new plots add 312 enterable buildings, including ten castle outbuildings. The main keep has seven interior levels above ground, four below, a rooftop lookout and 43 hall locations across those levels. It has a separate entrance and floor plan from Lionspire Old Court.
 - The city streams nearby plots in 48 metre chunks. A home resident is assigned to each plot. A further 176 duty positions are distributed across the keep, with 18 walking patrols and six sentinels. Residents follow clock-based schedules. Off-screen activities and royal transfers between courts use the clock. The simulation does not model a population of thousands.
 - Opening a plan pauses play. Street directions use avenue turns and gate markers. They do not navigate around every obstacle. Only the current compass pin persists after reload, so reselect a destination to restart directions.
 - The three new drawbridges remain lowered. The Old Court retains the moving drawbridge. The new town houses offer ownership and rest. Go to the original suites for shared savings and furnishings. Certain buildings share interior patterns, and decorative props can overlap the camera at tight angles.
@@ -85,7 +107,7 @@ V19.0 keeps the four continents and the existing campaign distances. Each royal 
 
 ## Moving a V18.3 household
 
-If the old game and new game share browser storage, **Continue** can read the V18 save without overwriting it. For a different file or browser, export JSON from the previous game's Field Guide and import it in V19. The V19.2 save key is `ash-aether-realms-19.2`. Old indoor saves resume on a safe landing of the same building and floor. Room ownership, furniture, balances and relationship history travel with the save.
+If the old game and new game share browser storage, **Continue** can read the V18 save without overwriting it. For a different file or browser, export JSON from the previous game's Field Guide and import it in V19. The active save key is `ash-aether-realms-19.3.6`. Old indoor saves resume on a safe landing of the same building and floor. Room ownership, furniture, balances and relationship history travel with the save.
 
 ## 18.3 · Lantern quarters
 
@@ -138,7 +160,7 @@ Run `npm test` after building to include the frontier checks alongside the earli
 
 ## Play offline
 
-Open `Ash-and-Aether-v19.2.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
+Open `Ash-and-Aether-v19.3.6.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
 
 The save schema stays at 15. Keep your previous HTML and an exported save, especially on browsers that isolate file storage by filename. Earlier saves use the four-continent migration where applicable.
 
@@ -234,12 +256,12 @@ Requires Python 3, ImageMagick identify, EGL/GLESv2 with a surfaceless driver su
 
 The build checks image dimensions and hashes, compiles shader pairs, and embeds all ordered script modules. To reproduce the expansion checks:
 
-    node tests/run.cjs Ash-and-Aether-v19.2.html tests/harvest17.js
-    node tests/run.cjs Ash-and-Aether-v19.2.html tests/views17.js
-    node tests/run.cjs Ash-and-Aether-v19.2.html tests/shores16.js
-    node tests/run.cjs Ash-and-Aether-v19.2.html tests/walk15.js
-    node tests/run.cjs Ash-and-Aether-v19.2.html tests/moments15.js
-    node tests/run.cjs Ash-and-Aether-v19.2.html tests/migration15.js
+    node tests/run.cjs Ash-and-Aether-v19.3.6.html tests/harvest17.js
+    node tests/run.cjs Ash-and-Aether-v19.3.6.html tests/views17.js
+    node tests/run.cjs Ash-and-Aether-v19.3.6.html tests/shores16.js
+    node tests/run.cjs Ash-and-Aether-v19.3.6.html tests/walk15.js
+    node tests/run.cjs Ash-and-Aether-v19.3.6.html tests/moments15.js
+    node tests/run.cjs Ash-and-Aether-v19.3.6.html tests/migration15.js
 
 The tests use a software rendering stub. They are deterministic simulations, not a complete real-browser compatibility test.
 

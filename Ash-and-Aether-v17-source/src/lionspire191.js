@@ -1,12 +1,3 @@
-const floorTitles191=['First foundations','Valemont catacombs','Treasury & gaol','Kitchens & cellars','Hall of the Sun','Crown council','Ballroom & banquet','Guest suites & library','The family apartments','Sovereigns’ wing','Observatory','Roof walk'];
-const wings191=[
- ['Sunken shrine','Excavation','Seal vault','Reliquary'],['Royal tomb','Crypt','Ossuary','Secret passage'],
- ['Gaol','Watch station','Coin vault','Jewel vault'],['Pantry','Bakehouse','Kitchen','Wine cellar'],
- ['Audience','Heralds','Audience','Petitions'],['Ministry','Council','Records','Embassy'],
- ['Ballroom','Banquet','Musicians','Green room'],['Guest suite','Guest suite','Library','Reading room'],
- ['Nursery','Family suite','Princess’s suite','Salon'],['King’s suite','Wardrobe','Queen’s suite','Private study'],
- ['Astronomers','Charts','War room','Runes']
-];
 const seat191={x:480,z:-328,w:64,d:40,face:1,side:0,keep:true,n:8,label:'Lionspire Grand Castle'};
 const rings191=[
  [[-86,-202],[72,-202],[108,-248],[106,-347],[68,-388],[-66,-400],[-107,-368],[-110,-243]],
@@ -31,12 +22,8 @@ for(let [j,[u,z,d,w,l,n,t]] of [
  [-95,-321,1,18,9,2,'West granary'],[93,-312,3,16,9,1,'Glasshouse']
 ].entries())halls191.push(lot191(u,z,d,w,l,n,t,1100+j));
 index191();
-function inKeep191(x=P.x,z=P.z,r=0){return Math.abs(x-480)<=32+r&&Math.abs(z+328)<=20+r}
+function inKeep191(x=P.x,z=P.z,r=0){return Math.abs(x-480)<=35+r&&Math.abs(z+328)<=25+r}
 function floor191(h=P.lift191){return clamp(Math.round(h/5),-4,7)}
-function roomName191(u,v,f){
- if(f===7||Math.abs(u)<8||Math.abs(v)<2||Math.abs(Math.abs(u)-20)<2)return floorTitles191[f+4];
- return wings191[f+4][(u>0?2:0)+(Math.abs(u)>20?1:0)]+' '+(v<-11?'I':v>11?'IV':v<0?'II':'III')
-}
 // Both sides of each landing join a return corridor. Keep the current flight
 // until a landing is reached, even when the player stops halfway and saves.
 function flight191(v,h,start,end,rise,lo,hi){
@@ -46,10 +33,7 @@ function flight191(v,h,start,end,rise,lo,hi){
 function support191(x,z,h){
  if(!bank191(x,z))return 0;
  let u=x-480,v=z+328;
- if(inKeep191(x,z)){
-  if(u>2&&u<5&&Math.abs(v)<6)return flight191(v,h,6,-6,5,-4,7);
-  return floor191(h)*5
- }
+ if(inKeep191(x,z))return lift193(plans193[4],x,z,h);
  if(z<-189){
   for(let p of spires191){
    if(Math.hypot(u-p.u,z-p.z)>5.65)continue;
@@ -78,18 +62,7 @@ function moat191(u,z){
 function hit191(x,z,r,walk,top=7,q=null){
  let u=x-480,v=z+328,h=P.lift191||0,n=support191(x,z,h);
  if(walk&&(Math.abs(n-h)>.61||riding10()&&Math.abs(n)>.05))return true;
- if(inKeep191(x,z,r+.4)){
-  if(Math.abs(Math.abs(v)-20)<r+.21&&(v<0||Math.abs(u)>3-r||h>1||h< -1)||Math.abs(Math.abs(u)-32)<r+.22)return true;
-  if(h<top*5-.1){
-   for(let k of [8,18,22])if(Math.abs(Math.abs(u)-k)<r+.13&&Math.min(...[-15.5,-6.5,0,6.5,15.5].map(t=>Math.abs(t-v)))>1.25-r)return true;
-   if((Math.abs(u)>8&&Math.abs(u)<18||Math.abs(u)>22)&&Math.min(Math.abs(Math.abs(v)-11),Math.abs(Math.abs(v)-2))<r+.13&&Math.abs(Math.abs(u)-(Math.abs(u)>22?27:13))>1.24-r&&!openBay192(q,Math.round(h/5),u,v))return true;
-   if(Math.min(Math.abs(Math.abs(u)-10.6),Math.abs(Math.abs(u)-24.6))<.87+r&&Math.min(Math.abs(Math.abs(v)-4.4),Math.abs(Math.abs(v)-12.9))<1.57+r)return true;
-   if(Math.abs(Math.abs(u)-6.65)<.53+r&&Math.min(...[18,10,3].map(k=>Math.abs(Math.abs(v)-k)))<.75+r)return true;
-   if(!floor191(h)&&Math.abs(u)<2.5+r&&v< -15)return true
-  }
-  if(Math.abs(v)<6&&Math.min(Math.abs(u-2),Math.abs(u-5))<r+.045)return true;
-  return false
- }
+ if(inKeep191(x,z,r+.4))return blockPlan193(plans193[4],x,z,r);
  if(z<-188){
   for(let [j,[p]] of rings191.entries()){
    if(h<6+j*1.5+4&&Math.hypot(Math.abs(u)-7.75,z-p[1])<3.36+r&&!(Math.abs(h-(6+j*1.5))<.2&&Math.abs(z-p[1])<1.85))return true

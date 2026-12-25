@@ -35,22 +35,11 @@ function spawnBank191(b,key){
 function mind191(a,dt){
  let d=a.bank191,oldX=a.x,oldZ=a.z,time=P.time;
  a.away=false;a.task='Standing watch';
- if(d.king){
-  a.away=!guest191();if(a.away)return;
-  a.x=479+d.index*1.88;a.z=-341+Math.min(8,(time-15)*14,(17.75-time)*14);
-  a.task='Afternoon audience';a.line='The Old Court hears petitions at noon. We receive visitors here each afternoon.'
- }else if(d.wall){
+ if(d.king||d.floor!=null)return courtLife193(a,plans193[4],d.king?d.index:null,d.floor,d.index);
+ else if(d.wall){
   let w=d.wall,t=.5+.29*Math.sin(time*37/w.len*2.9+w.i);
   a.x=480+mix(w.u,w.U,t);a.z=mix(w.z,w.Z,t);
   a.task='Patrolling the wall';a.line='Climb the stair immediately west of each gate. Tower flights rise towards the south.'
- }else if(d.floor!=null){
-  a.away=!city191()||!inKeep191(P.x,P.z,22)||Math.abs(d.floor-floor191())>0;
-  if(a.away)return;
-  let shift=(time+(d.index%3)*.52)%24;
-  let walk=shift>=7&&shift<20;
-  a.task=walk?'On duty':d.floor===-2?'Night watch':'Off duty';
-  a.x=a.homeX+(walk?Math.sin(shift*5+a.homeZ)*.92:.71);a.z=a.homeZ;
-  a.line='I work in '+floorTitles191[d.floor+4]+'. The stair in the main gallery climbs north. Come back along its west side.'
  }else if(d.home){
   let o=d.home,late=/inn/i.test(o.label),t=(time+(late?19:0))%24;
   let open=t>=7&&t<20;

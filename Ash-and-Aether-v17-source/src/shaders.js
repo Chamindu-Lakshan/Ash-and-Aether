@@ -105,9 +105,42 @@ void main(){
  vec2 pos=(vPos.xz-center)/96.+.5;
  if(mat<2.5&&min(pos.x,pos.y)>.005&&max(pos.x,pos.y)<.995)ao=mix(1.,texture2D(shade,pos).r,uPixel>0.?.39:.88);
  }
+ float finish=0.;
+ if(mat < -19.5){
+  float id=floor(-mat-19.5);
+  bool timber=id>=8.&&id<12.;
+  vec3 U=abs(n.y)>.65?vec3(1.,0.,0.):normalize(vec3(n.z,0.,-n.x));
+  vec3 W=abs(n.y)>.65?vec3(0.,0.,1.):vec3(0.,-1.,0.);
+  vec2 p=vec2(dot(vPos,U),dot(vPos,W));
+  float rows=timber||id==1.||id==2.||id==5.||id==12.||id==15.?4.:id==3.?8.:id==6.||id==13.?1.:2.;
+  float r=floor(p.y*rows),freq=timber?.5:id==1.&&mod(r,2.)>.5?4.:id==13.?4.:id==14.||id==12.?2.:rows*.5;
+  vec2 tile=vec2(p.x*freq+.5*r,p.y*rows);
+  if(id==5.||id==7.)tile.x+=.62*rand(vec2(r,id));
+  vec2 v=fract(tile),scale=vec2(freq,rows),gap=min(v,1.-v)/scale;
+  if(id==2.)gap.x=min(gap.x,abs(v.x-.33)/freq);
+  if(id==13.)gap.y=1.;
+  float edge=min(gap.x,gap.y),detail=1.-smoothstep(13.,58.,l);
+  float tex=texture2D(atlas,vec2(timber?0.:.5,.5)+.009+fract(p*.31)*.482).g;
+  float shade=.77+.34*tex+.20*rand(floor(tile));
+  if(timber){
+   shade+=.064*sin(184.*p.y+1.61*sin(p.x*7.+p.y*5.));
+   if(id!=10.&&length(vec2(gap.x-.077,gap.y-.11))<.023)shade*=.45;
+  }
+  if(id==6.)shade+=.11*cos(17.*p.y+1.7*sin(7.*p.x));
+  if(id==14.){float d=abs(v.x-.5)+abs(v.y-.5);if(d<.39)base=mix(base,vec3(.85,.58,.23),d>.27?.83:.22);}
+  if(id==15.)shade*=.72+.28*smoothstep(.02,.08,min(abs(v.x-v.y),abs(1.-v.x-v.y)));
+  if(id==16.){edge=.3;shade=.87+.23*tex;}
+  float cut=smoothstep(.003,.026,edge);
+  base*=mix(1.,shade*(.57+.43*cut),detail);
+  vec3 bevel=gap.x<gap.y?U*sign(v.x-.5):W*sign(v.y-.5);
+  n=normalize(n+bevel*(1.-smoothstep(.007,.034,edge))*.36*detail);
+  finish=id==13.||id==14.||id==6.?.62:id==11.||id==7.?.39:.08;
+  base*=.91+.09*smoothstep(.0,.52,mod(vPos.y,5.));
+ }
+
  float ndl=max(dot(n,uSun),0.),ndv=clamp(abs(dot(n,V)),0.,1.);
  float visibility=shadow(n,ndl),sun=clamp((uLight-.43)*1.65,0.,1.);
- float rough=metal>.5?.26:.84;
+ float rough=metal>.5?.26:.84-finish;
  float realSun=ndl;
  ndl=.10+.34*smoothstep(.048,.215,ndl)+.24*smoothstep(.45,.66,ndl)+.32*ndl;
  
@@ -122,7 +155,7 @@ void main(){
  col+=metal*sky*(.22+sheen*.36)+direct*spec*(metal*.94+.04)*visibility;
  col+=sheen*(.064+.07*max(dot(n,-uSun),0.));
  float rim=smoothstep(.62,.94,1.-ndv);
- if(mat<.5||metal>.5||(mat>8.5&&mat<11.5)){
+ if((mat<.5&&mat>-.5)||metal>.5||(mat>8.5&&mat<11.5)){
  col=mix(col,col*vec3(.87,.95,1.07)+vec3(.052,.061,.109),.61*(1.-ndl));
  col+=vec3(.9,.82,.68)*metal*.31*smoothstep(.935,.973,dot(n,h))*visibility;
  col=mix(col,vec3(.066,.079,.15),rim*.74);
@@ -179,6 +212,10 @@ void main(){
  float sunPath=pow(max(dot(reflect(-V,rippleNormal),uSun),0.),110.);
  col=mix(col,uFog*(.76+.17*ripple),fres*.54);
  col+=vec3(.48,.52,.49)*glint*(.32+sun*.63)+vec3(1.,.81,.54)*sunPath*sun;
+ }
+ if(mat>.40&&mat<.42){
+  float cascade=sin(vPos.y*4.+uFire.z*15.+sin(vPos.x*11.));
+  col=mix(col,vec3(.73,.92,.98),.38+.16*cascade);
  }
  if(mat>.3&&mat<.45){float shore=smoothstep(.66,.79,vColor.g);col+=vec3(.43,.51,.48)*shore*smoothstep(.42,.83,sin(vPos.x*3.1+uFire.z*1.8+sin(vPos.z*4.2)))*uLight;}
  if(uReef>.5){

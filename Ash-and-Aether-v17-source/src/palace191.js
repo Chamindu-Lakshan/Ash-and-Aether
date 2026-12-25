@@ -1,92 +1,4 @@
-// Four wings surround the long audience hall. Use the same openings for
-// the collision model, floor rendering and the interior plan.
-function keep191(b,q=null){let top=q?.top??7;
- const start=b.a.length;
- for(let f=(q?.bottom??-4);f<=top;f++){
-  let y=5*f,wall=f<0?base191:lime191;
-  let box=(x,h,z,w,l,d,c=wall,m=4)=>box9(b,m,c,x,y+h,z,w,l,d);
-  box(-15,-.12,0,34,.24,40);
-  box(18.5,-.12,0,27,.24,40);
-  for(let t of [-1,1])box(3.5,-.12,t*13,3,.24,14);
-  if(f===top){
-   for(let t of [-1,1]){
-    box(t*32,.47,0,.44,.98,40);box(0,.47,20*t,64,.98,.44);
-    for(let i=-31;i<32;i+=2)box(i,1.38,20*t,.95,.97,.5)
-   }
-   break
-  }
-   furnishings191(b,f);stair191(b,3.5,y,6,2.95,12,5,22);
-  box(0,2.5,-20,64,5,.4);
-  for(let s of [-1,1]){
-   box(32*s,2.5,0,.38,5,40);box(17.5*s,2.5,20,29,5,.42);
-   if(f>=0){
-    if(s<0)box(0,4.83,20.14,64,.31,.56,base191);
-    for(let k of [6,12,18,24,29])panel191(b,k*s,2.43+y,20.26,1.5,2.64,blue191)
-   }
-   for(let k of [8,18,22]){
-    for(let t of [-1,1]){
-     for(let [a,l] of [[2.62,2.74],[11,6.5],[18.37,3.25]])
-      box(k*s,2.5,t*a,.26,5,l);
-     box(k*s,2.5,4.62*t,.26,5,1.26);
-     for(let a of [6.5,15.5])box(k*s,4.1,a*t,.28,1.8,2.5)
-    }
-    box(k*s,4.1,0,.28,1.8,2.5)
-   }
-   for(let t of [-1,1]){
-    for(let v of [2,11])for(let X of [13,27]){
-     if(openBay192(q,f,X*s,v*t)){
-      box(X*s,4.61,t*v,10,.78,.39,oak9,3);
-      for(let j of [-1,1])box(X*s+j*4.07,4.02,t*v,1.82,.46,.41,gold9,5);
-      continue
-     }
-     for(let j of [-1,1])box(X*s+j*3.12,2.5,t*v,3.76,5,.25);
-     box(X*s,4.1,t*v,2.5,1.8,.28)
-    }
-    for(let v of [4.4,12.9])for(let X of [10.6,24.6]){
-     let x=X*s,z=v*t,name=f< -4||f>6?"Gallery":roomName191(x,z,f);
-     let bed=/suite|Wardrobe|Nursery/.test(name),book=/Library|Records|study|Charts|Runes/.test(name);
-     let tint=bed?rose191:f<0?base191:teal191;
-     box(x,book?1.75:.47,z,1.72,book?3.5:.94,3.1,dark191,3);
-     box(x,book?3.53:.98,z,1.8,.13,3.24,tint,10);
-     if(bed)box(x,1.14,z+t,1.53,.24,.75,lime191,10);
-     else if(book)for(let i=0;i<5;i++)box(x+s*.9,.4+i*.64,z,.17,.36,2.8,i%2?rose191:gold9,10);
-     else if(f===-2)box(x,1.38,z,1.28,.77,1.8,gold9,5);
-     else if(f<0){b.mat=3;b.cone(x,y+1,z,.62,.52,1.22,oak9,9)}
-     else box(x,1.21,z,.43,.42,.4,light191,6);
-     box(x+s*2.46,.012,z+1.6*t,2.6,.02,3.5,tint,10)
-    }
-   }
-   for(let k of [-18,-10,-3,3,10,18]){
-    b.mat=4;b.cone(s*6.65,y,k,.44,.33,4.65,wall,10);
-    for(let h of [.24,4.66])box(6.65*s,h,k,1.11,.51,1.12,gold9,5);
-    box(6.65*s,2.64,k+.47,.19,.61,.24,light191,6)
-   }
-  }
-  if(f)box(0,2.5,20,6,5,.45);
-  else{
-   box(0,4.63,20,6,.74,.46);arch9(b,0,3.26,20.34,3.15,1.27,gold9,.23);
-   for(let i of [0,1,2])box(0,i*.19+.08,-17,5.1-i*.5,.21,4-i*.5,base191);
-   for(let s of [-1,1]){
-    box(s*1.04,1.12,-17,1.69,1,1.45,blue191,10);
-    box(s*1.04,2.2,-17.65,1.69,3.17,.32,rose191,10);
-    for(let t of [-1,1])box(s*1.04+t*.78,2.28,-17.5,.2,3.47,.22,gold9,5);
-    banner(b,s*4.15,4.85,-19.6,teal191,2.32)
-   }
-  }
-  box(-.1,.016,0,3.35,.025,39.5,f<0?dark191:rose191,10);
-  for(let s of [-1,1])box(-.1+1.56*s,.032,0,.065,.016,39.5,gold9,5)
- }
- if(q)crest192(b,q,top*5);else for(let t of [-1,1])for(let s of [-1,1]){
-  let x=31.95*s,z=20*t;
-  turret191(b,x,0,z,3.85,36+(s*t>0?7:1));
-  if(t>0){
-   turret191(b,9.52*s,0,z,2.82,39);
-   for(let X of [9.52,31.95])banner(b,X*s,27,z+4,teal191,4.51)
-  }
- }
- for(let t of [-1,1])banner(b,t*5,10,20.84,rose191,3.18);
- shift191(b,start,480,53,-328)
-}
+function keep191(b,q){buildKeep193(b,plans193[q?.k.i??4])}
 function waterGarden191(b,x,y,z){
  b.mat=4;b.cone(x,y,z,2.56,2.56,.52,base191,16);
  b.mat=.37;b.cone(x,y+.51,z,2.31,2.31,.12,hex(0x4bb0bf),16);
@@ -172,9 +84,10 @@ function chunk191(cx,cz){
  for(let q of stones191)streetProp191(b,...q);
  for(let q of foliage191)streetProp191(b,...q);
  if(z0<-144){
+  let skin=b.a.length;
   for(let p of walls191)curtain191(b,p);
   for(let p of spires191)if(b.owns(p.u+480,p.z))bastion191(b,p);
-  garden191(b);
+  clad193(b,skin,4);garden191(b);
   if(b.owns(480,-328))keep191(b)
  }
  boulevard191(b);spawnBank191(b,key);

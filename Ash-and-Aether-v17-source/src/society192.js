@@ -21,20 +21,11 @@ function spawnRoyal192(q,key){
 function mind192(a,dt){
  let {q,p,n}=a.agent192,time=P.time,T=(time+n%3*.28)%24,x=a.x,z=a.z,h=0;
  a.away=false;
- if(p.royal!=null){
-  a.away=!guest191();if(a.away)return;
-  a.x=q.cx-1+p.royal*1.88;a.z=q.cz-13+Math.min(8,(time-15)*14,(17.75-time)*14);
-  a.task='Afternoon audience';a.line='Welcome to '+q.palace+'. Our morning court still meets in the old city.'
- }else if(p.patrol){
+ if(p.royal!=null||p.floor!=null)return courtLife193(a,plans193[q.k.i],p.royal,p.floor,n);
+ else if(p.patrol){
   let w=p.patrol,t=.5+.31*Math.sin(time*108/w.len+w.i);
   a.x=q.cx+mix(w.u,w.U,t);a.z=q.cz+mix(w.z,w.Z,t);h=w.h;
   a.task='Wall patrol';a.line='Take the stair west of the gate. Walk south through each tower to reach the lookout.'
- }else if(p.floor!=null){
-  a.away=!inSeat192(q,P.x,P.z,13)||p.floor!==Math.round(P.lift191/5);if(a.away)return;
-  let shift=T>=7&&T<19;
-  a.x=p.x+(shift?.78*Math.sin(time*6+n):.44);a.z=p.z;h=p.floor*5;
-  a.task=shift?'On duty':p.floor<0?'Night watch':'Off duty';
-  a.line='This is the '+q.floorNames[p.floor-q.bottom]+'. Go north up the gallery stairs. The return aisle runs alongside.'
  }else if(p.label){
   let t=(T+(/Inn/.test(p.label)?19:0))%24;
   let L=clamp(Math.min(t-7,20-t)*3,0,1);

@@ -7,7 +7,7 @@ function crownMesh192(b,q,key){
  for(let [j,t] of q.towers.entries())if(owns(cx+t.u,cz+t.z)){
   bastion191(b,t)
  }
- tintCourt192(b,start,i);shift191(b,start,cx-480,y-53,cz);
+ tintCourt192(b,start,i);clad193(b,start,i);shift191(b,start,cx-480,y-53,cz);
  b.owns=owns;
  for(let [j,t] of q.walls.entries())if(owns(cx+(t.u+t.U)/2,cz+(t.z+t.Z)/2))
   resident192(q,key,{x:cx+t.u,z:cz+t.z,patrol:t},'Rampart guard',1000+j);
@@ -16,20 +16,12 @@ function crownMesh192(b,q,key){
   if(owns(x,z))resident192(q,key,{x,z},'Gate sentinel',1100+j*3+s)
  }
  if(owns(cx,cz)){
-  start=b.a.length;keep191(b,q);tintCourt192(b,start,i);
-  shift191(b,start,cx-480,y-53,cz+328);
+  keep191(b,q);
   spawnRoyal192(q,key)
  }
  for(let s of [-1,1]){
   let x=cx+s*15,z=cz+54;
-  if(owns(x,z)){
-   if(i===3||i===6||i===7)waterGarden191(b,x,y,z);
-   else bough17(b,x,y,z,6.33,i);
-   for(let n of [-1,1]){
-    box9(b,1,hex(i===1?0xb7c7d9:0x43673c),x,y+.44,z+n*4.33,10,.88,1.2);
-    for(let a=-4;a<=4;a++)plant17(b,x+a,y+.8,z+n*4.33,.95,1.21,.35*a,landFlower17(i))
-   }
-  }
+  if(owns(x,z))garden193(b,i,x,y,z);
   for(let m of [27,55,86]){
    let X=cx+6.22*s,Z=cz+m,Y=height(X,Z);if(!owns(X,Z))continue;
    box9(b,3,beam,X,Y+2.26,Z,.32,4.61,.32);banner(b,X+s,Y+4.37,Z+.2,tile,1.54);

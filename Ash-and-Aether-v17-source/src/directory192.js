@@ -14,7 +14,7 @@ function map192(g,s,ox,oz,q){
   g.save();g.translate(q.cx-q.x,q.cz-q.z);
   for(let r of q.rings)stroke(r,'#eac480',3.9,true);
   stroke([[0,96],[0,18]],'#e7d399',6.1);
-  g.fillStyle='#ba6f53';g.fillRect(-32,-20,64,40);
+  floorInk193(g,plans193[q.k.i]);
   g.fillStyle='#ffde8c';
   for(let t of q.towers){g.beginPath();g.arc(t.u,t.z,5,0,TAU);g.fill()}
   g.restore()
@@ -28,7 +28,7 @@ function map192(g,s,ox,oz,q){
 }
 function address192(){
  let q=region192(),a=house192();
- if(inSeat192(q))return q.floorNames[Math.round(P.lift191/5)-q.bottom]+' · '+q.name;
+ if(inSeat192(q))return label193(plans193[q.k.i]);
  if(a)return a.label+' · '+q.name;
  return q.major?district192(q)+' · '+q.name:q.name+' · '+q.industry
 }
@@ -54,14 +54,14 @@ function view192(i){
 }
 function track192(i,j){
  let q=sites192[i];
- guide10(j===-1?q.stop:j===-2?{x:q.cx,z:q.cz+24,name:q.palace}:j===-3?{x:q.x,z:q.z+2,name:q.name}:j===-4?yards10[q.k.i]:j>=100?plots192[j-100].entry:q.districts[j])
+ guide10(j===-1?q.stop:j===-2?{x:q.cx+plans193[q.k.i].rooms[3].x,z:q.cz+25,name:q.palace}:j===-3?{x:q.x,z:q.z+2,name:q.name}:j===-4?yards10[q.k.i]:j>=100?plots192[j-100].entry:q.districts[j])
 }
 function badge192(q){
  let out='<svg class="seal192" viewBox="-245 -245 490 490" role="img" aria-label="'+q.name+' street plan, north up">';
  let d=q.lanes.map(a=>'M'+a.x+' '+a.z+'L'+a.X+' '+a.Z).join('');
  out+='<path d="'+d+'" fill="none" stroke="#8b9f91" stroke-width="4"/><g transform="translate('+(q.cx-q.x)+' '+(q.cz-q.z)+')">';
  for(let r of q.rings)out+='<polygon points="'+r.join(' ')+'" fill="#234541" stroke="#e8c584" stroke-width="5"/>';
- out+='<rect x="-32" y="-20" width="64" height="40" fill="#cb7960"/><path d="M0 20V96" stroke="#fbe4ad" stroke-width="7"/></g>';
+ out+=shell193(plans193[q.k.i],0)+'<path d="M0 20V96" stroke="#fbe4ad" stroke-width="7"/></g>';
  for(let [n,p] of q.districts.entries())out+='<g transform="translate('+(p.x-q.x)+' '+(p.z-q.z)+')"><circle r="17" fill="#193139" stroke="#e0bb7b" stroke-width="2"/><text y="8" text-anchor="middle" font-size="24" fill="#ffe4aa">'+(n+1)+'</text></g>';
  if(region192()===q)out+='<circle cx="'+(P.x-q.x)+'" cy="'+(P.z-q.z)+'" r="9" fill="#56f6dd" stroke="white" stroke-width="3"/>';
  return out+'</svg>'
@@ -102,21 +102,12 @@ function country192(i){
  return out
 }
 function countryPage192(i){$('body').innerHTML='<button onclick="openPanel(\'nine192\')">Back to capitals</button><h3>'+realms9[i].name+'</h3>'+country192(i)}
-function inspectFloor192(id,f){
- let q=sites192[id];if(!q?.major||!Number.isInteger(f)||f<q.bottom||f>q.top)return;
- $('planFloor192').innerHTML='<h3>'+q.floorNames[f-q.bottom]+'</h3>'+interiorPlan192(q,f)
-}
-function floorGuide192(q){
- let f=inSeat192(q)?clamp(Math.round(P.lift191/5),q.bottom,q.top):0;
- let out='<p>Enter from the south. The stairs just east of the red carpet go north to ascend and south to descend. Use the carpet to return for another flight. Each gate has a rampart stair to its west.</p><div id="planFloor192"><h3>'+q.floorNames[f-q.bottom]+'</h3>'+interiorPlan192(q,f)+'</div><div class="grid192">';
- for(let i=q.top;i>=q.bottom;i--)out+='<button onclick="inspectFloor192('+q.id+','+i+')">'+(inSeat192(q)&&Math.round(P.lift191/5)===i?'◆ ':'')+(i<0?'B'+(-i):i||'G')+' · '+q.floorNames[i-q.bottom]+'</button>';
- return out+'</div><p>Royal audience 15:00–17:45 · Look in the southeast chamber of the deepest floor for a royal seal.</p>'
-}
+function floorGuide192(q){let p=plans193[q.k.i];return guide193(p,inSeat192(q)?floorAt193(p):0)}
 function offers192(){
  let q=region192(),a=house192();
  if(!q)return [];
  if(inSeat192(q)){
-  if(Math.round(P.lift191/5)===q.bottom&&P.x-q.cx>22&&P.z-q.cz>11&&!(P.seals192&1<<q.k.i))return [['Recover royal seal',0,'gem',2]];
+  if(atSeal193(plans193[q.k.i])&&!(P.seals192&1<<q.k.i))return [['Recover royal seal',0,'gem',2]];
   return []
  }
  if(q.kind==='camp'&&dist(q,P)<5.1)return [['Sleep until morning',0]];

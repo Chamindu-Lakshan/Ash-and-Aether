@@ -1,5 +1,5 @@
 // Flood-fill every walk level using the same support and collision functions
-// as movement. Verify access to each tower stair and both keep wings.
+// as movement. Verify access to each tower stair and lot stairs.
 const assert=require('node:assert/strict');
 P=mkState();P.realm='surface';
 function fill191(x,z,h,limit){
@@ -22,13 +22,6 @@ for(let [j,ring] of rings191.entries()){
  for(let [u,z] of ring)assert(ok(480+u,z-4),'Tower '+[u,z]);
  console.log('Connected wall',j,ring.length)
 }
-for(let f=-4;f<=6;f++){
- let ok=fill191(480,-319,f*5,(x,z)=>inKeep191(x,z));
- for(let s of [-1,1])for(let u of [13,27])for(let v of [-15.5,-6.5,6.5,15.5]){
-  assert(ok(480+s*u,-328+v),'Chamber '+[f,s*u,v])
- }
-}
-console.log('PASS 176 side chambers reachable from the gallery');
 for(let a of lots191){
  P.lift191=0;
  for(let f=1;f<a.n;f++){

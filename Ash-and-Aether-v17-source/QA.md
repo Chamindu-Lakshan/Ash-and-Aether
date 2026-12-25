@@ -1,12 +1,20 @@
-# Ash & Aether 19.2 verification
+# Ash & Aether 19.3.6 verification
 
 Run `python3 build.py`, then `npm test` with the development dependency from package.json installed. The harness executes the standalone document with local storage, DOM stubs and a software canvas. It cannot certify every GPU, browser, controller or save history.
+
+## Royal Wonders
+
+- **wonders193** walks each entrance approach and samples the stairs in both directions at quarter-metre intervals. The flood fill uses the player collision checks and elevation on a half-metre grid. The targets include each of 306 hall centres, both landings on every floor and all nine seal chambers across 103 level plans. Each traversal checks 94 flights per direction. The targets count a hall once for each level it occupies.
+- **migration193** loads a snapshot from the V19.2 build on the former Hanami staircase. It checks relocation, resources, seal flags, source-slot retention and a save halfway up the new stair.
+- **views193** renders an optional architectural sheet from the flight camera, hiding the player and mount. Set VIEWS193 to an output JPEG path.
+- **halls193** renders an optional sheet from inside the audience rooms, with the palace tile isolated and the player and attendants hidden. Set HALLS193 to an output JPEG path.
+- A navigation test can verify the collision graph, but cannot establish that every ornament clears the camera at every angle. Inspect door frames, bridge ends and sloping stair sight lines on the device you plan to use. Software captures use the CPU renderer. Shader compile and link checks are separate.
 
 ## Nine Kingdoms
 
 - **migration192** reads a snapshot produced by V19.1.1 part way up a Lionspire stair. It verifies the previous slot, deed, gold, seal, floor and defaults after reload.
 - **paths192** checks 9,026 new building footprints, entrance axes and stair runs. It samples the coach approaches inside each capital and the central walk from each stop to its keep.
-- **courts192** traces the west stair of each gate, flood-fills both wall circuits, tests 109 lookout staircases, checks the wall masks against collision and samples approaches to 1,328 side bays. Some bays join into larger halls.
+- **courts192** traces the west stair of each gate, flood-fills both wall circuits and tests 109 lookout staircases in the eight regional capitals.
 - **nine192** checks the eight guide pages and reverse routes, a Hanami coach ride with a mid-ride reload, the world atlas, underground geometry, royal audience, a basement seal, housing, lodging, local trade and camping.
 - **climb192** covers the Dawnwatch rails and walls, stamina, blocked landing, mid-climb snapshot, out-of-reach wall and ordinary jump.
 - **preview192** and **flight192** are optional renderer captures. Set VIEW192 or FLIGHT192 to an output JPEG path, respectively. Each script renders nine in-game views and adds captions outside each frame.
@@ -19,8 +27,8 @@ Check the map and menus at desktop and phone widths, use a physical controller t
 ## Solcourt
 
 - **solcourt191** checks plot intersections and samples each entrance. The test uses movement keys to cross the three gates, ascend the keep to the roof, descend to B4 and return. It checks wall stairs, individual lookout flights, an upstairs balcony, saving during a climb, coach travel, four plan tabs, the deed, market stock, royal visitors, one-time vault loot and the prior save slot.
-- **routes191** flood-fills the collision model at half-metre intervals. It checks connections between the three rampart stairs and all 18 tower entrances, all 176 wing chambers, every street-building stair and the route to the keep.
-- **preview191** is optional. Run `node tests/run.cjs Ash-and-Aether-v19.2.html tests/preview191.js` with VIEW191 set to the desired JPEG path. The fixture uses the software renderer, the bundled sky and six playable viewpoints.
+- **routes191** flood-fills the collision model at half-metre intervals. It checks connections between the three rampart stairs and all 18 tower entrances, every street-building stair and the route to the keep.
+- **preview191** is optional. Run `node tests/run.cjs Ash-and-Aether-v19.3.6.html tests/preview191.js` with VIEW191 set to the desired JPEG path. The fixture uses the software renderer, the bundled sky and six playable viewpoints.
 - Manual checks still needed on the target device include WebGL frame time, mobile controls, browser file storage and labels in the full DOM.
 
 ## The Age of Kingdoms

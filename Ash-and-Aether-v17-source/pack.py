@@ -16,7 +16,13 @@ def registry(root):
         path = root / (key+'.webp')
         try:
             if path.stat().st_size < 320000:
-                dim = subprocess.check_output(['identify','-format','%m %w %h',str(path)],text=True,timeout=4).split()
+                try:
+                    from PIL import Image
+                except ImportError:
+                    dim = subprocess.check_output(['identify','-format','%m %w %h',str(path)],text=True,timeout=4).split()
+                else:
+                    with Image.open(path) as im:
+                        dim = [im.format, str(im.width), str(im.height)]
                 if len(dim)==3 and dim[0]=='WEBP' and 1<=int(dim[1])<=2048 and 1<=int(dim[2])<=1024:
                     entry['art']='data:image/webp;base64,'+base64.b64encode(path.read_bytes()).decode()
         except (OSError, ValueError, subprocess.SubprocessError):

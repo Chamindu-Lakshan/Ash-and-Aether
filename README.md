@@ -1,42 +1,71 @@
-# Ash & Aether — open-world fantasy RPG
+# Ash & Aether — Royal Wonders
 
-This repository is the Git-based home for **Ash & Aether**, a modular offline-browser fantasy RPG. The most recent completed release is **V17: Harvest Winds**. V18, **The Wild Frontier**, is the next development milestone.
+Current development baseline on this branch: **V19.3.6**.
 
-## Repository status
+The project is an original fantasy RPG played offline in the browser.
+The complete source is under [Ash-and-Aether-v17-source](Ash-and-Aether-v17-source/).
+The directory name is historical; the package version is 19.3.6.
+See its [game guide](Ash-and-Aether-v17-source/README.md) and
+[QA guide](Ash-and-Aether-v17-source/QA.md) for game details and tests.
 
-The repository is initialized. The **V17 source archive must still be imported** before the full game can be built here. The source archive contains 134 files, including 75 JavaScript modules, 13 WebP assets, build scripts and regression tests. Do not confuse the repository setup with a completed source import or a V18 release.
+## Windows + VS Code + Codex
 
-### Import V17 source
+Install Git for Windows, VS Code, Python 3.10+ with its Windows launcher (py),
+and Node.js 20+ with npm. Sign in to GitHub when Git prompts you for pushes.
 
-1. In this repository, choose **Add file → Upload files** and upload the original `Ash-and-Aether-v17-source.zip` to the repository root. Commit it to `main`.
-2. In **Actions**, run **Import V17 source archive**. The workflow extracts the archive to the repository root and commits the tracked source files, then removes the temporary ZIP from the Git tree.
-3. The **Build and test** workflow verifies assets and shaders, builds `Ash-and-Aether-v17.html` and runs the regression tests.
-4. Work on V18 in the `develop` or `feature/v18-*` branches, and merge tested changes into `main` through pull requests.
+For a new checkout, in PowerShell:
 
-> The upload/import step is not complete until the source files actually appear under `src/` and `assets/` in GitHub.
-
-## Build locally (after import)
-
-Requirements: Python 3, Node.js 20+, npm, ImageMagick (`identify`), EGL/GLES2 libraries for the shader check.
-
-```sh
-npm install --no-audit --no-fund
-python3 build.py
-npm test
+```powershell
+git clone --branch feature/v19.3.6-royal-wonders https://github.com/Chamindu-Lakshan/Ash-and-Aether.git E:\Projects\Ash-and-Aether
+Set-Location E:\Projects\Ash-and-Aether
+code --install-extension OpenAI.chatgpt
+py -3 dev.py setup
+py -3 dev.py play
+code .
 ```
 
-The build produces a single HTML game with bundled assets that can be opened offline. `build.py` validates asset dimensions/hashes and shader compilation before exporting.
+If that directory already contains a Git checkout, inspect `git status` and
+`git remote -v`. Preserve uncommitted changes before fetching and switching to
+the V19.3.6 branch. Never clone over a populated folder.
 
-## Planned development branches
+Open the Codex sidebar in VS Code and sign in to the same ChatGPT account.
+Open the repository root so Codex can use [AGENTS.md](AGENTS.md) as project guidance.
+The official extension is [Codex](https://marketplace.visualstudio.com/items?itemName=OpenAI.chatgpt).
 
-- `main`: last stable, tested version
-- `develop`: integration work
-- `feature/v18-terrain`: grasslands, meadows, mountains, pits and geographic detail
-- `feature/v18-graphics`: shaders, shadows, vegetation animation, LOD and performance
-- `feature/v18-ecosystem`: wildlife, food chains and weather
-- `feature/v18-exploration`: climbing, swimming, discoveries and maps
-- `feature/v18-construction`: camping, land ownership and buildings
+### Editor tasks
 
-## Original work and assets
+Press Ctrl+Shift+P, choose Tasks: Run Task, then select:
 
-The game is inspired by crafting and adventure RPGs and has its own original implementation. Check rights for any third-party materials before distributing assets. Keep age-restricted relationship content optional, non-explicit and adult-only.
+- Ash & Aether: Setup dependencies (first time)
+- Ash & Aether: Build game (also Ctrl+Shift+B)
+- Ash & Aether: Build and play
+- Ash & Aether: Full regression suite
+
+Builds write the standalone HTML into the source directory. The file is
+ignored by Git. Export existing game saves before changing browser profiles.
+
+### Command line
+
+From the repository root (use `python3` on Linux in place of `py -3`):
+
+```powershell
+py -3 dev.py build
+py -3 dev.py play
+py -3 dev.py test wonders193
+py -3 dev.py test
+```
+
+The native Windows build verifies image dimensions, hashes and sizes, then
+links the game. It explicitly skips the Linux-only EGL/GLES shader compiler.
+A Linux build runs that shader check by default and requires Mesa EGL/GLES
+libraries. Verify WebGL changes in Linux or a hardware-accelerated browser.
+
+## Development workflow
+
+Use Git branches and small commits. Ask Codex to inspect and edit the relevant
+modules, run focused checks, then review the diff in VS Code. Run the full
+regression suite before shipping a release. Push source changes to GitHub;
+avoid committing generated HTML, logs, dependencies or private save data.
+
+Original game systems, save migration, and offline operation should remain
+working. Use original or properly licensed assets.

@@ -72,7 +72,7 @@ function landHeight10(x,z,h){if(!started)return h;
  if(site){let u=Math.max(Math.abs(x-site.x),Math.abs(z-site.z));h=mix(1.15+.37*Math.sin(site.z*.024)+.21*Math.cos(site.x*.03),h,smooth(clamp((u-10)/5,0,1)))}
  return h
 }
-function clear10(x,z,extra=0){
+function clear10(x,z,extra=0){if(ready192&&land9()&&clearSite192(x,z))return true;
  if(land9()&&estate17(x,z,extra+2))return true;
  if(!land9())return false;
  if(x>2&&x<35&&Math.abs(z-12-19*x/34)<3.65+extra)return true;
@@ -115,7 +115,7 @@ function nearestYard10(){
  let best=yards10[9];for(let q of yards10)if(dist(P,q)<dist(P,best))best=q;return best
 }
 function yardHere10(){if(!land9())return null;let q=nearestYard10();return dist(P,q)<7?q:null}
-function coachPath10(a,b){if(a.coach>=10||b.coach>=10)return path191(a,b);
+function coachPath10(a,b){if(a.coach>=12||b.coach>=12)return path192(a,b);if(a.coach>=10||b.coach>=10)return path191(a,b);
  let path=[{x:a.x,z:a.z}];if(continentYard14(a.coach)===0&&continentYard14(b.coach)===0&&a.x!==b.x)path.push({x:a.x,z:68},{x:b.x,z:68});path.push({x:b.x,z:b.z});
  return curvePath12(a,b,path)
 }

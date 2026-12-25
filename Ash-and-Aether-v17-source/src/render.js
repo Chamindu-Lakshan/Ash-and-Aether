@@ -9,7 +9,7 @@ function render(){if(started&&!studio6())updateSeason8();
  let ss=Math.sin(yaw),cc=Math.cos(yaw);
  for(let i=.6;i<d;i+=.23){if(!airborne11()&&!P.walk19&&blocked(P.x+ss*i,P.z+cc*i,.15)||mountainZone9(P.x,P.z)&&height(P.x+ss*i,P.z+cc*i)>py+1.37+Math.tan(pitch)*i){d=Math.max(.8,i-.35);break}}
  if(started)bakeSun();let x=P.x+ss*d,z=P.z+cc*d;
- eye=[x,Math.max(py+1.85+(elevated10?(airborne11()?.75:.55):0)+Math.tan(pitch)*d,inKeep191(P.x,P.z)&&city191()?py+.75:height(x,z)+.95),z];if(city191()&&(lotAt191()||inKeep191()))eye[1]=Math.min(eye[1],py+2.82);
+ eye=[x,Math.max(py+1.85+(elevated10?(airborne11()?.75:.55):0)+Math.tan(pitch)*d,inSeat192(region192())||inKeep191(P.x,P.z)&&city191()?py+.75:height(x,z)+.95),z];if(inSeat192(region192())||house192()||city191()&&(lotAt191()||inKeep191()))eye[1]=Math.min(eye[1],py+2.82);
  if(city191()&&P.lift191&&P.z<-189&&!inKeep191()&&!lotAt191()&&!closeup&&!studio6()){
   let reach=Math.min(3.55,d);
   for(let i=.9;i<reach;i+=.22)if(Math.abs(support191(P.x+ss*i,P.z+cc*i,P.lift191)-P.lift191)>1.4){reach=Math.max(1.26,i-.28);break}
@@ -54,7 +54,7 @@ function render(){if(started&&!studio6())updateSeason8();
  if(P.ex)softLight=P.ex==='reef'?.94:underground9()?.82:Math.max(.69,softLight);let sky=$('sky'),hor=.5-(eye[1]-aim[1])/(Math.hypot(eye[0]-aim[0],eye[2]-aim[2])||1)*.984;
  sky.style.backgroundPosition=(-yaw/TAU*innerHeight*6-innerHeight*.33)+'px '+Math.round(clamp(hor-.85,-.20,0)*innerHeight)+'px';
  sky.style.filter=hell?'sepia(1) saturate(5) hue-rotate(319deg) brightness(.65)':'brightness('+(.28+sun*.79)+')';sky8(sky,sun);$('night8').style.backgroundPosition=Math.round(-yaw/TAU*innerHeight*6-innerHeight*1.51)+'px '+Math.round(clamp(hor-.662,-.2,0)*innerHeight)+'px';
- if(city191()&&!preview){if(inKeep191()&&P.lift191<-.5){softLight=.59;softFog=[.1,.115,.17]}else softLight=inKeep191()?.83:softLight*.91}if(P.room)softLight=Math.max(softLight,P.room.floor<0?.85:1.0);if(scene12)softLight=scene12.lighting==="amber"?1.14:1.01;
+ if(inSeat192(region192()))softLight=P.lift191<0?.63:.87;if(city191()&&!preview){if(inKeep191()&&P.lift191<-.5){softLight=.59;softFog=[.1,.115,.17]}else softLight=inKeep191()?.83:softLight*.91}if(P.room)softLight=Math.max(softLight,P.room.floor<0?.85:1.0);if(scene12)softLight=scene12.lighting==="amber"?1.14:1.01;
  if(soft){
  if(!framePixels||framePixels.width!==w||framePixels.height!==h){framePixels=ctx.createImageData(w,h);pixels=framePixels.data;depth=new Float32Array(w*h)}
  pixels.fill(0);depth.fill(0);
@@ -73,7 +73,7 @@ function render(){if(started&&!studio6())updateSeason8();
  else{
  let terrainQueue11=[];
  for(let [key,c] of chunks){let [cx,cz]=key.split(',').map(Number),dx=cx*SIZE+24-eye[0],dz=cz*SIZE+24-eye[2];
- if(P.ex){draw(c.mesh);continue}if(P.room&&Math.abs(cx*SIZE+24-P.x)<31&&Math.abs(cz*SIZE+24-P.z)<31){draw(c.mesh);continue}if(c.royal191&&Math.hypot(dx,dz)<143){c.mesh.location=[480,-328];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz});continue}if(c.precinct&&Math.hypot(P.x-c.precinct.x,P.z-c.precinct.z)<84){c.mesh.location=[c.precinct.x,c.precinct.z];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz});continue}if(reel17?.f.city19||reel17?.f.palace){if(Math.hypot(dx,dz)>176)continue}else if(Math.hypot(dx,dz)>(low12?83:soft?98:130)||dx*ss+dz*cc>38||Math.abs(dx*cc-dz*ss)>42+Math.max(0,-dx*ss-dz*cc)*.55*w/h)continue;c.mesh.location=[cx*SIZE+24,cz*SIZE+24];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz})}
+ if(P.ex){draw(c.mesh);continue}if(P.room&&Math.abs(cx*SIZE+24-P.x)<31&&Math.abs(cz*SIZE+24-P.z)<31){draw(c.mesh);continue}if(c.royal191&&Math.hypot(dx,dz)<143){c.mesh.court192=true;c.mesh.location=[cx*48+24,cz*48+24];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz});continue}if(c.precinct&&Math.hypot(P.x-c.precinct.x,P.z-c.precinct.z)<84){c.mesh.location=[c.precinct.x,c.precinct.z];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz});continue}if(reel17?.f.city19||reel17?.f.palace){if(Math.hypot(dx,dz)>176)continue}else if(Math.hypot(dx,dz)>(low12?83:soft?98:130)||dx*ss+dz*cc>38||Math.abs(dx*cc-dz*ss)>42+Math.max(0,-dx*ss-dz*cc)*.55*w/h)continue;c.mesh.location=[cx*SIZE+24,cz*SIZE+24];terrainQueue11.push({mesh:c.mesh,d:dx*dx+dz*dz})}
  for(let c of terrainQueue11.sort((a,b)=>a.d-b.d))draw(c.mesh)
  if(soft&&!fastMode){worldColor=pixels.slice();worldDepth=depth.slice();worldCache=stamp}
  }
@@ -89,7 +89,7 @@ function render(){if(started&&!studio6())updateSeason8();
  let y=a===P?floorY15():a.y15??height(a.x,a.z),ox=a.x,oz=a.z;
  let base=nearTown&&Math.abs(ox-nearTown.x)<13&&Math.abs(oz-nearTown.z)<11?.083:.024;
  draw(shadowMesh,model(ox-.71,y+base+.003,oz-.39,-.46,1.11,1,.29),[.94,.95,1.04]);draw(shadowMesh,model(ox,y+base+.005,oz,0,.386,1,.26),[.58,.57,.61]);
- if(a===P){if((P.room||city191())&&Math.hypot(eye[0]-P.x,eye[2]-P.z)<.88&&!closeup)continue;if(!P.road.trip||closeup)drawHuman(P,true);continue}
+ if(a===P){if((P.room||city191()||region192())&&Math.hypot(eye[0]-P.x,eye[2]-P.z)<.88&&!closeup)continue;if(!P.road.trip||closeup)drawHuman(P,true);continue}
  if(a.kind==='relic')draw(ringMesh,model(ox,y+.81+.19*Math.sin(worldTime*2),oz,0,1.27,1,1.27),[.33,1.3,3]);else if(a.kind==='dummy')draw(dummyMesh,model(ox,y,oz,0));
  else if(a.kind==='resource')draw(oreMesh,model(ox,y,oz,0));
  else if(a.marine){danger8(a);monster9(a)}else if(a.form){danger8(a);if(a.form==='widow')spider8(a,y+base);else mammal8(a,y+base)}else if(a.species==='beast')wolf(a,y+base);
@@ -97,7 +97,7 @@ function render(){if(started&&!studio6())updateSeason8();
  if(a.wind>0||focus===a)draw(ringMesh,model(ox,y+.13,oz,0,1.04,1,1.04),a.wind>0?[1,.19,.07]:[.88,.81,.54])
  }
  }
- if(!scene12&&!(city191()&&(inKeep191()||lotAt191())))worldEffects();for(let f of fx){let r=f.r*(1-f.t*1.65);draw(ringMesh,model(f.x,height(f.x,f.z)+.16,f.z,0,r,1,r),f.color)}
+ if(!scene12&&!inSeat192(region192())&&!house192()&&!(city191()&&(inKeep191()||lotAt191())))worldEffects();for(let f of fx){let r=f.r*(1-f.t*1.65);draw(ringMesh,model(f.x,height(f.x,f.z)+.16,f.z,0,r,1,r),f.color)}
  for(let s of shots)if(s.fire11)draw(rig.spark,model(s.x,s.y,s.z,0,3,3,3),[2,.41,.07]);else draw(rig.arrow,pose(I,s.x,s.y,s.z,-Math.atan2(s.vy,s.spd),s.dir),P.kit.rune?aura6():P.classId==='Arcanist'?[.21,.95,1]:[1,.83,.46]);
  for(let s of sparks)draw(rig.spark,model(s.x,s.y,s.z,s.vx),s.tint);
  }

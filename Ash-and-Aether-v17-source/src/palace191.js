@@ -1,14 +1,14 @@
 // Four wings surround the long audience hall. Use the same openings for
 // the collision model, floor rendering and the interior plan.
-function keep191(b){
+function keep191(b,q=null){let top=q?.top??7;
  const start=b.a.length;
- for(let f=-4;f<=7;f++){
+ for(let f=(q?.bottom??-4);f<=top;f++){
   let y=5*f,wall=f<0?base191:lime191;
   let box=(x,h,z,w,l,d,c=wall,m=4)=>box9(b,m,c,x,y+h,z,w,l,d);
   box(-15,-.12,0,34,.24,40);
   box(18.5,-.12,0,27,.24,40);
   for(let t of [-1,1])box(3.5,-.12,t*13,3,.24,14);
-  if(f===7){
+  if(f===top){
    for(let t of [-1,1]){
     box(t*32,.47,0,.44,.98,40);box(0,.47,20*t,64,.98,.44);
     for(let i=-31;i<32;i+=2)box(i,1.38,20*t,.95,.97,.5)
@@ -34,11 +34,16 @@ function keep191(b){
    }
    for(let t of [-1,1]){
     for(let v of [2,11])for(let X of [13,27]){
+     if(openBay192(q,f,X*s,v*t)){
+      box(X*s,4.61,t*v,10,.78,.39,oak9,3);
+      for(let j of [-1,1])box(X*s+j*4.07,4.02,t*v,1.82,.46,.41,gold9,5);
+      continue
+     }
      for(let j of [-1,1])box(X*s+j*3.12,2.5,t*v,3.76,5,.25);
      box(X*s,4.1,t*v,2.5,1.8,.28)
     }
     for(let v of [4.4,12.9])for(let X of [10.6,24.6]){
-     let x=X*s,z=v*t,name=roomName191(x,z,f);
+     let x=X*s,z=v*t,name=f< -4||f>6?"Gallery":roomName191(x,z,f);
      let bed=/suite|Wardrobe|Nursery/.test(name),book=/Library|Records|study|Charts|Runes/.test(name);
      let tint=bed?rose191:f<0?base191:teal191;
      box(x,book?1.75:.47,z,1.72,book?3.5:.94,3.1,dark191,3);
@@ -71,7 +76,7 @@ function keep191(b){
   box(-.1,.016,0,3.35,.025,39.5,f<0?dark191:rose191,10);
   for(let s of [-1,1])box(-.1+1.56*s,.032,0,.065,.016,39.5,gold9,5)
  }
- for(let t of [-1,1])for(let s of [-1,1]){
+ if(q)crest192(b,q,top*5);else for(let t of [-1,1])for(let s of [-1,1]){
   let x=31.95*s,z=20*t;
   turret191(b,x,0,z,3.85,36+(s*t>0?7:1));
   if(t>0){
@@ -173,5 +178,7 @@ function chunk191(cx,cz){
   if(b.owns(480,-328))keep191(b)
  }
  boulevard191(b);spawnBank191(b,key);
- chunks.set(key,{mesh:b.mesh(),colliders:[],nodes9:[],royal191:b.owns(480,-328)})
+ let older=colliders.length;
+ for(let s of [-1,1])if(b.owns(480+s*13,215))barrier192(b,480+s*13,height(480+s*13,215),215,4,s>0?2.11:1.2,.58,s<0);
+ chunks.set(key,{mesh:b.mesh(),colliders:colliders.slice(older),nodes9:[],royal191:b.owns(480,-328)})
 }

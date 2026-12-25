@@ -1,6 +1,38 @@
-# Ash & Aether V19.1.1 — Solcourt
+# Ash & Aether V19.2 — Nine Kingdoms
 
-Open the standalone HTML in a desktop browser. The game and its assets run offline. For an existing character, export your save from the previous game before opening this file. Use **Continue** if your browser shares local storage between the files. Otherwise import your JSON save. V19.1 writes to a new slot and looks for V19 and older saves if that slot is empty.
+Open **Ash-and-Aether-v19.2.html** in a desktop browser with hardware acceleration. The assets are embedded. For an existing character, export a JSON save from the earlier game first. **Continue** checks compatible saves when the browser shares local storage. If the new file opens with a blank profile, import the exported save. V19.2 writes to `ash-aether-realms-19.2` and leaves the V19.1 slot intact.
+
+## First journey
+
+1. Open **Esc → Nine Kingdoms**. Choose a capital, then a numbered district to mark its position on your compass. **Atlas** centres the full map there. **Explore Solcourt** keeps the east-bank guide and routes.
+2. Start with Orasun on the home continent. Follow **Nearest stables** to Dawnwatch at (34, 31). Press **E** there to board a cart for 4 gold or a covered coach for 9. Use a ship to reach the other continents and board a local coach after arrival.
+3. Enter the royal complex from the south. A stair just west of each gate leads to its wall walk. At a tower, start on the north side of the stair and walk south to the lookout. Guards patrol both rings.
+4. In the throne gallery walk north up the stair just east of the red carpet. Walk south on the carpet to reach the foot of the next flight. Reverse direction to descend. **Inside the castle** shows a north-up plan for each level. Visit the royal family between 15:00 and 17:45, or search the deepest southeast chamber for a royal seal.
+5. Select **Inns & trade** to mark a nearby shop door. Walk in and press **E** for services. Shops trade from 07:00 to 20:00. Inns cost 6 gold. The new districts offer one additional home for 160 gold. It has a separate deed from the Solcourt and household systems. Rest for free by a campfire.
+6. In **Countryside**, choose a kingdom, expand a settlement category and select a destination. A marker sets a heading. You still travel there.
+
+## Climb and vault
+
+From the Dawnwatch training square, head south through the arch to the practice course at z = 22. Face a rail or low wall on foot, move within a step and press **Space** or gamepad **A**. The shorter obstacles cost 7 stamina. Higher pull-ups cost 14. Reach scales with character height. The tallest practice wall deliberately exceeds reach. The movement checks the way across and the landing, and a mid-climb save resumes at the starting point. This works on designated barriers, farm fences and eligible surface rocks. It does not allow climbing buildings or full defensive walls.
+
+## The eight new royal districts
+
+| Capital | Palace | Street plan | Towers | Interior floors above / below ground |
+| --- | --- | --- | ---: | ---: |
+| Harthaven | Hartwood High Fort | Six timber avenues around a central fort | 14 | 6 / 3 |
+| Skyrime | Ironfrost Deep Citadel | North ridge and forge terraces | 15 | 8 / 5 |
+| Hanami | Imperial Crane Palace | Canal blocks and layered eaves | 13 | 7 / 3 |
+| Orasun | Golden Sun Seraglio | Twelve radial avenues around an oasis court | 13 | 6 / 4 |
+| Jade Quay | Jadeheart Palace | Grove paths around the great tree | 14 | 7 / 4 |
+| Rosevault | Rose Crown Acropolis | Western heights with columned streets | 14 | 6 / 3 |
+| Azurea | Pearlwater Island Palace | Nested channels and coastal piers | 12 | 6 / 4 |
+| Canopy Rise | Emerald Falls Citadel | Waterfall terraces and a northern stepped court | 14 | 7 / 4 |
+
+The new 480 × 480 metre districts extend the original cities. The existing guilds, ports, old palaces, quests and households keep their addresses. The new castles use individual outer plans and gatehouses with a common gallery and stair system. Their wing openings vary by kingdom and floor. Drawbridges in the new complexes stay lowered. Old court schedules continue outside the afternoon audience.
+
+The countryside adds 27 cities, 45 towns, 90 villages, 100 hamlets and 150 camps. Reusable regional building and camp designs keep the offline file small. The original villages and quest hubs gain additional gateways, yards, gardens or frontage details. City and countryside markers in the atlas are available through **Grand palaces**, **Capital districts** and **Country settlements**.
+
+## Solcourt
 
 ## First trip to the east bank
 
@@ -53,7 +85,7 @@ V19.0 keeps the four continents and the existing campaign distances. Each royal 
 
 ## Moving a V18.3 household
 
-If the old game and new game share browser storage, **Continue** can read the V18 save without overwriting it. For a different file or browser, export JSON from the previous game's Field Guide and import it in V19. The V19.1 save key is `ash-aether-realms-19.1`. Old indoor saves resume on a safe landing of the same building and floor. Room ownership, furniture, balances and relationship history travel with the save.
+If the old game and new game share browser storage, **Continue** can read the V18 save without overwriting it. For a different file or browser, export JSON from the previous game's Field Guide and import it in V19. The V19.2 save key is `ash-aether-realms-19.2`. Old indoor saves resume on a safe landing of the same building and floor. Room ownership, furniture, balances and relationship history travel with the save.
 
 ## 18.3 · Lantern quarters
 
@@ -106,7 +138,7 @@ Run `npm test` after building to include the frontier checks alongside the earli
 
 ## Play offline
 
-Open `Ash-and-Aether-v19.1.1.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
+Open `Ash-and-Aether-v19.2.html` in a desktop browser (hardware acceleration recommended). Extracting the source is not necessary to play. The HTML bundles the graphics, game code and procedural audio. No account or server is required.
 
 The save schema stays at 15. Keep your previous HTML and an exported save, especially on browsers that isolate file storage by filename. Earlier saves use the four-continent migration where applicable.
 
@@ -202,12 +234,12 @@ Requires Python 3, ImageMagick identify, EGL/GLESv2 with a surfaceless driver su
 
 The build checks image dimensions and hashes, compiles shader pairs, and embeds all ordered script modules. To reproduce the expansion checks:
 
-    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/harvest17.js
-    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/views17.js
-    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/shores16.js
-    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/walk15.js
-    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/moments15.js
-    node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/migration15.js
+    node tests/run.cjs Ash-and-Aether-v19.2.html tests/harvest17.js
+    node tests/run.cjs Ash-and-Aether-v19.2.html tests/views17.js
+    node tests/run.cjs Ash-and-Aether-v19.2.html tests/shores16.js
+    node tests/run.cjs Ash-and-Aether-v19.2.html tests/walk15.js
+    node tests/run.cjs Ash-and-Aether-v19.2.html tests/moments15.js
+    node tests/run.cjs Ash-and-Aether-v19.2.html tests/migration15.js
 
 The tests use a software rendering stub. They are deterministic simulations, not a complete real-browser compatibility test.
 

@@ -1,4 +1,5 @@
 
+makeRegions192();ready192=true;makeLinks192();populate192();
 init11();init12();menuState();
 window.addEventListener('resize',resize);resize();let last=performance.now(),hudTime=0,streamTime=0,saveTime=0,acc=0;
 function frame(now){let startedFrame=performance.now();

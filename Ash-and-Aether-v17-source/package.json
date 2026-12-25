@@ -1,11 +1,11 @@
 {
   "name": "ash-and-aether-offline",
   "private": true,
-  "version": "19.1.1",
+  "version": "19.2.0",
   "scripts": {
     "build": "python3 build.py",
     "test": "node tests/suite.cjs",
-    "benchmark": "node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/benchmark.js"
+    "benchmark": "node tests/run.cjs Ash-and-Aether-v19.2.html tests/benchmark.js"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100"

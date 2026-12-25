@@ -89,4 +89,14 @@ src/palace191.js
 src/people191.js
 src/planner191.js
 src/ornament191.js
+src/regions192.js
+src/citadels192.js
+src/styles192.js
+src/sites192.js
+src/frontiers192.js
+src/boulevards192.js
+src/climb192.js
+src/society192.js
+src/routes192.js
+src/directory192.js
 src/boot.js

@@ -75,14 +75,14 @@ function support191(x,z,h){
 function moat191(u,z){
  return rings191.some((ring,j)=>Math.abs(z-ring[0][1]-7)<4&&Math.abs(u)>4&&Math.abs(u)<[91,74,47][j])
 }
-function hit191(x,z,r,walk){
+function hit191(x,z,r,walk,top=7,q=null){
  let u=x-480,v=z+328,h=P.lift191||0,n=support191(x,z,h);
  if(walk&&(Math.abs(n-h)>.61||riding10()&&Math.abs(n)>.05))return true;
  if(inKeep191(x,z,r+.4)){
   if(Math.abs(Math.abs(v)-20)<r+.21&&(v<0||Math.abs(u)>3-r||h>1||h< -1)||Math.abs(Math.abs(u)-32)<r+.22)return true;
-  if(h<34.9){
+  if(h<top*5-.1){
    for(let k of [8,18,22])if(Math.abs(Math.abs(u)-k)<r+.13&&Math.min(...[-15.5,-6.5,0,6.5,15.5].map(t=>Math.abs(t-v)))>1.25-r)return true;
-   if((Math.abs(u)>8&&Math.abs(u)<18||Math.abs(u)>22)&&Math.min(Math.abs(Math.abs(v)-11),Math.abs(Math.abs(v)-2))<r+.13&&Math.abs(Math.abs(u)-(Math.abs(u)>22?27:13))>1.24-r)return true;
+   if((Math.abs(u)>8&&Math.abs(u)<18||Math.abs(u)>22)&&Math.min(Math.abs(Math.abs(v)-11),Math.abs(Math.abs(v)-2))<r+.13&&Math.abs(Math.abs(u)-(Math.abs(u)>22?27:13))>1.24-r&&!openBay192(q,Math.round(h/5),u,v))return true;
    if(Math.min(Math.abs(Math.abs(u)-10.6),Math.abs(Math.abs(u)-24.6))<.87+r&&Math.min(Math.abs(Math.abs(v)-4.4),Math.abs(Math.abs(v)-12.9))<1.57+r)return true;
    if(Math.abs(Math.abs(u)-6.65)<.53+r&&Math.min(...[18,10,3].map(k=>Math.abs(Math.abs(v)-k)))<.75+r)return true;
    if(!floor191(h)&&Math.abs(u)<2.5+r&&v< -15)return true
@@ -125,7 +125,7 @@ function hit191(x,z,r,walk){
  for(let [X,Z,k] of stones191)if(k==='fountain'&&Math.hypot(u-X,z-Z)<2.4+r||k==='stall'&&Math.abs(u-X)<1.9+r&&Math.abs(z-Z)<1+r)return true;
  return false
 }
-function step191(){
+function step191(){let q=region192();if(q)return tickHeight192(q);
  if(!city191()){P.lift191=0;return}
  let h=P.lift191||0,n=support191(P.x,P.z,h);
  if(!airborne11()&&Math.abs(n-h)<.65)P.lift191=n;

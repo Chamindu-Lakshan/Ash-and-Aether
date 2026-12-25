@@ -1,4 +1,4 @@
-function atEast191(a){return a.court19&&a.civil===8&&a.rank19<3&&guest191()}
+function atEast191(a){return nearCourt192(a)||a.court19&&a.civil===8&&a.rank19<3&&guest191()}
 function address191(){
  if(inKeep191())return roomName191(P.x-480,P.z+328,floor191())+' · '+(floor191()===0?'G':floor191()<0?'B'+(-floor191()):'L'+floor191());
  let a=lotAt191();if(a)return a.label+' · '+(Math.round(P.lift191/3.6)+1)+'F';

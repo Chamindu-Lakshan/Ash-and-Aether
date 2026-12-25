@@ -128,6 +128,8 @@ function gait(a,root,run,phase,player){
  wind=a.wind>0?clamp(1-a.wind/.56,0,1):clamp(a.release/.34,0,1);ang=a.wind>0?1.35:-.8;turn=ang*.48*wind
  }
  let feet=[0,1].map(k=>footPlan7(a,o,k,p,cfg,root,studio,air,evade,guardOn));
+ let vault=player&&climbing192?Math.sin(PI*climbing192.t):0;
+ if(vault)for(let [k,f] of feet.entries()){f.y+=vault*(k?.25:.45);f.z+=vault*(k?-.19:.29)}
  let pendulum=clamp((feet[0].travel-feet[1].travel)*.57,-1,1)*v*o.forward;
  if(!strike&&!guardOn&&!air&&v>.01)pendulum=mix(pendulum,Math.cos(stride-.56)*v*o.forward,.18);
  let dip=.036*wind*Math.sin(PI*slash)+clamp(o.land,-.03,.24)+.209*evade+.064*guardOn+(!player&&a.stun>0?.113:0);
@@ -143,7 +145,7 @@ function gait(a,root,run,phase,player){
  let hp=pose(I,sideStep,y,offsetZ,0,twist,0),hips=mul(root,hp);
  let lean=(player||a.field17==null||a===buddy||scene12?0:(a.gesture17_1||0)*(.43+.19*Math.sin(worldTime*3+a.phase)))+.029+.21*ph+o.lean+.61*evade+.69*dip+.12*guardOn+(.12+.016*o.dy)*air+o.bend+(a.stun>0?.19:0);
  let tilt=.017*pendulum+.009*breath*(1-v)+o.roll+o.sway+.042*v*Math.sin(stride+.11)-.08*turn;
- let chest=pose(hp,0,0,0,lean,-.31*pendulum+turn,tilt);
+ lean+=.51*vault;let chest=pose(hp,0,0,0,lean,-.31*pendulum+turn,tilt);
  let spine=mul(root,chest);
  let glance=player?(!studio&&focus?clamp(angleDiff(bearing(P,focus),playerYaw),-.6,.6):.033*Math.sin(worldTime*1.14)):dist(a,P)<5?.8*clamp(angleDiff(bearing(a,P),a.dir),-.59,.59):.018*breath;
  let neck=pose(spine,0,.706+breath*.004,.009,-lean*.74+o.neck*.63+.019*breath,.173*pendulum-turn*1.12+glance,-tilt*.58);
@@ -155,6 +157,7 @@ function gait(a,root,run,phase,player){
  let shoulderY=.414+breath*.004+raised*.022+.008*Math.abs(walkA);
  let width=cfg.wide*.238+(player?race11().socket:0);
  let arm=pose(spine,width*j,shoulderY,.006+raised*.024,mix(walkA-.08-.12*ph,-1.28,raised)-.69*guardOn+(.73+.044*o.dy)*air*j-.22*air,hand?ang*.49*wind:0,j*(.107+.18*raised+.17*air+.041*ph+.052*guardOn)+o.roll*.36);
+ if(vault)arm=pose(spine,width*j,shoulderY,.03,-2.43*vault,0,j*.24);
  let elbow=pose(arm,0,-.323,0,-.31-.67*ph-.112*v*j*pendulum-.84*guardOn-.39*raised-.35*air-.19*v*Math.sin(stride+.38)*j);
  let wrist=pose(elbow,0,-.321,0,.19+.32*ph+1.69*raised-.11*guardOn,0,.041*j);
  arms.push([arm,elbow,wrist])

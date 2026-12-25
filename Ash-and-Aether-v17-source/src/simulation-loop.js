@@ -14,12 +14,12 @@ function update(dt){
  if(dodgeT>0){spd=14;wx=Math.sin(P.rollYaw);wz=Math.cos(P.rollYaw)}
  if(riding10())rideStep10(wx,wz,dt);else{if(work10)spd=0;velX=mix(velX,wx*spd,1-Math.exp(-16*dt));velZ=mix(velZ,wz*spd,1-Math.exp(-16*dt))}
  let px=P.x,pz=P.z;
- if(P.road.trip)coachStep10(dt);else if(airborne11())flyStep11(dt);else moveEntity(P,velX*dt,velZ*dt);P.stride=(P.stride||0)+Math.hypot(P.x-px,P.z-pz)*1.92;
- syncHouse15();stepWall19();step191();if(!airborne11()){vy-=19*dt;py+=vy*dt;let h=floorY15();if(P.road.trip||riding10()&&ride10.air===0){py=h;vy=0}if(py<=h){if(riding10())ride10.air=0;if(vy< -3.9){landing=Math.min(1,-vy*.12);let r=bodyCache.get(P)||newBody7(P);r.landV=Math.min(5,-vy*.65)}py=h;vy=0}}landing=Math.max(0,landing-dt*4.4);simulateFabric(dt);casting=Math.max(0,casting-dt);
+ if(climbing192)advanceClimb192(dt);else{if(P.road.trip)coachStep10(dt);else if(airborne11())flyStep11(dt);else moveEntity(P,velX*dt,velZ*dt);P.stride=(P.stride||0)+Math.hypot(P.x-px,P.z-pz)*1.92;
+ syncHouse15();stepWall19();step191();if(!airborne11()){vy-=19*dt;py+=vy*dt;let h=floorY15();if(P.road.trip||riding10()&&ride10.air===0){py=h;vy=0}if(py<=h){if(riding10())ride10.air=0;if(vy< -3.9){landing=Math.min(1,-vy*.12);let r=bodyCache.get(P)||newBody7(P);r.landV=Math.min(5,-vy*.65)}py=h;vy=0}}}landing=Math.max(0,landing-dt*4.4);simulateFabric(dt);casting=Math.max(0,casting-dt);
  let t=townNear(P.x,P.z);if(t&&!P.visited.includes(t.id)){P.visited.push(t.id);notify('Discovered '+t.name);checkQuest()}
  sweep(dt);updateShots(dt);
  for(let a of [P,...actors]){
- if(a===buddy&&a.bank191)a.y15=height(a.x,a.z)+(city191()?P.lift191:0);if(a.bank191&&a!==buddy){mind191(a,dt);continue}if(a.away)continue;if(a.dead>0){a.dead-=dt;if(a.dead<=0){a.dead=0;a.hp=a.maxHp;a.x=a.homeX;a.z=a.homeZ;a.alert=a.wind=a.stun=a.poise=a.broken=a.brace=a.observed=a.fleeUntil=a.surroundUntil=0;a.fled=false}continue}
+ if(a.agent192&&a!==buddy){mind192(a,dt);continue}if(a===buddy&&(a.bank191||a.agent192))a.y15=height(a.x,a.z)+(city191()||region192()?P.lift191:0);if(a.bank191&&a!==buddy){mind191(a,dt);continue}if(a.away)continue;if(a.dead>0){a.dead-=dt;if(a.dead<=0){a.dead=0;a.hp=a.maxHp;a.x=a.homeX;a.z=a.homeZ;a.alert=a.wind=a.stun=a.poise=a.broken=a.brace=a.observed=a.fleeUntil=a.surroundUntil=0;a.fled=false}continue}
  if(a.kx||a.kz)forceStep(a,dt);
  if(a===P)continue;
  a.hit=Math.max(0,a.hit-dt);a.cd-=dt;a.moving=false;let d=dist(P,a);

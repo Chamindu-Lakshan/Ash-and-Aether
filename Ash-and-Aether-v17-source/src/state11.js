@@ -27,6 +27,7 @@ function checksum11(str){
  return (b*65536+a).toString(16)
 }
 function snapshot11(state){
+ if(state===P&&climbing192)state={...state,x:climbing192.x,z:climbing192.z};
  let data=JSON.stringify(state),time=Date.now();
  return JSON.stringify({schemaVersion:15,timestamp:time,checksum:checksum11(time+':'+data),data:JSON.parse(data)})
 }
@@ -42,7 +43,7 @@ function read11(text){
 }
 function saved(){
  try{
- for(let key of [KEY,KEY+'.stage',KEY+'.backup',...[19,18,17,16,15,14,13,12,11,10,9,8,7,6].map(i=>'ash-aether-realms-'+i),'ash-aether-last-furnace','ash-aether-rpg-v2','ash-aether-rpg-v1']){
+ for(let key of [KEY,KEY+'.stage',KEY+'.backup',...[19.1,19,18,17,16,15,14,13,12,11,10,9,8,7,6].map(i=>'ash-aether-realms-'+i),'ash-aether-last-furnace','ash-aether-rpg-v2','ash-aether-rpg-v1']){
  let s=localStorage.getItem(key);if(s)try{return read11(s)}catch{}
  }
  }catch{}return null

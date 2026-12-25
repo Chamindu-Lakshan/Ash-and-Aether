@@ -89,6 +89,8 @@ function cropMesh17(f,bed,cut){
  return plots17.get(key)
 }
 function fence17(b,x,z,angle,n){
+ let a=Math.cos(angle)*n*1.025,c=Math.sin(angle)*n*1.025;
+ colliders.push({x:x+a,z:z+c,rx:Math.abs(a)+.08,rz:Math.abs(c)+.08,climb192:true,top192:1.45});
  for(let t=0;t<=n;t++){
   let u=x+Math.cos(angle)*t*2.05,v=z+Math.sin(angle)*t*2.05;
   box9(b,3,oak9,u,.93,v,.14,1.04,.14);

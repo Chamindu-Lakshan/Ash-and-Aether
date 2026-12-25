@@ -162,7 +162,7 @@ function curtain191(b,p){
   shift191(b,start,x,53,v,Math.cos(angle),-Math.sin(angle))
  }
  if(!i){
-  if(b.owns(480,z))gate191(b,480,z,h,j);
+  if(b.owns(480,z)){if(b.style192!=null)gate192(b,480,z,h,j,b.style192);else gate191(b,480,z,h,j)}
   if(b.owns(455,z-3)){
    let start=b.a.length;stair191(b,0,0,0,2.9,16,h,30);
    shift191(b,start,445,53,z-3.3,0,-1);

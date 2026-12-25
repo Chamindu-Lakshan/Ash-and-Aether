@@ -8,14 +8,14 @@ const continents14=[
 ];
 const landShift14=[[0,-2400],[0,-2400],[0,-2400],[0,0],[0,0],[2600,0],[0,2400],[0,2400],[2600,0]];
 function continentOfKingdom14(i){return continents14.findIndex(c=>c.kingdoms.includes(i));}
-function continentYard14(i){return i>=9?0:continentOfKingdom14(i)}
+function continentYard14(i){if(i>=12)return continentOfKingdom14(yards10[i]?.king192);return i>=9?0:continentOfKingdom14(i)}
 function local14(x,z,i=continentAt14(x,z)){let k=continents14[i].kingdoms[0],s=landShift14[k];return [x-s[0],z-s[1]]}
 function regionOffset14(i){return landShift14[i]}
 function seaLane14(i,j){return i!==j&&!!ports9[i]&&!!ports9[j]}
 const seaRoutes14=[[4,1],[1,5],[5,7],[7,4],[3,6],[2,8]];
 const localRoutes14=[[9,4],[3,4],[0,1],[1,2],[5,8],[6,7]];
 const seaExtent14=4800, seaScale14=.4;
-function nextLandRoute14(from,seed){let choices=yards10.filter(q=>q.coach!==from&&continentYard14(q.coach)===continentYard14(from));return choices[Math.abs(seed)%choices.length].coach}
+function nextLandRoute14(from,seed){let choices=yards10.filter(q=>q.coach<12&&q.coach!==from&&continentYard14(q.coach)===continentYard14(from));return choices[Math.abs(seed)%choices.length].coach}
 function seaTrade14(dt){
  if(!land9()&&!P.voy&&P.ex!=='port')return;
  let list=P.profile.seaTrade14;

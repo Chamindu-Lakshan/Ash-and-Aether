@@ -116,7 +116,7 @@ function hosts15(d,key){
  let k=d.p.k;
  for(let guest of [false,true])addActor({id:(guest?'visitor-':'teach-')+d.p.id+'-'+d.serial,name:guest?'Lumi':d.teacher,role:guest?'Visitor':shops9[d.u][1],teacher:!guest,civil:d.p.id,guest,house15:d.serial,kind:'npc',x:d.x+(guest?-2.63:-.52),z:d.z+(guest?.83:-2.73),chunk:key,color:guest?k.beam:k.roof})
 }
-function sameRoom15(a){if(a.bank191&&a!==buddy)return !a.away&&Math.abs(floorY15()-a.y15)<1.52;
+function sameRoom15(a){if((a.bank191||a.agent192)&&a!==buddy)return !a.away&&Math.abs(floorY15()-a.y15)<1.52;
  if(atEast191(a))return false;if((P.walk19||a.court19)&&a!==P&&Math.abs((a.court19&&a.watch18?wallY19:0)-(P.walk19||0))>1.32)return false;
  if(a.night183)return nightOpen183()&&adult14(a)&&P.room?.p===a.civil&&P.room.b===a.house15&&!P.room.floor;
  if(venue183(room9())&&!adult14(a)&&a!==P)return false;
@@ -153,7 +153,7 @@ function blockHouse15(x,z,r,walk=false){
  if(n>0&&d.u===12&&suites15.some(([a,b])=>abs(u-a)<.69+r&&abs(v-b)<1.03+r||abs(u-a)<1+r&&abs(v-.03)<.08+r))return true;
  return n===-1&&(u< -2.7+r||abs(u-.42)<.75+r&&abs(v+2.8)<.42+r)||n===1&&d.u!==12&&u< -3.39+r||n>=2&&d.u!==12&&abs(u+2.34)<1.38+r&&abs(v+1.07)<.58+r
 }
-function floorY15(){return P.room?.elevation??(height(P.x,P.z)+walkHeight19()+(city191()?P.lift191||0:0))}
+function floorY15(){return P.room?.elevation??(height(P.x,P.z)+walkHeight19()+(city191()||region192()?P.lift191||0:0))}
 function syncHouse15(){
  if(!land9()||airborne11()||riding10()){P.room=null;return}
  let d=building15(P.x,P.z);

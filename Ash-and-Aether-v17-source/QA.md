@@ -1,12 +1,26 @@
-# Ash & Aether 19.1.1 verification
+# Ash & Aether 19.2 verification
 
-The Node test runner loads the actual offline document, injects simulated storage and a small DOM, and uses the software renderer. A stage fixture places the camera and characters for visual inspection. These checks do not cover live browser GPU performance, real audio output, pointer lock or touch input.
+Run `python3 build.py`, then `npm test` with the development dependency from package.json installed. The harness executes the standalone document with local storage, DOM stubs and a software canvas. It cannot certify every GPU, browser, controller or save history.
+
+## Nine Kingdoms
+
+- **migration192** reads a snapshot produced by V19.1.1 part way up a Lionspire stair. It verifies the previous slot, deed, gold, seal, floor and defaults after reload.
+- **paths192** checks 9,026 new building footprints, entrance axes and stair runs. It samples the coach approaches inside each capital and the central walk from each stop to its keep.
+- **courts192** traces the west stair of each gate, flood-fills both wall circuits, tests 109 lookout staircases, checks the wall masks against collision and samples approaches to 1,328 side bays. Some bays join into larger halls.
+- **nine192** checks the eight guide pages and reverse routes, a Hanami coach ride with a mid-ride reload, the world atlas, underground geometry, royal audience, a basement seal, housing, lodging, local trade and camping.
+- **climb192** covers the Dawnwatch rails and walls, stamina, blocked landing, mid-climb snapshot, out-of-reach wall and ordinary jump.
+- **preview192** and **flight192** are optional renderer captures. Set VIEW192 or FLIGHT192 to an output JPEG path, respectively. Each script renders nine in-game views and adds captions outside each frame.
+- **bake192** is a development-only site placement tool. It rewrites src/sites192.js. Keep that file stable for existing campaigns because local plots, deeds and resident identities depend on site order.
+
+## Manual checks
+
+Check the map and menus at desktop and phone widths, use a physical controller to climb the practice wall, and check frame pacing under hardware WebGL in a dense shopping street. Walk into each keep, inspect the façade from a flying mount and compare the current floor marker against the stair landings.
 
 ## Solcourt
 
 - **solcourt191** checks plot intersections and samples each entrance. The test uses movement keys to cross the three gates, ascend the keep to the roof, descend to B4 and return. It checks wall stairs, individual lookout flights, an upstairs balcony, saving during a climb, coach travel, four plan tabs, the deed, market stock, royal visitors, one-time vault loot and the prior save slot.
 - **routes191** flood-fills the collision model at half-metre intervals. It checks connections between the three rampart stairs and all 18 tower entrances, all 176 wing chambers, every street-building stair and the route to the keep.
-- **preview191** is optional. Run `node tests/run.cjs Ash-and-Aether-v19.1.1.html tests/preview191.js` with VIEW191 set to the desired JPEG path. The fixture uses the software renderer, the bundled sky and six playable viewpoints.
+- **preview191** is optional. Run `node tests/run.cjs Ash-and-Aether-v19.2.html tests/preview191.js` with VIEW191 set to the desired JPEG path. The fixture uses the software renderer, the bundled sky and six playable viewpoints.
 - Manual checks still needed on the target device include WebGL frame time, mobile controls, browser file storage and labels in the full DOM.
 
 ## The Age of Kingdoms

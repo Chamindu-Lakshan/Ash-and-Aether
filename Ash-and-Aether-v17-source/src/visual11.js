@@ -45,7 +45,7 @@ function dispatch11(m,mat,tint){
  let scaleX=1+Math.hypot(M[0],M[4],M[8]),scaleY=1+Math.hypot(M[1],M[5],M[9]);
  for(let b of a){
  let {x,y,z,r,start,end}=b,h=M[3]*x+M[7]*y+M[11]*z+M[15];
- let visible=h>-r&&h<(reel17?.f.city19||reel17?.f.palace?185:94)+r&&Math.abs(M[0]*x+M[4]*y+M[8]*z+M[12])<h+r*scaleX&&Math.abs(M[1]*x+M[5]*y+M[9]*z+M[13])<h+r*scaleY;
+ let visible=h>-r&&h<(m.court192||reel17?.f.city19||reel17?.f.palace?185:94)+r&&Math.abs(M[0]*x+M[4]*y+M[8]*z+M[12])<h+r*scaleX&&Math.abs(M[1]*x+M[5]*y+M[9]*z+M[13])<h+r*scaleY;
  if(visible){if(beg<0)beg=start;last=end}
  else if(beg>=0){softwareDraw(m,mat,tint,beg,last);beg=-1}
  }

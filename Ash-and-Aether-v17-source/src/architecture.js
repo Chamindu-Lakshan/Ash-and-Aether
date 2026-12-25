@@ -120,7 +120,7 @@ function district9(b,cx,cz,key){
  if(Math.abs(p.x-48*cx-24)>90||Math.abs(p.z-48*cz-24)>155)continue;
  for(let d of buildings9[p.id])if(in9(d.x,d.z)){facade9(b,d);if(p.v||d.u===12||d.u===3)doorway17(b,d);hosts15(d,key);if(d.u===13)watch18(d,key)}
  if(!in9(p.x,p.z))continue;gateTown19(b,p);
- let {x,z,k,v}=p;spawnWomen13(p.id,key);spawnFamily14(p,key);if(v)kitchen17(b,p);
+ let {x,z,k,v}=p;spawnWomen13(p.id,key);spawnFamily14(p,key);if(v){kitchen17(b,p);village192(b,p,key)}
  if(!v){box9(b,3,oak9,x+6.7,1,z+9,.13,2,.13);box9(b,3,hex(k.beam),x+6.7,1.85,z+9,1.2,.55,.15);banner(b,x+6.7,1.9,z+9.1,hex(k.trim),.55);lantern(b,x+6.7,2.3,z+9,.64)}
  for(let j of [-1,1]){
  stall9(b,p,j);

@@ -93,12 +93,12 @@ function cityMesh192(q,cx,cz){
  for(let i=0;i<24;i++)for(let j=0;j<24;j++){
   let x=x0+2*i+1,z=z0+2*j+1,u=x-q.x,v=z-q.z;
   if(inSeat192(q,x,z))continue;
-  let pond=channel192(q,u,v);
   let path=Math.abs(x-q.cx)<5&&z>q.cz&&z<q.cz+114||Math.abs(z-q.cz-54)<2.4&&Math.abs(x-q.cx)<32||rect.some(a=>line191(a.x,a.z,a.X,a.Z,u,v)<a.w/2+.1);
-  b.mat=pond?.37:path?2:1;
-  let color=pond?hex(0x3194ac):path?col(pigments192[q.k.i][0],.69):pigments192[q.k.i][4];
+  b.mat=path?2:1;
+  let color=path?col(pigments192[q.k.i][0],.69):pigments192[q.k.i][4];
   b.quad(grid[i][j],grid[i][j+1],grid[i+1][j+1],grid[i+1][j],col(color,.92+.09*hash(x,z)))
  }
+ drawMoatM(b,q.k.i);
  streets192(b,q,b.owns,key);
  if(Math.hypot(x0+24-q.cx,z0+24-q.cz)<174)crownMesh192(b,q,key);
  scenery192(b,q);

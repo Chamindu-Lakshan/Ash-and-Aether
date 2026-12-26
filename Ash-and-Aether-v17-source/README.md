@@ -1,5 +1,15 @@
 # Ash & Aether V19.3.6 — Royal Wonders
 
+## Horizons and moats feature branch
+
+In the in-game menu, select **View distance** to cycle through Low (250 m), Medium (500 m), High (1 km), Ultra (2 km) and Cinematic (4 km). Medium is the default. The distance is a fog horizon. Peaks, towers and airborne mounts can extend the outdoor range by up to half. The setting is stored separately as `aether-distance`. Character saves still use the V19.3.6 key and schema 15. Back up an existing character as JSON before moving between local HTML files.
+
+Distant terrain uses visual tiles from 48 to 768 metres across, with shared elevation samples, boundary stitching, skirts and simplified trees, walls, towers and roofs. The original 5 by 5 simulation window still owns all interactive actors and colliders. The largest presets are intended for sightseeing. On the tested Iris Xe laptop, Medium gave about 27 render frames/s at Rivergate and Cinematic about 18. Cold loads and large camera moves can stall while meshes are generated. Distant shapes are approximations and some detail changes remain visible.
+
+Castle moats use offset wall outlines, stone banks, shallow edges and darker central water. Follow the main bridge or the dry crossings at streets and buildings. Old Courts retain their moving drawbridges and exterior wall stairs. Water uses animated sky and sunlight highlights. It does not mirror individual buildings or provide a swimmable volume.
+
+The branch adds `src/horizon.js`, `src/moats.js` and `tests/horizons.js`. The local regression run passed all 34 scenarios. See QA.md for build details, timings and follow-up checks. In a repository checkout use `py -3 dev.py build` and `py -3 dev.py test horizons` from the repository root. Run `py -3 dev.py test` for the complete suite. The extracted source folder also supports the direct build and Node commands below.
+
 Open **Ash-and-Aether-v19.3.6.html** in a desktop browser with hardware acceleration. The assets are embedded. For an existing character, export a JSON save from the earlier game first. **Continue** checks compatible saves when the browser shares local storage. If the new file opens with a blank profile, import the exported save. The new slot is `ash-aether-realms-19.3.6`. V19.2 and older slots stay intact. If the old coordinates lie in a wall or above a courtyard, you resume at the closest floor of the main stair.
 
 ## The nine royal compounds

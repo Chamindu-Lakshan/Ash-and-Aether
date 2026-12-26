@@ -40,7 +40,7 @@ function hill192(q,u,v){
  let a=q.k.i;
  if(q.shape){
   let d=ringR192(q,u,v);
-  return q.ground+q.hill*smooth(clamp((108-d)/12,0,1))
+  return q.ground+q.hill*smooth(clamp(([2,3,7].includes(a)?(113-d)/7:(108-d)/12),0,1))
  }
  let t=a===6?u:v;
  return q.ground+q.hill*smooth(clamp((-t-11)/15,0,1))

@@ -56,9 +56,7 @@ function support191(x,z,h){
  }
  return 0
 }
-function moat191(u,z){
- return rings191.some((ring,j)=>Math.abs(z-ring[0][1]-7)<4&&Math.abs(u)>4&&Math.abs(u)<[91,74,47][j])
-}
+function moat191(u,z,r=0){return wetM(4,u+480,z,r)}
 function hit191(x,z,r,walk,top=7,q=null){
  let u=x-480,v=z+328,h=P.lift191||0,n=support191(x,z,h);
  if(walk&&(Math.abs(n-h)>.61||riding10()&&Math.abs(n)>.05))return true;
@@ -67,7 +65,7 @@ function hit191(x,z,r,walk,top=7,q=null){
   for(let [j,[p]] of rings191.entries()){
    if(h<6+j*1.5+4&&Math.hypot(Math.abs(u)-7.75,z-p[1])<3.36+r&&!(Math.abs(h-(6+j*1.5))<.2&&Math.abs(z-p[1])<1.85))return true
   }
-  if(h<1&&moat191(u,z))return true;
+  if(h<1&&moat191(u,z,r))return true;
   for(let p of spires191){
    let d=Math.hypot(u-p.u,z-p.z);
    if(d<=5.65+r){

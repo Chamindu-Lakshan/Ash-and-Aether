@@ -175,7 +175,10 @@ function paintAtlas11(){
  }
  if(!a.sea&&k>.55)for(let p of precincts182){
   let x=px(p.x),y=pz(p.z);
-  g.fillStyle='#4899ac';g.fillRect(x-42*k,y-34*k,84*k,68*k);
+  g.fillStyle='#4899ac';
+  for(let ring of banksM(p)){
+   g.beginPath();for(let [u,v] of ring)g.lineTo(px(u),pz(v));g.fill()
+  }
   g.fillStyle='#b9a17c';g.fillRect(x-36*k,y-28*k,72*k,56*k);
   g.fillStyle='#4e7157';g.fillRect(x-33*k,y-25*k,66*k,50*k);
   g.fillStyle='#e4c998';g.fillRect(x-2.6*k,y-35*k,5.2*k,46*k);

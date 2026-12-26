@@ -37,6 +37,10 @@ function courtLife193(a,p,rank,f,n){
 }
 function floorInk193(g,p){
  let b=p.levels[at193(p,P.x,P.z)?floorAt193(p):0];
+ if(!b.f){
+  g.fillStyle=p.i===1?'#f87520':'#3098a9';
+  for(let a of poolsM(p))g.fillRect(a.x,a.z,a.X-a.x,a.Z-a.z)
+ }
  for(let a of b.areas){
   g.fillStyle=a.id<0?'#ebc285':a.id?'#b67755':'#dc9b51';
   g.beginPath();for(let [x,z] of corners193(a))g.lineTo(x,z);g.fill()
@@ -45,7 +49,8 @@ function floorInk193(g,p){
 }
 
 function shell193(p,f){
- return p.levels[f].areas.map(a=>'<polygon fill="'+(a.id===0?'#905732':a.id<0?'#796348':'#335252')+'" points="'+corners193(a).join(' ')+'"/>').join('')
+ let water=f?'':poolsM(p).map(a=>'<rect x="'+a.x+'" y="'+a.z+'" width="'+(a.X-a.x)+'" height="'+(a.Z-a.z)+'" fill="'+(p.i===1?'#f87520':'#3098a9')+'"/>').join('');
+ return water+p.levels[f].areas.map(a=>'<polygon fill="'+(a.id===0?'#905732':a.id<0?'#796348':'#335252')+'" points="'+corners193(a).join(' ')+'"/>').join('')
 }
 function floorKey193(f){return f<0?'B'+(-f):f?'L'+f:'G'}
 function atlas193(p,f){

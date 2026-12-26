@@ -113,16 +113,11 @@ function palaceMesh182(b,cx,cz,key){
    }
    cone(u,y,v,.16,.025,1.24,trim,5)
   }
-  // A continuous moat with a single movable crossing on the city side.
+  oldMoatM(b,p);
   for(let s of [-1,1]){
-   box(s*38.8,.033,0,5.8,.06,68,aqua,.37,true);
-   box(0,.033,s*31,72,.06,6,aqua,.37,s>0);
-   if(s<0)for(let j of [-1,1])obstacle9(x+j*19.38,z-31,16.62,3);
-   for(let i=0;i<44;i++){
-    const t=hash(k.i,i,3),v=hash(k.i,i,17);
-    box(s*(36.6+4.5*t),.074,v*64-32,.6,.013,.16,hex(0x72bcca),0);
-    box(v*68-34,.074,s*(28.5+5*t),1.3,.013,.1,hex(0x74b5bf),0)
-   }
+   obstacle9(x+s*39,z,3,34);
+   obstacle9(x+s*19.38,z-31,16.62,3);
+   if(s>0)obstacle9(x,z+31,36,3);
    for(const n of [-1,1]){
     const u=s*5.7,d=-27+n*1.49;
     box(u,7.75,d,.38,5.1,.36,timber,3)

@@ -12,6 +12,7 @@ function map192(g,s,ox,oz,q){
  for(let l of q.lanes)stroke([[l.x,l.z],[l.X,l.Z]],l.kind===1?'#9c8c70':'#dab574',l.w*.63);
  if(q.major){
   g.save();g.translate(q.cx-q.x,q.cz-q.z);
+  inkM(g,q.k.i,q.cx,q.cz);
   for(let r of q.rings)stroke(r,'#eac480',3.9,true);
   stroke([[0,96],[0,18]],'#e7d399',6.1);
   floorInk193(g,plans193[q.k.i]);
@@ -61,7 +62,7 @@ function badge192(q){
  let d=q.lanes.map(a=>'M'+a.x+' '+a.z+'L'+a.X+' '+a.Z).join('');
  out+='<path d="'+d+'" fill="none" stroke="#8b9f91" stroke-width="4"/><g transform="translate('+(q.cx-q.x)+' '+(q.cz-q.z)+')">';
  for(let r of q.rings)out+='<polygon points="'+r.join(' ')+'" fill="#234541" stroke="#e8c584" stroke-width="5"/>';
- out+=shell193(plans193[q.k.i],0)+'<path d="M0 20V96" stroke="#fbe4ad" stroke-width="7"/></g>';
+ out+=svgM(q.k.i,q.cx,q.cz)+shell193(plans193[q.k.i],0)+'<path d="M0 20V96" stroke="#fbe4ad" stroke-width="7"/></g>';
  for(let [n,p] of q.districts.entries())out+='<g transform="translate('+(p.x-q.x)+' '+(p.z-q.z)+')"><circle r="17" fill="#193139" stroke="#e0bb7b" stroke-width="2"/><text y="8" text-anchor="middle" font-size="24" fill="#ffe4aa">'+(n+1)+'</text></g>';
  if(region192()===q)out+='<circle cx="'+(P.x-q.x)+'" cy="'+(P.z-q.z)+'" r="9" fill="#56f6dd" stroke="white" stroke-width="3"/>';
  return out+'</svg>'

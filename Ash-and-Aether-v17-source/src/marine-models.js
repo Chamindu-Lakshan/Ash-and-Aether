@@ -10,7 +10,7 @@ function coffer9(b,x,z){
  box9(b,5,brass,x,.65,z+.507,.252,.236,.065);box9(b,5,nightWood9,x,.67,z+.545,.058,.093,.022)
 }
 function seaGrid9(b,y,c){
- b.mat=.37;for(let z=-92;z<92;z+=4)for(let x=-92;x<92;x+=4)
+ b.mat=.37;for(let z=-48;z<48;z+=4)for(let x=-48;x<48;x+=4)
  b.quad([x,y,z],[x,y,z+4],[x+4,y,z+4],[x+4,y,z],c,[0,1,0]);b.mat=0
 }
 function border9(w,d,z=0){for(let j of [-1,1]){obstacle9(j*(w+.46),z,.46,d+1);obstacle9(0,z+j*(d+.46),w+1,.46)}}

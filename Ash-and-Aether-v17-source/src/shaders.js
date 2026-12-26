@@ -44,7 +44,7 @@ void main(){vec4 p=uModel*vec4(aPos,1.);vPos=p.xyz;vNorm=normalize(mat3(uModel)*
  gl_Position=uVP*p;}`,
 `precision highp float;
 varying vec3 vPos,vNorm,vColor,vLocal;varying float mat;
-uniform vec3 uEye,uSun,uFog,uTint;uniform sampler2D portraits,fabrics,garden,bloom8,harvest17;uniform float uLight,uPixel,uReef;
+uniform vec3 uEye,uSun,uFog,uTint;uniform sampler2D portraits,fabrics,garden,bloom8,harvest17;uniform float uLight,uPixel,uReef,uRange;
 uniform sampler2D atlas,shade,uOcclusion;uniform mat4 uSunVP;uniform vec2 center;uniform vec4 uFire;uniform vec3 vaultColor;
 float compareDepth(vec2 uv,float z){return step(z,dot(texture2D(uOcclusion,uv).rg,vec2(1.,1./255.)));}
 float shadow(vec3 n,float ndl){
@@ -205,12 +205,14 @@ void main(){
  if(mat>.36&&mat<.38){
  vec2 v=vPos.xz;float t=uFire.z;
  float ripple=sin(4.9*v.y+1.67*t+.83*sin(v.x*2.2+t)+.81*sin(v.y*1.63+v.x*2.67));
+ ripple=.72*ripple+.28*sin(2.1*v.x+v.y-t*.85);
  float glint=pow(.5+.5*ripple,17.)*(.56+.44*sin(v.x*2.7-t+v.y*.86));
  float fres=pow(1.-clamp(abs(V.y),0.,1.),2.);
  col=mix(base*(.83+ripple*.047),vec3(.44,.72,.92),fres*.67)*uLight;
  vec3 rippleNormal=normalize(vec3(.058*cos(4.9*v.y+t),1.,.07*sin(v.x*2.7+v.y*2.1-t)));
  float sunPath=pow(max(dot(reflect(-V,rippleNormal),uSun),0.),110.);
  col=mix(col,uFog*(.76+.17*ripple),fres*.54);
+ col+=vec3(.06,.084,.09)*smoothstep(.38,.94,rippleNormal.z*8.+fres)*sun;
  col+=vec3(.48,.52,.49)*glint*(.32+sun*.63)+vec3(1.,.81,.54)*sunPath*sun;
  }
  if(mat>.40&&mat<.42){
@@ -226,6 +228,7 @@ void main(){
  float scatter=pow(max(0.,dot(-V,uSun)),6.)*sun;
  float ground=1.-smoothstep(0.,23.,vPos.y);
  float haze=1.-exp(-mix(.000127,.000258,ground)*l*l*mix(1.,.22,smoothstep(20.,42.,uEye.y-vPos.y)));
+ if(uRange>0.)haze=.28*smoothstep(12.,190.,l)+.82*smoothstep(.14,1.,l/uRange);
  vec3 warmth=mix(vec3(1.,.53,.29),vec3(1.,.84,.56),sun);
  vec3 air=uFog+warmth*scatter*.23;
  if(uReef<.5&&vaultColor.g<.01){
@@ -241,11 +244,12 @@ void main(){
  col=min(col,vec3(.68))+high/(1.+high*3.125);
  col=mix(vec3(dot(col,vec3(.22,.70,.08))),col,1.052);
  col+=(rand(gl_FragCoord.xy)-.5)*.008;
- gl_FragColor=vec4(col,1.);
+ float opacity=uRange>0.?1.-smoothstep(.74,1.,l/uRange):1.;
+ gl_FragColor=vec4(col*opacity,opacity);
 }
 `);
 const A={p:gl.getAttribLocation(prog,'aPos'),n:gl.getAttribLocation(prog,'aNormal'),c:gl.getAttribLocation(prog,'aColor'),m:gl.getAttribLocation(prog,'aMat')},U={};
-['VP','Model','Tint','Eye','Sun','Fog','Light','Pixel','Occlusion','SunVP','Fire'].forEach(k=>U[k]=gl.getUniformLocation(prog,'u'+k));
+['VP','Model','Tint','Eye','Sun','Range','Fog','Light','Pixel','Occlusion','SunVP','Fire'].forEach(k=>U[k]=gl.getUniformLocation(prog,'u'+k));
 let atlasData=null;
 const atlasImage=new Image;
 atlasImage.onload=()=>{

@@ -136,13 +136,36 @@ function lift193(p,x,z,h){
  if(Math.abs(u)<1.51&&Math.abs(v)<6)return flight191(v,h,6,-6,5,p.bottom,p.top);
  return 5*floorAt193(p,h)
 }
-function waterCourt193(p,x,z){
+function poolShapeM(p,x,z){
  if(z>=24)return false;
  if(p.i===7)return z<24&&Math.abs(x)<34;
  if(p.i===2)return Math.abs(x+4)<2.1&&z>0||Math.abs(z-5)<2&&x<20;
  if(p.i===8)return Math.abs(x+1)<2.6&&z>-3||x>11&&Math.abs(z-6)<2;
  if(p.i===1)return Math.abs(x)<12&&Math.abs(z+3)<11;
  return false
+}
+
+// Split at room and bridge bounds before filling courtyard pools. Keep
+// the walking surface and the rendered footprint on the same rectangles.
+function poolsM(p){
+ if(p.poolsM)return p.poolsM;
+ let list=[],xs=[-35,-12,-6.1,-3.6,-1.9,1.6,11,12,20,34,35,-34],
+ zs=[-25,-14,-3,0,3,4,7,8,24];
+ for(let a of p.levels[0].areas){
+  xs.push(a.x-a.w,a.x+a.w);zs.push(a.z-a.h,a.z+a.h)
+ }
+ function intervals(A,lo,hi){
+  let sorted=[...new Set(A)].filter(v=>v>=lo&&v<=hi).sort((a,b)=>a-b);
+  return sorted.slice(1).map((v,j)=>[sorted[j],v])
+ }
+ for(let [x,X] of intervals(xs,-35,35))for(let [z,Z] of intervals(zs,-25,24)){
+  let u=(x+X)/2,v=(z+Z)/2;
+  if(poolShapeM(p,u,v)&&!p.levels[0].areas.some(a=>Math.abs(a.x-u)<a.w&&Math.abs(a.z-v)<a.h))list.push({x,X,z,Z})
+ }
+ return p.poolsM=list
+}
+function waterCourt193(p,x,z){
+ return poolsM(p).some(a=>a.x<=x&&x<=a.X&&a.z<=z&&z<=a.Z)
 }
 function blockPlan193(p,X,Z,r,h=P.lift191||0){
  let x=X-p.cx,z=Z-p.cz,f=floorAt193(p,h),b=p.levels[f],a=b.areas.find(a=>roomSide193(a,x,z));

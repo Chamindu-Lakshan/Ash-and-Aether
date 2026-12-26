@@ -1,5 +1,31 @@
 # Ash & Aether 19.3.6 verification
 
+## Horizons and moats branch verification
+
+Run `node tests/run.cjs Ash-and-Aether-v19.3.6.html tests/horizons.js` from the source folder after building. The new scenario checks finite geometry, collision at water spans, terrain clearance at bank vertices, 931 quarter-metre samples along 19 approaches, all nine moving drawbridges, room and walkway clearance in courtyard pools, the stitched tile boundary and separation from the active simulation. The existing paths192 scenario caught a Skyrime road obstruction during development. After reserving road crossings, all coach routes and 9,026 building entries passed.
+
+### WebGL measurements
+
+Local headless Edge, Intel Iris Xe via ANGLE D3D11, 960 by 540 CSS viewport. A fresh profile used a test character facing north from (362, -80), flying 38 m above the ground with pitch 0.30. Each preset advanced yaw by 0.003 radians per frame. The mean covers 16 render calls with a synchronous one-pixel readback after each. The first frame per preset is separate. FPS is 1000 divided by mean milliseconds. These are short renderer samples with concurrent regression work, excluding the simulation loop. They are not sustained gameplay FPS.
+
+| Preset | Flying horizon | First ms | Mean ms | FPS | Cached distant vertex MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Low | 375 m | 307 | 39.75 | 25.2 | 4.28 |
+| Medium | 750 m | 140 | 36.63 | 27.3 | 5.32 |
+| High | 1,500 m | 154 | 43.25 | 23.1 | 5.96 |
+| Ultra | 3,000 m | 268 | 44.25 | 22.6 | 8.03 |
+| Cinematic | 6,000 m | 178 | 54.75 | 18.3 | 8.71 |
+
+Presets ran in sequence with cache reuse. Bytes are the sum of retained visual mesh vertices times their 40-byte stride. The reported JS heap was about 190 MiB throughout this sweep. Browser heap readings are coarse and exclude driver allocations. At Medium, mean render times were 45.75 ms over Orasun, 40.69 ms on Crown of Ice, 43.50 ms on a Lionspire tower and 52.00 ms over the Old Court Palace of the Golden Sun. No WebGL errors were reported. At the last location the cache held 320 visual tiles totaling 14.87 MiB of vertex data.
+
+A previous cold browser run stalled for about 146 seconds on the first synchronized frame. The cause was not isolated. The final run in a later browser session had a 307 ms first sample and up to 701 ms after changing locations. Check startup on a fresh driver, movement through chunk boundaries, slower GPUs and long journeys before release. Some pop-in of simplified props, biome color transitions and minor surface clipping are still possible. The banks use a visual depth treatment over solid terrain. Dry causeways interrupt water where streets, gardens and existing buildings need clearance.
+
+### Local build
+
+All 34 local runs passed on the initial overhaul build, including both campaigns, interrupted writes, backup recovery and migrations. During subsequent rendering work the targeted horizons, palaces182, shores16, battlements19, wonders193 and migration193 checks passed. The final seam revision passed the extended horizons scenario and the Edge checks above.
+
+The Windows machine lacked a Python launcher. A local Node linker verified the 12 manifest entries, used the ordered modules and embedded assets, and checked the size and unresolved placeholders. The result was 11,491,119 bytes against the strict 11,500,000-byte limit. Edge compiled and ran the WebGL shaders. Linux EGL/GLES and the canonical Python build require separate verification.
+
 Run `python3 build.py`, then `npm test` with the development dependency from package.json installed. The harness executes the standalone document with local storage, DOM stubs and a software canvas. It cannot certify every GPU, browser, controller or save history.
 
 ## Royal Wonders

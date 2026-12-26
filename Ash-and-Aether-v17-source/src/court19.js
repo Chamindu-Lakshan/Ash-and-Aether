@@ -129,7 +129,7 @@ function overview19(p){
  const here=h=>Math.abs(P.x-h.x)<h.w&&Math.abs(P.z-h.z)<h.l;
  const rect=(x,y,w,h,col)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx=".4" fill="'+col+'"/>';
  let plan='<svg class="draft19" role="img" aria-label="Castle plan with the drawbridge at the top" viewBox="-44 -40 88 76">';
- plan+=rect(-42,-34,84,68,'#33768a')+rect(-36,-28,72,56,'#c4b59a')+rect(-32.7,-25.3,65.4,50.6,'#355f4f')+rect(-2.65,-37,5.3,53,'#e6c386')+rect(-31.5,-4.3,63,2.2,'#c7ab75');
+ plan+=banksM(p).map(poly=>'<polygon fill="#33768a" points="'+poly.map(([x,z])=>[x-p.x,z-p.z]).join(' ')+'"/>').join('')+rect(-36,-28,72,56,'#c4b59a')+rect(-32.7,-25.3,65.4,50.6,'#355f4f')+rect(-2.65,-37,5.3,53,'#e6c386')+rect(-31.5,-4.3,63,2.2,'#c7ab75');
  for(let s of [-1,1]){
   for(let t of [-1,1]){
    plan+=rect(s*35.3-4,t*27-3.3,8,6.6,'#776653')+rect(s*38.2-1.3,t*19.5-4.5,2.6,9,'#ecb767');

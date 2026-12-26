@@ -74,7 +74,7 @@ function chunk191(cx,cz){
  for(let i=0;i<24;i++)for(let j=0;j<24;j++){
   let x=x0+2*i+1,z=z0+2*j+1,u=x-480;
   if(inKeep191(x,z))continue;
-  let pond=river191(x,z)||moat191(u,z);
+  let pond=river191(x,z);
   let path=z<-190?Math.abs(u)<5||Math.abs(z+278)<1.6||Math.abs(z+231)<2||inKeep191(x,z,5):routes.find(p=>line191(p.x,p.z,p.X,p.Z,x,z)<p.w/2+.01);
   b.mat=pond?.37:path?2:1;
   let c=pond?hex(0x449ca8):path?hex(path.rank===3?0x998a76:0x84796b):hex(z<360?0x718143:0x728f47);
@@ -84,6 +84,7 @@ function chunk191(cx,cz){
  for(let q of stones191)streetProp191(b,...q);
  for(let q of foliage191)streetProp191(b,...q);
  if(z0<-144){
+  drawMoatM(b,4);
   let skin=b.a.length;
   for(let p of walls191)curtain191(b,p);
   for(let p of spires191)if(b.owns(p.u+480,p.z))bastion191(b,p);

@@ -151,9 +151,9 @@ function garden193(b,i,x,y,z){
 function buildKeep193(b,p){
  let start=b.a.length,i=p.i,[wall,tile,wood,trim,grass]=pigments192[i];
  cutSlab193(b,p,-36,-26,72,52,-.12,1,grass);
- for(let x=-35;x<36;x+=2)for(let z=-25;z<26;z+=2)if(waterCourt193(p,x,z)){
+ for(let {x,X,z,Z} of poolsM(p)){
   b.mat=i===1?6:.37;
-  b.quad([x-1,-.054,z-1],[x-1,-.054,z+1],[x+1,-.054,z+1],[x+1,-.054,z-1],hex(i===1?0xf87520:0x3098a9))
+  b.quad([x,-.054,z],[x,-.054,Z],[X,-.054,Z],[X,-.054,z],hex(i===1?0xf87520:0x3098a9))
  }
  let gate=p.rooms[p.entry];
  box9(b,medium193(style193[i][1]),wall,gate.x/2,.005,25.7,Math.abs(gate.x)+5,.04,3.12);

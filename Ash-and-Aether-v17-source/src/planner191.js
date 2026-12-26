@@ -13,6 +13,7 @@ function plotMap191(g,s,ox,oz){
  for(let a of lots191){
   g.fillStyle=a.w>15?'#e1ae75':'#918574';g.fillRect(X(a.x-a.rx),Z(a.z-a.rz),a.rx*2*s,a.rz*2*s)
  }
+ g.save();g.translate(ox,oz);g.scale(s,s);inkM(g,4,0,0);g.restore();
  for(let p of walls191)line(480+p.u,p.z,480+p.U,p.Z,3.6,'#f5dda3');
  g.save();g.translate(X(480),Z(-328));g.scale(s,s);floorInk193(g,plans193[4]);g.restore()
 }
@@ -58,9 +59,7 @@ function planSVG191(){
  for(let a of lots191)out+='<rect x="'+(a.x-a.rx)+'" y="'+(a.z-a.rz)+'" width="'+2*a.rx+'" height="'+2*a.rz+'" fill="'+(a.w>15?'#cd985d':'#b2a486')+'"><title>'+a.label+'</title></rect>';
  for(let p of walls191)out+=path([480+p.u,p.z],[480+p.U,p.Z],3.55,'#e6d4aa');
  for(let p of spires191)out+=circle(480+p.u,p.z,5.8,'#d59d62');
- for(let [j,[p]] of rings191.entries()){
-  let w=[91,74,47][j];out+=path([480-w,p[1]+7],[480+w,p[1]+7],8,'#34859a')
- }
+ out+=svgM(4,0,0);
  out+=path([480,-188],[480,-321],8,'#bb9564')+'<g transform="translate(480 -328)">'+shell193(plans193[4],0)+'</g>';
  for(let [i,t] of targets191.entries()){
   if(court?(i<18||i>31):i>=18||i===10)continue;

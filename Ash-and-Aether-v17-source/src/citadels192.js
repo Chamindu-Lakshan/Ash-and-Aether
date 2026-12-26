@@ -61,23 +61,14 @@ function rise192(q,x,z,h){
  }
  return h>2&&a.n>1&&a.seed%3!==0&&Math.abs(i)<a.w*.43&&j>a.d/2&&j<a.d/2+1.8?3.6:0
 }
-function channel192(q,u,v){
- if(!q.major)return false;
- let i=q.k.i;
- if(i===7||i===2||i===3){
-  let r=ringR192(q,u,v);
-  if((i===7&&Math.abs(r-180)<3||i!==3&&Math.abs(r-143)<2.6||Math.abs(r-101)<3.8)&&Math.abs(Math.sin(Math.atan2(u,v)*q.spokes/2))*r>q.spokes*2.95)return true
- }
- let x=u+q.x-q.cx,z=v+q.z-q.cz;
- return q.rings.some(([p],j)=>Math.abs(z-p[1]-7)<4&&Math.abs(x)>4&&Math.abs(x)<(j?44:55))
-}
+function channel192(q,u,v,r=0){return q.major&&wetM(q.k.i,u+q.x,v+q.z,r)}
 function staticHit192(q,x,z,r,walk){
  let h=P.lift191||0,n=rise192(q,x,z,h);
  if(walk&&(Math.abs(n-h)>.61||riding10()&&Math.abs(n)>.05))return true;
  if(q.major){
   let u=x-q.cx,v=z-q.cz;
   if(inSeat192(q,x,z,r+.4))return blockPlan193(plans193[q.k.i],x,z,r);
-  if(h<1&&channel192(q,x-q.x,z-q.z))return true;
+  if(h<1&&channel192(q,x-q.x,z-q.z,r))return true;
   if(Math.abs(u)<92&&Math.abs(v)<87){
    for(let [j,[p]] of q.rings.entries())if(h<1&&Math.hypot(Math.abs(u)-7.75,v-p[1])<3.3+r)return true;
    for(let p of q.towers){

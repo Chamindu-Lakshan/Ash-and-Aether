@@ -47,7 +47,7 @@ function flushDraws(w,h,preview,sun){
  gl.enableVertexAttribArray(leafIndex);gl.enableVertexAttribArray(med);
  gl.uniform1i(gl.getUniformLocation(lightProgram,'treeCrop'),7);gl.uniform1i(gl.getUniformLocation(lightProgram,'treeMap'),5);gl.uniform1i(gl.getUniformLocation(lightProgram,'treeBloom'),6);gl.uniform1f(gl.getUniformLocation(lightProgram,'gustTime'),worldTime);
  for(let [m,modelMat] of drawQueue){
- if(m===shadowMesh||m===rig.spark||m===ringMesh||m===rig.arrow)continue;
+ if(m.farH||m===shadowMesh||m===rig.spark||m===ringMesh||m===rig.arrow)continue;
  if(m.location&&Math.hypot(m.location[0]-P.x,m.location[1]-P.z)>rad+46)continue;if(modelMat!==I&&Math.hypot(modelMat[12]-P.x,modelMat[14]-P.z)>rad*1.65)continue;
  gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(depthPos,3,gl.FLOAT,false,40,0);gl.vertexAttribPointer(leafIndex,3,gl.FLOAT,false,40,24);gl.vertexAttribPointer(med,1,gl.FLOAT,false,40,36);gl.uniformMatrix4fv(depthObj,false,modelMat);
  drawRange193(m,true)

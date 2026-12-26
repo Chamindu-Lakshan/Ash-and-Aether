@@ -105,4 +105,6 @@ src/accents193.js
 src/stonework193.js
 src/skyline193.js
 src/court193.js
+src/moats.js
+src/horizon.js
 src/boot.js
